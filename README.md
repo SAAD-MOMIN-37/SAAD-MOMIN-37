@@ -52,7 +52,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <br/>
 
-<img src="https://skillicons.dev/icons?i=python,mysql,tensorflow,pytorch,sklearn,git,github,vscode&perline=8" />
+<img src="https://skillicons.dev/icons?i=python,mysql,tensorflow,pytorch,sklearn,git,github,vscode&perline=8" /><img src="./assets/icon-n8n.svg" height="48" alt="n8n"/>
 
 <br/><br/>
 
