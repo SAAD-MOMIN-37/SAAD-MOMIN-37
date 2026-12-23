@@ -167,6 +167,20 @@ def footer():
     print("footer.svg")
 
 
+def demo_button():
+    W, H = 220, 46
+    b = [f'''<defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="#0E3B2E"/><stop offset=".5" stop-color="#0F5132"/><stop offset="1" stop-color="#0E3B2E"/>
+<animateTransform attributeName="gradientTransform" type="translate" values="0 0;1 0" dur="3s" repeatCount="indefinite"/></linearGradient></defs>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{H / 2 - 1}" fill="url(#dg)" stroke="#34D399" stroke-opacity=".8"/>
+<circle cx="26" cy="{H / 2}" r="5" fill="#34D399"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></circle>
+<circle cx="26" cy="{H / 2}" r="5" stroke="#34D399"><animate attributeName="r" values="5;12" dur="1.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".8;0" dur="1.4s" repeatCount="indefinite"/></circle>
+<text x="44" y="{H / 2 + 5}" font-family="{FONT}" font-size="14" font-weight="800" fill="#ECFDF5" letter-spacing="2.5">TRY LIVE DEMO</text>
+<path d="M188 {H / 2 - 6}l7 6-7 6" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><animateTransform attributeName="transform" type="translate" values="0 0;5 0;0 0" dur="1.4s" repeatCount="indefinite"/></path>''']
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none">{"".join(b)}</svg>'
+    open(os.path.join(OUT, "btn-demo.svg"), "w", encoding="utf-8").write(svg)
+    print("btn-demo.svg")
+
+
 strip("badges-hero.svg", [("Python", "python"), ("SQL", "mysql"), ("AI / ML", "ai"), ("Data Science", "data"),
                           ("Deep Learning", "tensorflow")])
 strip("badges-stack.svg", [("Scikit-learn", "scikitlearn"), ("XGBoost", "boost"), ("LightGBM", "tree"), ("Keras", "keras"),
@@ -174,6 +188,7 @@ strip("badges-stack.svg", [("Scikit-learn", "scikitlearn"), ("XGBoost", "boost")
                            ("NLP", "nlp"), ("Computer Vision", "cv"), ("GenAI / LLMs", "gen"), ("AI Agents", "agent"), ("n8n", "n8n"),
                            ("Automation", "auto")])
 prototype_button()
+demo_button()
 connect_button("btn-linkedin.svg", "LINKEDIN", "linkedin", "Let's connect professionally", "#0A66C2")
 connect_button("btn-github.svg", "GITHUB", "github", "Explore my repositories", BLUE)
 connect_button("btn-email.svg", "EMAIL", "gmail", "Drop me a message", CYAN)

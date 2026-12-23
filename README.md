@@ -66,32 +66,23 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <div align="center">
 
-<a href="https://github.com/SAAD-MOMIN-37/Breast-Cancer-Prediction">
-  <img src="./assets/project-cancer.svg" width="100%" alt="Breast Cancer Prediction System"/>
-</a>
+<a href="https://github.com/SAAD-MOMIN-37/Breast-Cancer-Prediction"><img src="./assets/project-cancer.svg" width="100%" alt="Breast Cancer Prediction"/></a>
+<a href="https://breast-cancer-prediction-two.vercel.app"><img src="./assets/btn-demo.svg" alt="Try the Breast Cancer Prediction live demo"/></a>
 
-<a href="https://github.com/SAAD-MOMIN-37/Stock-Price-Prediction">
-  <img src="./assets/project-stock.svg" width="100%" alt="Stock Price Prediction System"/>
-</a>
+<br/><br/>
 
-<a href="https://github.com/SAAD-MOMIN-37/Movie-Recommender-System">
-  <img src="./assets/project-movie.svg" width="100%" alt="Movie Recommendation System"/>
-</a>
+<a href="https://github.com/SAAD-MOMIN-37/Stock-Price-Prediction"><img src="./assets/project-stock.svg" width="100%" alt="Stock Price Prediction"/></a>
+<a href="https://stock-price-prediction-lac-theta.vercel.app"><img src="./assets/btn-demo.svg" alt="Try the Stock Price Prediction live demo"/></a>
+
+<br/><br/>
+
+<a href="https://github.com/SAAD-MOMIN-37/AI-Lead-Generation-Agent"><img src="./assets/project-leadgen.svg" width="100%" alt="AI Lead Generation Agent"/></a>
+
+<br/><br/>
+
+<a href="https://github.com/SAAD-MOMIN-37/Movie-Recommender-System"><img src="./assets/project-movie.svg" width="100%" alt="Movie Recommender"/></a>
 
 </div>
-
-<details>
-<summary><b>🔍 Project deep-dive (click to expand)</b></summary>
-
-<br/>
-
-**🩺 Breast Cancer Prediction:** data preprocessing & feature preparation → multiple ML model evaluation → ensemble-based prediction → model optimization → API-based prediction workflow.
-
-**📈 Stock Price Prediction:** time-series preprocessing → GRU + LSTM forecasting → saved model integration → REST API prediction → interactive forecast configuration → full-stack deployment.
-
-**🎬 Movie Recommender:** text feature engineering → TF-IDF vectorization → cosine similarity → content-based recommendation → interactive recommendation interface.
-
-</details>
 
 <img src="./assets/divider.svg" width="100%"/>
 

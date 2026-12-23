@@ -1,7 +1,7 @@
 """Generates the animated pseudo-3D SVG assets for the GitHub profile README.
 All 3D shapes are real 3D points projected per keyframe and animated with SMIL,
 so they render inside GitHub's <img> sandbox (no JS needed)."""
-import math, random, os, sys, base64
+import math, random, os, re, sys, base64
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -236,24 +236,106 @@ def card_frame(W, H, accent):
 <rect x="16" y="16" width="250" height="{H-32}" rx="12" fill="#081127" stroke="#1B2B4F"/>'''
 
 
-def card(fname, idx, title, desc, chips, repo, accent, visual, caption):
-    W, H = 900, 230
-    b = [card_frame(W, H, accent)]
-    b.append(f'<g transform="translate(16 16)">{visual}'
-             f'<text x="125" y="188" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{CYAN}" letter-spacing="2" opacity=".8">{caption}</text></g>')
+ICON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons")
+PGLYPH = {
+    "nlp": '<path d="M4 5h16v10H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+    "boost": '<path d="M4 20V14M10 20V9M16 20V4M2 21h20"/>',
+    "search": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+    "vec": '<path d="M4 20L20 4M20 4h-6M20 4v6"/><path d="M4 20l6-14"/>',
+}
+
+
+def picon(key, x, y, size=14, color=CYAN):
+    s = size / 24
+    p = os.path.join(ICON_DIR, f"{key}.svg")
+    if os.path.exists(p):
+        d = re.search(r'<path d="([^"]+)"', open(p, encoding="utf-8").read()).group(1)
+        return f'<path transform="translate({n(x)} {n(y)}) scale({s:.3f})" d="{d}" fill="{color}"/>'
+    return (f'<g transform="translate({n(x)} {n(y)}) scale({s:.3f})" stroke="{color}" stroke-width="2.2" '
+            f'stroke-linecap="round" stroke-linejoin="round" fill="none">{PGLYPH[key]}</g>')
+
+
+PKT = ' keyTimes="0;.8;.85;1"'
+
+
+def card(fname, idx, title, desc, steps, logos, accent, visual, caption, live=False):
+    W, H = 900, 250
+    b = [card_frame(W, H, accent).replace(f'height="{H-32}"', f'height="{H-32}"')]
+    # moving border light + faint big index for depth
+    b.append(f'<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="18" stroke="{accent}" stroke-width="2.2" pathLength="1000" '
+             f'stroke-dasharray="70 930" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="1000;0" '
+             f'dur="7s" begin="{idx * 1.3:.1f}s" repeatCount="indefinite"/></rect>')
+    b.append(f'<text x="{W - 26}" y="{H - 26}" text-anchor="end" font-family="{FONT}" font-size="150" font-weight="900" '
+             f'fill="{accent}" fill-opacity=".05">{idx:02d}</text>')
+    b.append(f'<g transform="translate(16 26)">{visual}'
+             f'<text x="125" y="196" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{CYAN}" letter-spacing="2" opacity=".8">{caption}</text></g>')
     X = 298
-    b.append(f'<text x="{X}" y="50" font-family="{MONO}" font-size="12" fill="{accent}" letter-spacing="3">PROJECT {idx:02d}</text>')
-    b.append(f'<text x="{X}" y="86" font-family="{FONT}" font-size="28" font-weight="700" fill="#FFFFFF">{title}</text>')
-    for k, line in enumerate(desc):
-        b.append(f'<text x="{X}" y="{116 + k * 21}" font-family="{FONT}" font-size="14.5" fill="#A8B3CF">{line}</text>')
+    b.append(f'<text x="{X}" y="46" font-family="{MONO}" font-size="12" fill="{accent}" letter-spacing="3">PROJECT {idx:02d}</text>')
+    tag, tcol = ("LIVE DEMO", "#34D399") if live else ("OPEN SOURCE", CYAN)
+    tw = len(tag) * 7.4 + 34
+    tx = W - 28 - tw
+    b.append(f'<rect x="{n(tx)}" y="30" width="{n(tw)}" height="22" rx="11" fill="{tcol}" fill-opacity=".1" stroke="{tcol}" stroke-opacity=".55"/>'
+             f'<circle cx="{n(tx + 13)}" cy="41" r="3.5" fill="{tcol}">{anim("opacity", ["1", "0.25", "1"], 1.4)}</circle>'
+             f'<text x="{n(tx + 23)}" y="45.5" font-family="{MONO}" font-size="11" fill="{tcol}" letter-spacing="1.5">{tag}</text>')
+    b.append(f'<text x="{X}" y="82" font-family="{FONT}" font-size="27" font-weight="800" fill="#FFFFFF">{title}</text>')
+    b.append(f'<text x="{X}" y="108" font-family="{FONT}" font-size="14" fill="#A8B3CF">{desc}</text>')
+    # animated pipeline
+    PW, GAP, PY, D = 104, 14, 126, 5
+    cxs = [X + i * (PW + GAP) + PW / 2 for i in range(len(steps))]
+    b.append(f'<path d="M{n(cxs[0])} {PY + 14}H{n(cxs[-1])}" stroke="{accent}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 5">'
+             f'<animate attributeName="stroke-dashoffset" values="18;0" dur="1s" repeatCount="indefinite"/></path>')
+    b.append(f'<circle r="4" fill="#fff"><animateMotion path="M{n(cxs[0])} {PY + 14}H{n(cxs[-1])}" keyPoints="0;1;1" keyTimes="0;.8;1" '
+             f'calcMode="linear" dur="{D}s" repeatCount="indefinite"/>{anim("opacity", ["1", "1", "0", "0"], D, PKT)}</circle>')
+    for i, st in enumerate(steps):
+        x = X + i * (PW + GAP)
+        t = 0.8 * i / (len(steps) - 1)
+        kt = f"0;{max(t - .001, 0):.3f};{t:.3f};{min(t + .14, .999):.3f};1"
+        b.append(f'<rect x="{n(x)}" y="{PY}" width="{PW}" height="28" rx="8" fill="#0C1730" stroke="{accent}" stroke-opacity=".45"/>'
+                 f'<rect x="{n(x)}" y="{PY}" width="{PW}" height="28" rx="8" fill="{accent}" fill-opacity="0" stroke="{CYAN}" stroke-opacity="0">'
+                 f'<animate attributeName="fill-opacity" values="0;0;.28;0;0" keyTimes="{kt}" dur="{D}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="stroke-opacity" values="0;0;1;0;0" keyTimes="{kt}" dur="{D}s" repeatCount="indefinite"/></rect>'
+                 f'<text x="{n(x + PW / 2)}" y="{PY + 18}" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="#DCE7FF" letter-spacing=".8">{st}</text>')
+    # tech logos
     x = X
-    for t in chips:
-        s, w = chip(x, 160, t, accent, 11.5, 24)
-        b.append(s)
+    for label, key in logos:
+        w = len(label) * 6.6 + 40
+        b.append(f'<rect x="{n(x)}" y="176" width="{n(w)}" height="28" rx="14" fill="#0F1B36" stroke="#1E3566"/>'
+                 f'{picon(key, x + 10, 183, 14)}'
+                 f'<text x="{n(x + 30)}" y="194.5" font-family="{FONT}" font-size="11.5" font-weight="600" fill="#DCE7FF">{label}</text>')
         x += w + 8
-    b.append(f'<text x="{X}" y="210" font-family="{MONO}" font-size="12" fill="{CYAN}">→ github.com/SAAD-MOMIN-37/{repo}'
-             f'{anim("opacity", ["0.55", "1", "0.55"], 2.5)}</text>')
+    # call to action
+    b.append(f'<text x="{W - 28}" y="{H - 22}" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" fill="{CYAN}" letter-spacing="2">'
+             f'VIEW CODE<tspan dx="6">→<animate attributeName="dx" values="6;12;6" dur="1.4s" repeatCount="indefinite"/></tspan></text>')
     save(fname, "".join(b), W, H)
+
+
+def funnel_visual():
+    out = [f'<defs><radialGradient id="fg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{CYAN}" stop-opacity=".5"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient></defs>']
+    rings = [(28, 92, 12), (58, 70, 10), (86, 48, 8), (110, 26, 6)]
+    out.append(f'<path d="M{125 - 92} 28L{125 - 26} 110M{125 + 92} 28L{125 + 26} 110" stroke="{BLUE}" stroke-opacity=".5"/>')
+    for k, (y, rx, ry) in enumerate(rings):
+        out.append(f'<ellipse cx="125" cy="{y}" rx="{rx}" ry="{ry}" stroke="{CYAN if k == 0 else BLUE}" stroke-opacity="{.9 - k * .15:.2f}" fill="{BLUE}" fill-opacity=".06">'
+                   f'{anim("stroke-opacity", ["0.3", "0.9", "0.3"], 2.4, beg(k * .3))}</ellipse>')
+    rnd = random.Random(11)
+    for i in range(16):
+        x0 = 125 + rnd.uniform(-80, 80)
+        good = i % 3 == 0
+        row = (i // 3) % 4
+        end = f"L125 122L{n(125 + (row - 1.5) * 4)} {138 + row * 9}" if good else "L125 116"
+        d = f"M{n(x0)} 10Q{n(x0 * .4 + 75)} 70 125 112{end}"
+        dur, bg = rnd.uniform(2.6, 3.6), rnd.uniform(0, 3.5)
+        col = CYAN if good else "#5B6B91"
+        out.append(f'<circle r="{3.4 if good else 2.4}" fill="{col}"><animateMotion path="{d}" dur="{n(dur)}s" begin="{n(bg)}s" repeatCount="indefinite"/>'
+                   f'{anim("opacity", ["0", "1", "1", "0"] if not good else ["0", "1", "1", "1"], n(dur), beg(bg))}</circle>')
+    # google-sheets-like output grid
+    out.append(f'<rect x="70" y="132" width="110" height="40" rx="5" fill="#0C1730" stroke="#34D399" stroke-opacity=".6"/>')
+    for r in range(4):
+        y = 136 + r * 9
+        out.append(f'<rect x="74" y="{y}" width="102" height="7" rx="2" fill="#34D399" fill-opacity=".08">'
+                   f'{anim("fill-opacity", ["0.08", "0.6", "0.08"], 3.2, beg(r * .8))}</rect>'
+                   f'<path d="M100 {y}v7M140 {y}v7" stroke="#0C1730"/>')
+    out.append(f'<circle cx="125" cy="116" r="16" fill="url(#fg)">{anim("r", ["12", "20", "12"], 1.6)}</circle>')
+    return "".join(out)
 
 
 def dna_visual():
@@ -539,18 +621,26 @@ def direction():
 
 hero()
 divider()
-card("project-cancer.svg", 1, "Breast Cancer Prediction System",
-     ["End-to-end ML system for breast cancer classification using", "supervised learning, ensemble techniques &amp; API-based prediction."],
-     ["Python", "Scikit-learn", "XGBoost", "Pandas", "NumPy"], "Breast-Cancer-Prediction", "#FF6B9D",
-     dna_visual(), "ENSEMBLE CLASSIFIER")
-card("project-stock.svg", 2, "Stock Price Prediction System",
-     ["Full-stack deep learning app: GRU + LSTM forecasting served via", "FastAPI with an interactive React / TypeScript frontend."],
-     ["TensorFlow", "GRU", "LSTM", "FastAPI", "React", "TypeScript"], "Stock-Price-Prediction", BLUE,
-     stock_visual(), "GRU + LSTM FORECAST")
-card("project-movie.svg", 3, "Movie Recommendation System",
-     ["Content-based recommendation engine using NLP feature", "representation, TF-IDF vectors &amp; cosine similarity scoring."],
-     ["Python", "Scikit-learn", "NLP", "TF-IDF", "Cosine Similarity"], "Movie-Recommender-System", "#8B5CF6",
-     movie_visual(), "CONTENT-BASED RECS")
+card("project-cancer.svg", 1, "Breast Cancer Prediction",
+     "Ensemble ML that classifies tumours as malignant or benign (Wisconsin dataset).",
+     ["DATASET", "PREPROCESS", "MULTI-MODEL", "ENSEMBLE", "PREDICT"],
+     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("XGBoost", "boost"), ("Pandas", "pandas"), ("TypeScript", "typescript")],
+     "#FF6B9D", dna_visual(), "ENSEMBLE CLASSIFIER", live=True)
+card("project-stock.svg", 2, "Stock Price Prediction",
+     "Hybrid GRU + LSTM forecasting trained on S&amp;P 500 history, with an interactive app.",
+     ["S&amp;P 500 DATA", "SCALERS", "GRU + LSTM", "FASTAPI", "REACT UI"],
+     [("TensorFlow", "tensorflow"), ("Keras", "keras"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
+     BLUE, stock_visual(), "GRU + LSTM FORECAST", live=True)
+card("project-movie.svg", 4, "Movie Recommender",
+     "Content-based engine that suggests the 10 most similar films from TMDB 5000.",
+     ["TMDB 5000", "FEATURES", "TF-IDF", "COSINE SIM", "TOP-10 RECS"],
+     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("Pandas", "pandas"), ("NLP", "nlp"), ("Jupyter", "jupyter")],
+     "#8B5CF6", movie_visual(), "CONTENT-BASED RECS")
+card("project-leadgen.svg", 3, "AI Lead Generation Agent",
+     "Finds, scores and logs prospects on autopilot: Tavily search + Gemini + Sheets.",
+     ["ICP QUERY", "TAVILY SEARCH", "GEMINI SCORE", "RANK LEADS", "GOOGLE SHEETS"],
+     [("Python", "python"), ("Gemini", "googlegemini"), ("Tavily", "search"), ("Google Sheets", "googlesheets")],
+     "#34D399", funnel_visual(), "AI SALES AGENT")
 timeline()
 achievement()
 direction()
