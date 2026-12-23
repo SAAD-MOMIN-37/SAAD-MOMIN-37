@@ -425,6 +425,138 @@ def movie_visual():
     return "".join(out)
 
 
+# ---------------------------------------------------------------- ABOUT: ANIMATED CODE EDITOR
+def about():
+    K, C, A, O, S, M, F = "#C792EA", CYAN, "#DCE7FF", "#89DDFF", "#9ECBFF", "#5B6B91", "#82AAFF"
+    L = [
+        [("class ", K), ("Saad", C), (":", O)],
+        [("    role          ", A), ("= ", O), ('"AI/ML Engineer"', S)],
+        [("    education     ", A), ("= ", O), ('"BEng CSE (AI &amp; ML) · University of Mumbai · 2023 – 2027"', S)],
+        [("    location      ", A), ("= ", O), ('"India"', S)],
+        [("    now           ", A), ("= ", O), ('"AI Automation Intern @ Bizdaftar UK"', S)],
+        [],
+        [("    interests     ", A), ("= [", O), ('"Time-series forecasting"', S), (", ", O), ('"NLP &amp; recommenders"', S), (",", O)],
+        [("                     ", A), ('"Ensemble learning"', S), (", ", O), ('"AI for logistics"', S), (", ", O), ('"AI automation"', S), ("]", O)],
+        [("    languages     ", A), ("= [", O), ('"Python"', S), (", ", O), ('"SQL"', S), ("]", O)],
+        [("    ml            ", A), ("= [", O), ('"Scikit-learn"', S), (", ", O), ('"XGBoost"', S), (", ", O), ('"LightGBM"', S), (", ", O), ('"SMOTE"', S), ("]", O)],
+        [("    deep_learning ", A), ("= [", O), ('"TensorFlow"', S), (", ", O), ('"Keras"', S), (", ", O), ('"PyTorch"', S), (", ", O), ('"LSTM"', S), (", ", O), ('"GRU"', S), ("]", O)],
+        [("    automation    ", A), ("= [", O), ('"n8n"', S), (", ", O), ('"AI agents"', S), (", ", O), ('"Email automation"', S), ("]", O)],
+        [],
+        [("    def ", K), ("mindset", F), ("(", O), ("self", K), ("):", O)],
+        [("        return ", K), ('"Build → Evaluate → Deploy"', S)],
+    ]
+    LH, TOP, GX = 21, 74, 66
+    W = 900
+    H = TOP + len(L) * LH + 52
+    b = [f'''<defs><linearGradient id="ed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BLUE}"/><stop offset=".5" stop-color="#1B2B4F"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
+<linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity=".22"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></linearGradient></defs>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="#0A0F1F" stroke="url(#ed)" stroke-width="1.5"/>
+<path d="M1 46V17a16 16 0 0 1 16-16h{W - 34}a16 16 0 0 1 16 16v29z" fill="#0E1530"/>
+<path d="M1 46H{W - 1}" stroke="#1B2B4F"/>
+<circle cx="24" cy="24" r="6" fill="#FF5F57"/><circle cx="44" cy="24" r="6" fill="#FEBC2E"/><circle cx="64" cy="24" r="6" fill="#28C840"/>
+<rect x="92" y="10" width="128" height="36" rx="8" fill="#0A0F1F"/><path d="M92 46h128" stroke="#0A0F1F" stroke-width="2"/>
+<rect x="92" y="10" width="128" height="2" fill="{CYAN}"/>
+{_pyicon(104, 20)}<text x="126" y="33" font-family="{MONO}" font-size="12.5" fill="#DCE7FF">saad.py</text>
+<text x="240" y="33" font-family="{MONO}" font-size="12.5" fill="#5B6B91">profile.md</text>
+<text x="{W - 24}" y="33" text-anchor="end" font-family="{MONO}" font-size="11" fill="#5B6B91" letter-spacing="1">PYTHON 3.11 · UTF-8</text>
+<rect x="0" y="{H - 30}" width="{W}" height="1" fill="#1B2B4F"/>''']
+    step = 0.22
+    for i, line in enumerate(L):
+        y = TOP + i * LH
+        t = 0.3 + i * step
+        b.append(f'<text x="{GX - 22}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="12" fill="#33415E">{i + 1}</text>')
+        if not line:
+            continue
+        spans = "".join(f'<tspan fill="{c}">{tx}</tspan>' for tx, c in line)
+        b.append(f'<text x="{GX}" y="{y}" font-family="{MONO}" font-size="13.5" xml:space="preserve" opacity="0">{spans}'
+                 f'<animate attributeName="opacity" values="0;1" dur=".25s" begin="{t:.2f}s" fill="freeze"/></text>')
+    # current-line highlight + caret walking down as lines appear, then parking on the last line
+    ys = [TOP + i * LH for i in range(len(L))]
+    last_t = 0.3 + (len(L) - 1) * step
+    vals = ";".join(n(y - 15) for y in ys)
+    kts = ";".join(f"{(0.3 + i * step) / (last_t + .3):.3f}" for i in range(len(L)))
+    b.append(f'<rect x="{GX - 8}" y="{ys[0] - 15}" width="{W - GX - 10}" height="{LH}" fill="url(#hl)">'
+             f'<animate attributeName="y" values="{ys[0] - 15};{vals}" keyTimes="0;{kts}" dur="{last_t + .3:.2f}s" calcMode="discrete" fill="freeze"/></rect>')
+    end_x = GX + len('        return "Build → Evaluate → Deploy"') * 7.4 + 6
+    b.append(f'<rect x="{n(end_x)}" y="{ys[-1] - 13}" width="8" height="17" fill="{CYAN}" opacity="0">'
+             f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.01;.5;.51;1" dur="1s" begin="{last_t + .3:.2f}s" repeatCount="indefinite"/></rect>')
+    # status bar
+    b.append(f'<circle cx="20" cy="{H - 15}" r="4" fill="#34D399">{anim("opacity", ["1", "0.3", "1"], 1.6)}</circle>'
+             f'<text x="32" y="{H - 11}" font-family="{MONO}" font-size="11" fill="#7C8AA8">main · ready to build</text>'
+             f'<text x="{W - 20}" y="{H - 11}" text-anchor="end" font-family="{MONO}" font-size="11" fill="#7C8AA8">Ln {len(L)}, Col 43 · Spaces: 4</text>')
+    save("about.svg", "".join(b), W, H)
+
+
+def _pyicon(x, y):
+    p = os.path.join(ICON_DIR, "python.svg")
+    d = re.search(r'<path d="([^"]+)"', open(p, encoding="utf-8").read()).group(1)
+    return f'<path transform="translate({x} {y}) scale(.6)" d="{d}" fill="#FEBC2E"/>'
+
+
+# ---------------------------------------------------------------- SKILL MATRIX
+def skills():
+    W, H = 900, 300
+    cols = [
+        ("MACHINE LEARNING", "boost", "#FF6B9D", ["Predictive Modelling", "Scikit-learn · XGBoost", "LightGBM · Ensembles", "Feature Engineering", "Evaluation · Tuning · SMOTE"]),
+        ("DEEP LEARNING", "tensorflow", BLUE, ["TensorFlow · Keras", "PyTorch", "Neural Networks", "Computer Vision", "LSTM · GRU · Time-Series"]),
+        ("DATA &amp; NLP", "nlp", "#8B5CF6", ["Pandas · NumPy · SQL", "EDA · Statistics", "Data Visualisation", "TF-IDF · Cosine Similarity", "NLP · GenAI / LLMs"]),
+        ("AUTOMATION", "n8nglyph", "#34D399", ["n8n Workflows", "AI Agents", "Email Automation", "Streamlit · Jupyter", "Git · GitHub · VS Code"]),
+    ]
+    PW, G = 207, 12
+    b = [f'<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101C3A"/><stop offset="1" stop-color="#080D1C"/></linearGradient></defs>']
+    for i, (title, ic, col, items) in enumerate(cols):
+        x = 6 + i * (PW + G)
+        d = .15 + i * .18
+        b.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".5s" begin="{d:.2f}s" fill="freeze"/>'
+                 f'<animateTransform attributeName="transform" type="translate" values="0 18;0 0" dur=".5s" begin="{d:.2f}s" fill="freeze"/>'
+                 # 3D slab: side + bottom faces under the panel
+                 f'<path d="M{x + PW} {14}l8 8v{H - 36}l-8 8z" fill="{col}" fill-opacity=".18"/>'
+                 f'<path d="M{x} {H - 6}l8 8h{PW}l-8-8z" fill="{col}" fill-opacity=".12" transform="translate(0 -8)"/>'
+                 f'<rect x="{x}" y="6" width="{PW}" height="{H - 20}" rx="14" fill="url(#pg)" stroke="{col}" stroke-opacity=".45"/>'
+                 f'<rect x="{x + 18}" y="6" width="{PW - 36}" height="3" rx="1.5" fill="{col}">'
+                 f'{anim("opacity", ["0.4", "1", "0.4"], 2.4, beg(i * .6))}</rect>'
+                 f'<circle cx="{x + 34}" cy="44" r="18" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".5"/>')
+        if ic == "n8nglyph":
+            b.append(f'<g transform="translate({x + 22} {32}) scale(1)" stroke="{col}" stroke-width="2" fill="none" stroke-linecap="round">'
+                     '<circle cx="2.6" cy="12" r="1.9"/><circle cx="8.8" cy="12" r="1.9"/><circle cx="21" cy="7.6" r="1.9"/><circle cx="18.6" cy="16.4" r="1.9"/>'
+                     '<path d="M4.5 12h2.4M10.7 12H12.6c1 0 1.4-.8 1.6-1.9.2-1.2.7-2.5 2.1-2.5h2.8M12.6 12c1 0 1.4.8 1.6 1.9.2 1.2.7 2.5 2.1 2.5h.4"/></g>')
+        else:
+            b.append(picon(ic, x + 23, 33, 22, col))
+        b.append(f'<text x="{x + 62}" y="49" font-family="{FONT}" font-size="12" font-weight="800" fill="#fff" letter-spacing=".6">{title}</text>'
+                 f'<path d="M{x + 18} 76H{x + PW - 18}" stroke="#1E3566"/>')
+        for k, it in enumerate(items):
+            y = 106 + k * 34
+            dd = d + .35 + k * .1
+            b.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".35s" begin="{dd:.2f}s" fill="freeze"/>'
+                     f'<rect x="{x + 18}" y="{y - 9}" width="6" height="6" rx="1.5" fill="{col}" transform="rotate(45 {x + 21} {y - 6})"/>'
+                     f'<text x="{x + 34}" y="{y - 1}" font-family="{FONT}" font-size="13" fill="#C9D4EC">{it}</text></g>')
+        b.append('</g>')
+    save("skills.svg", "".join(b), W, H)
+
+
+# ---------------------------------------------------------------- SECTION HEADERS
+def section_headers():
+    items = ["WHO I AM", "WHAT I WORK WITH", "FEATURED PROJECTS", "EXPERIENCE", "ACHIEVEMENTS",
+             "CURRENT DIRECTION", "GITHUB ACTIVITY", "3D CONTRIBUTION CITY", "LET'S CONNECT"]
+    W, H = 900, 70
+    for i, t in enumerate(items, 1):
+        tw = sum(19 if c in "MW" else 8 if c in "I '" else 15.2 for c in t) + 1.8 * len(t)
+        lx = 118 + tw + 22
+        b = [f'''<defs><linearGradient id="hn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CYAN}"/><stop offset="1" stop-color="{BLUE}"/></linearGradient>
+<linearGradient id="hl" x1="{n(lx)}" y1="0" x2="{W}" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{CYAN}" stop-opacity=".9"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></linearGradient></defs>''']
+        # extruded 3D number
+        for k in range(5, 0, -1):
+            b.append(f'<text x="{6 + k}" y="{52 + k}" font-family="{FONT}" font-size="46" font-weight="900" fill="#0F2A66" fill-opacity="{.25 + .1 * (5 - k)}">{i:02d}</text>')
+        b.append(f'<text x="6" y="52" font-family="{FONT}" font-size="46" font-weight="900" fill="url(#hn)">{i:02d}</text>')
+        b.append(f'<path d="M96 18v38" stroke="#1E3566" stroke-width="2"/>')
+        b.append(f'<text x="118" y="46" font-family="{FONT}" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="1.8">{t.replace("&", "&amp;")}</text>')
+        b.append(f'<path d="M{n(lx)} 38H{W - 4}" stroke="url(#hl)" stroke-width="2"/>'
+                 f'<circle cy="38" r="3.5" fill="#fff"><animate attributeName="cx" values="{n(lx)};{W - 40};{n(lx)}" dur="6s" repeatCount="indefinite"/>'
+                 f'{anim("opacity", ["1", "0.2", "1"], 6)}</circle>'
+                 f'<rect x="{n(lx)}" y="34" width="8" height="8" fill="{CYAN}" transform="rotate(45 {n(lx + 4)} 38)"/>')
+        save(f"h{i:02d}.svg", "".join(b), W, H)
+
+
 # ---------------------------------------------------------------- TIMELINE
 def timeline():
     W, H = 900, 250
@@ -641,6 +773,9 @@ card("project-leadgen.svg", 3, "AI Lead Generation Agent",
      ["ICP QUERY", "TAVILY SEARCH", "GEMINI SCORE", "RANK LEADS", "GOOGLE SHEETS"],
      [("Python", "python"), ("Gemini", "googlegemini"), ("Tavily", "search"), ("Google Sheets", "googlesheets")],
      "#34D399", funnel_visual(), "AI SALES AGENT")
+about()
+skills()
+section_headers()
 timeline()
 achievement()
 direction()

@@ -14,41 +14,19 @@
 
 </div>
 
-<img src="./assets/divider.svg" width="100%"/>
+<img src="./assets/h01.svg" width="100%" alt="01 — WHO I AM"/>
 
-## `01` — WHO I AM
-
-```python
-class Saad:
-    role        = "AI/ML Engineer"
-    education   = "BEng CSE (AI & ML) · University of Mumbai · 2023 – 2027"
-    location    = "India 🇮🇳"
-
-    interests   = ["Time-series forecasting", "NLP & recommendation systems",
-                   "Ensemble learning", "AI for logistics & accessibility", "AI-driven automation"]
-    languages   = ["Python", "SQL"]
-    ml          = ["Scikit-learn", "XGBoost", "LightGBM", "SMOTE", "Hyperparameter tuning"]
-    deep_learning = ["TensorFlow", "Keras", "PyTorch", "LSTM", "GRU", "Computer Vision"]
-    tools       = ["Streamlit", "Jupyter", "Git", "GitHub", "VS Code", "AI agents"]
-
-    def mindset(self):
-        return "Build → Evaluate → Deploy"
-```
+<div align="center">
+  <img src="./assets/about.svg" width="100%" alt="class Saad: AI/ML Engineer · BEng CSE (AI &amp; ML), University of Mumbai · AI Automation Intern @ Bizdaftar UK"/>
+</div>
 
 I enjoy building **end-to-end AI/ML applications**: from data preprocessing and model development to evaluation, interactive interfaces, automation and deployment.
 
-<img src="./assets/divider.svg" width="100%"/>
-
-## `02` — WHAT I WORK WITH
+<img src="./assets/h02.svg" width="100%" alt="02 — WHAT I WORK WITH"/>
 
 <div align="center">
 
-| 🧠 Machine Learning | 🔮 Deep Learning | 📊 Data & NLP | ⚙️ Tools & Automation |
-|:---:|:---:|:---:|:---:|
-| Predictive Modelling | TensorFlow · Keras · PyTorch | Pandas · NumPy · SQL | Streamlit · Joblib |
-| Scikit-learn · XGBoost · LightGBM | Neural Networks · Computer Vision | EDA · Statistics · Data Viz | Jupyter · VS Code |
-| Ensembles · Feature Engineering | LSTM · GRU | TF-IDF · Cosine Similarity | Git · GitHub |
-| Evaluation · Tuning · SMOTE | Time-Series Modelling | NLP · GenAI / LLMs | AI Agents · n8n · Email Automation |
+<img src="./assets/skills.svg" width="100%" alt="Machine Learning · Deep Learning · Data &amp; NLP · Automation"/>
 
 <br/>
 
@@ -60,9 +38,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 </div>
 
-<img src="./assets/divider.svg" width="100%"/>
-
-## `03` — FEATURED PROJECTS
+<img src="./assets/h03.svg" width="100%" alt="03 — FEATURED PROJECTS"/>
 
 <div align="center">
 
@@ -84,17 +60,13 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 </div>
 
-<img src="./assets/divider.svg" width="100%"/>
-
-## `04` — EXPERIENCE
+<img src="./assets/h04.svg" width="100%" alt="04 — EXPERIENCE"/>
 
 <div align="center">
   <img src="./assets/experience.svg" width="100%" alt="Experience timeline"/>
 </div>
 
-<img src="./assets/divider.svg" width="100%"/>
-
-## `05` — ACHIEVEMENTS
+<img src="./assets/h05.svg" width="100%" alt="05 — ACHIEVEMENTS"/>
 
 <div align="center">
 
@@ -106,17 +78,13 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 </div>
 
-<img src="./assets/divider.svg" width="100%"/>
-
-## `06` — CURRENT DIRECTION
+<img src="./assets/h06.svg" width="100%" alt="06 — CURRENT DIRECTION"/>
 
 <div align="center">
   <img src="./assets/direction.svg" width="100%" alt="ML → DL → NLP + LLMs → Generative AI → Production AI"/>
 </div>
 
-<img src="./assets/divider.svg" width="100%"/>
-
-## `07` — GITHUB ACTIVITY
+<img src="./assets/h07.svg" width="100%" alt="07 — GITHUB ACTIVITY"/>
 
 <div align="center">
 
@@ -129,9 +97,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 </div>
 
-<img src="./assets/divider.svg" width="100%"/>
-
-## `08` — 3D CONTRIBUTION CITY
+<img src="./assets/h08.svg" width="100%" alt="08 — 3D CONTRIBUTION CITY"/>
 
 <div align="center">
 
@@ -143,9 +109,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 </div>
 
-<img src="./assets/divider.svg" width="100%"/>
-
-## `09` — LET'S CONNECT
+<img src="./assets/h09.svg" width="100%" alt="09 — LET'S CONNECT"/>
 
 <div align="center">
 
