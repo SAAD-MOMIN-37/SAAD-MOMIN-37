@@ -559,30 +559,76 @@ def section_headers():
 
 # ---------------------------------------------------------------- TIMELINE
 def timeline():
-    W, H = 900, 250
-    b = [f'''<defs><linearGradient id="tl" x1="60" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset=".15" stop-color="{BLUE}"/><stop offset=".85" stop-color="{CYAN}"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></linearGradient></defs>
-<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="#070C1A" stroke="#1B2B4F"/>
-<line x1="60" y1="95" x2="840" y2="95" stroke="url(#tl)" stroke-width="2.5"/>
-<circle r="4" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M60 95H840"/></circle>
-<circle r="12" fill="{CYAN}" opacity=".25"><animateMotion dur="5s" repeatCount="indefinite" path="M60 95H840"/></circle>''']
-    items = [(160, "AUG 2025 — OCT 2025", "Machine Learning Intern", "Acmegrade",
-              ["End-to-end supervised &amp; unsupervised", "ML: preprocessing to deployment."], BLUE),
-             (450, "JUL 2026 — AUG 2026", "Data Science Intern", "Saiket Systems",
-              ["Customer churn prediction,", "EDA &amp; data preprocessing."], "#4FA3FF"),
-             (740, "DEC 2026 — PRESENT", "AI Automation Intern", "Bizdaftar UK",
-              ["Lead-gen system, email automation", "&amp; an AI CMO branding agent."], CYAN)]
-    for k, (x, date, role, comp, desc, col) in enumerate(items):
+    """Career staircase: each role is a floating card over a glowing isometric pedestal; a comet climbs the steps."""
+    W, H = 900, 370
+    items = [(152, 318, "AUG 2025 — OCT 2025", "Machine Learning Intern", "Acmegrade",
+              ["Supervised &amp; unsupervised ML", "preprocessing → deployment"], BLUE, "01"),
+             (450, 270, "JUL 2026 — AUG 2026", "Data Science Intern", "Saiket Systems",
+              ["Customer churn prediction", "EDA &amp; data preprocessing"], "#4FA3FF", "02"),
+             (748, 222, "DEC 2026 — PRESENT", "AI Automation Intern", "Bizdaftar UK",
+              ["Lead-gen system · email automation", "AI CMO branding agent"], CYAN, "03")]
+    HW, HD, TH = 118, 24, 18          # pedestal half-width, half-depth, thickness
+    b = [f'''<defs><radialGradient id="eg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{CYAN}" stop-opacity=".35"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399" stop-opacity=".35"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></linearGradient>
+<linearGradient id="cardg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111E3D"/><stop offset="1" stop-color="#0A1226"/></linearGradient>
+<pattern id="egrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#13213F" stroke-width="1"/></pattern>
+<clipPath id="ecl"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18"/></clipPath></defs>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="#070C1A"/>
+<g clip-path="url(#ecl)"><g transform="translate(450 300) scale(1 .35) rotate(45)" opacity=".7"><rect x="-700" y="-700" width="1400" height="1400" fill="url(#egrid)"/></g>
+<rect x="0" y="0" width="{W}" height="120" fill="#070C1A" opacity=".75"/></g>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" stroke="#1B2B4F"/>''']
+    # climbing path between pedestals
+    pts = [(x, y) for x, y, *_ in items]
+    d = f"M{pts[0][0]} {pts[0][1]}"
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        mx = (x1 + x2) / 2
+        d += f"C{n(mx)} {y1} {n(mx)} {y2} {x2} {y2}"
+    b.append(f'<path d="{d}" stroke="{BLUE}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 8">'
+             f'<animate attributeName="stroke-dashoffset" values="28;0" dur="1.2s" repeatCount="indefinite"/></path>')
+    for k, (x, y, date, role, comp, desc, col, idx) in enumerate(items):
         now = k == len(items) - 1
-        b.append(f'<text x="{x}" y="62" text-anchor="middle" font-family="{MONO}" font-size="11.5" fill="{col}" letter-spacing="2">{date}</text>')
-        b.append(f'<circle cx="{x}" cy="95" r="10" stroke="{col}" fill="none">{anim("r", ["9", "24" if now else "20"], 1.6 if now else 2.2, beg(k * 0.6))}'
-                 f'{anim("opacity", ["0.9", "0"], 1.6 if now else 2.2, beg(k * 0.6))}</circle>')
-        b.append(f'<circle cx="{x}" cy="95" r="{11 if now else 9}" fill="#070C1A" stroke="{col}" stroke-width="2"/>'
-                 f'<circle cx="{x}" cy="95" r="{5 if now else 4}" fill="{"#22C55E" if now else col}">'
-                 f'{anim("opacity", ["1", "0.35", "1"], 1.4) if now else ""}</circle>')
-        b.append(f'<text x="{x}" y="138" text-anchor="middle" font-family="{FONT}" font-size="19" font-weight="700" fill="#fff">{role}</text>')
-        b.append(f'<text x="{x}" y="161" text-anchor="middle" font-family="{FONT}" font-size="14.5" font-weight="600" fill="{col}">{comp}</text>')
+        pc = "#34D399" if now else col
+        # pedestal: glow, side faces, top face, pulsing rim
+        b.append(f'<ellipse cx="{x}" cy="{y + 10}" rx="{HW + 30}" ry="{HD + 16}" fill="url(#eg)" opacity="{.9 if now else .5}"/>')
+        b.append(f'<path d="M{x - HW} {y}L{x} {y + HD}V{y + HD + TH}L{x - HW} {y + TH}z" fill="{pc}" fill-opacity=".22"/>'
+                 f'<path d="M{x + HW} {y}L{x} {y + HD}V{y + HD + TH}L{x + HW} {y + TH}z" fill="{pc}" fill-opacity=".12"/>'
+                 f'<path d="M{x - HW} {y}L{x} {y - HD}L{x + HW} {y}L{x} {y + HD}z" fill="#0E1A36" stroke="{pc}" stroke-width="1.6"/>')
+        b.append(f'<path d="M{x - HW + 26} {y}L{x} {y - HD + 5.3}L{x + HW - 26} {y}L{x} {y + HD - 5.3}z" stroke="{pc}" stroke-opacity=".6">'
+                 f'{anim("stroke-opacity", ["0.15", "0.9", "0.15"], 2.4, beg(k * .5))}</path>')
+        b.append(f'<text x="{x}" y="{y + 5}" text-anchor="middle" font-family="{FONT}" font-size="15" font-weight="900" fill="{pc}" '
+                 f'transform="translate({x} {y}) scale(1 .5) translate({-x} {-y})" letter-spacing="3">{idx}</text>')
+        if now:
+            b.append(f'<path d="M{x - 70} {y}L{x - 70} {y - 190}H{x + 70}V{y}z" fill="url(#beam)">{anim("opacity", ["0.5", "1", "0.5"], 2.2)}</path>')
+            rnd = random.Random(5)
+            for p in range(9):
+                px = x + rnd.uniform(-60, 60)
+                dur, bg = rnd.uniform(2, 3.4), rnd.uniform(0, 3)
+                b.append(f'<circle cx="{n(px)}" r="{n(rnd.uniform(1.2, 2.4))}" fill="#34D399">'
+                         f'<animate attributeName="cy" values="{y};{y - 170}" dur="{n(dur)}s" begin="{n(bg)}s" repeatCount="indefinite"/>'
+                         f'<animate attributeName="opacity" values="0;1;0" dur="{n(dur)}s" begin="{n(bg)}s" repeatCount="indefinite"/></circle>')
+        # floating card
+        CW, CH = 248, 132
+        cx0, cy0 = x - CW / 2, y - HD - 28 - CH
+        dl = .2 + k * .25
+        b.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".5s" begin="{dl:.2f}s" fill="freeze"/>'
+                 f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="4s" begin="{k * .7:.1f}s" repeatCount="indefinite"/>'
+                 f'<path d="M{x} {cy0 + CH}V{y - HD + 6}" stroke="{pc}" stroke-opacity=".5" stroke-dasharray="2 4"/>'
+                 f'<rect x="{n(cx0)}" y="{n(cy0)}" width="{CW}" height="{CH}" rx="14" fill="url(#cardg)" stroke="{pc}" stroke-opacity=".6"/>'
+                 f'<rect x="{n(cx0 + 18)}" y="{n(cy0)}" width="{CW - 36}" height="2.5" rx="1.2" fill="{pc}"/>'
+                 f'<text x="{n(cx0 + 18)}" y="{n(cy0 + 27)}" font-family="{MONO}" font-size="10.5" fill="{pc}" letter-spacing="1.6">{date}</text>')
+        if now:
+            b.append(f'<rect x="{n(cx0 + CW - 66)}" y="{n(cy0 + 14)}" width="50" height="18" rx="9" fill="#34D399" fill-opacity=".15" stroke="#34D399" stroke-opacity=".7"/>'
+                     f'<circle cx="{n(cx0 + CW - 55)}" cy="{n(cy0 + 23)}" r="3" fill="#34D399">{anim("opacity", ["1", "0.25", "1"], 1.2)}</circle>'
+                     f'<text x="{n(cx0 + CW - 47)}" y="{n(cy0 + 27)}" font-family="{MONO}" font-size="9.5" font-weight="700" fill="#34D399" letter-spacing="1">NOW</text>')
+        b.append(f'<text x="{n(cx0 + 18)}" y="{n(cy0 + 54)}" font-family="{FONT}" font-size="18" font-weight="800" fill="#fff">{comp}</text>'
+                 f'<text x="{n(cx0 + 18)}" y="{n(cy0 + 74)}" font-family="{FONT}" font-size="13" font-weight="600" fill="{col}">{role}</text>'
+                 f'<path d="M{n(cx0 + 18)} {n(cy0 + 86)}H{n(cx0 + CW - 18)}" stroke="#1E3566"/>')
         for i, l in enumerate(desc):
-            b.append(f'<text x="{x}" y="{192 + i * 19}" text-anchor="middle" font-family="{FONT}" font-size="12.5" fill="#9FB3D9">{l}</text>')
+            b.append(f'<text x="{n(cx0 + 18)}" y="{n(cy0 + 104 + i * 17)}" font-family="{FONT}" font-size="12" fill="#A8B3CF">› {l}</text>')
+        b.append('</g>')
+    # comet climbing the career path, pausing at the top
+    b.append(f'<circle r="14" fill="{CYAN}" opacity=".22"><animateMotion path="{d}" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear" dur="6s" repeatCount="indefinite"/></circle>'
+             f'<circle r="5" fill="#fff"><animateMotion path="{d}" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear" dur="6s" repeatCount="indefinite"/></circle>')
     save("experience.svg", "".join(b), W, H)
 
 
