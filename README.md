@@ -48,7 +48,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 | Predictive Modelling | TensorFlow · Keras · PyTorch | Pandas · NumPy · SQL | Streamlit · Joblib |
 | Scikit-learn · XGBoost · LightGBM | Neural Networks · Computer Vision | EDA · Statistics · Data Viz | Jupyter · VS Code |
 | Ensembles · Feature Engineering | LSTM · GRU | TF-IDF · Cosine Similarity | Git · GitHub |
-| Evaluation · Tuning · SMOTE | Time-Series Modelling | NLP · GenAI / LLMs | AI Agents · Email Automation |
+| Evaluation · Tuning · SMOTE | Time-Series Modelling | NLP · GenAI / LLMs | AI Agents · n8n · Email Automation |
 
 <br/>
 
@@ -56,7 +56,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <br/><br/>
 
-<img src="./assets/badges-stack.svg" alt="Scikit-learn, XGBoost, LightGBM, Keras, Pandas, NumPy, Jupyter, Streamlit, NLP, Computer Vision, GenAI, AI Agents, Automation"/>
+<img src="./assets/badges-stack.svg" alt="Scikit-learn, XGBoost, LightGBM, Keras, Pandas, NumPy, Jupyter, Streamlit, NLP, Computer Vision, GenAI, AI Agents, n8n, Automation"/>
 
 </div>
 

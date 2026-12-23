@@ -169,7 +169,7 @@ strip("badges-hero.svg", [("Python", "python"), ("SQL", "mysql"), ("AI / ML", "a
                           ("Deep Learning", "tensorflow")])
 strip("badges-stack.svg", [("Scikit-learn", "scikitlearn"), ("XGBoost", "boost"), ("LightGBM", "tree"), ("Keras", "keras"),
                            ("Pandas", "pandas"), ("NumPy", "numpy"), ("Jupyter", "jupyter"), ("Streamlit", "streamlit"),
-                           ("NLP", "nlp"), ("Computer Vision", "cv"), ("GenAI / LLMs", "gen"), ("AI Agents", "agent"),
+                           ("NLP", "nlp"), ("Computer Vision", "cv"), ("GenAI / LLMs", "gen"), ("AI Agents", "agent"), ("n8n", "n8n"),
                            ("Automation", "auto")])
 prototype_button()
 connect_button("btn-linkedin.svg", "LINKEDIN", "linkedin", "Let's connect professionally", "#0A66C2")

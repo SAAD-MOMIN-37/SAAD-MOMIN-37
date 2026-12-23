@@ -374,29 +374,111 @@ def timeline():
 
 # ---------------------------------------------------------------- ACHIEVEMENT
 def achievement():
-    W, H = 900, 240
-    b = [f'''<defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".45" stop-color="#A9B4C6"/><stop offset=".55" stop-color="#E2E8F0"/><stop offset="1" stop-color="#6B7790"/></linearGradient>
-<linearGradient id="ab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2E8F0"/><stop offset=".5" stop-color="#1B2B4F"/><stop offset="1" stop-color="{BLUE}"/></linearGradient>
-<radialGradient id="ag" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E2E8F0" stop-opacity=".35"/><stop offset="1" stop-color="#E2E8F0" stop-opacity="0"/></radialGradient></defs>
-<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="18" fill="#070C1A" stroke="url(#ab)" stroke-width="1.5"/>
-<circle cx="150" cy="128" r="105" fill="url(#ag)"/>
-<path d="M118 20l20 60h-26l-22-60z" fill="{BLUE}"/><path d="M182 20l-20 60h26l22-60z" fill="#123A8C"/>''']
-    b.append('<g transform="translate(150 132)"><g>'
-             '<animateTransform attributeName="transform" type="scale" values="1 1;0.04 1;-1 1;0.04 1;1 1;1 1" keyTimes="0;.1;.2;.3;.4;1" dur="6s" repeatCount="indefinite"/>'
-             '<circle r="60" fill="url(#sv)"/><circle r="49" fill="none" stroke="#fff" stroke-opacity=".6" stroke-dasharray="2 3"/>'
-             f'<text y="22" text-anchor="middle" font-family="{FONT}" font-size="64" font-weight="800" fill="#334155">2</text>'
-             f'<text y="38" text-anchor="middle" font-family="{MONO}" font-size="9" fill="#334155" letter-spacing="2">SIH 2026</text></g></g>')
-    for (x, y, s, d) in [(62, 70, 7, 0), (238, 60, 9, 0.7), (250, 190, 6, 1.4), (55, 196, 8, 2.1), (205, 225, 5, 1)]:
+    """3D flipping silver medal with ribbon, laurels, light rays and confetti; unlock-style info panel."""
+    W, H = 900, 260
+    MX, MY, R, T = 165, 150, 58, 7      # medal centre, radius, thickness
+    b = [f'''<defs>
+<linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".45" stop-color="#A9B4C6"/><stop offset=".55" stop-color="#E2E8F0"/><stop offset="1" stop-color="#6B7790"/></linearGradient>
+<linearGradient id="se" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B6680"/><stop offset=".5" stop-color="#9AA6BC"/><stop offset="1" stop-color="#46516A"/></linearGradient>
+<linearGradient id="ab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2E8F0" stop-opacity=".7"/><stop offset=".5" stop-color="#1B2B4F"/><stop offset="1" stop-color="{BLUE}"/></linearGradient>
+<linearGradient id="shim" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#C7D2E3"/><stop offset=".42" stop-color="#C7D2E3"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset=".58" stop-color="#C7D2E3"/><stop offset="1" stop-color="#C7D2E3"/>
+<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;1 0" keyTimes="0;.45;1" dur="4s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
+<radialGradient id="ag" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{CYAN}" stop-opacity=".35"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+<radialGradient id="ray" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E2E8F0" stop-opacity=".22"/><stop offset="1" stop-color="#E2E8F0" stop-opacity="0"/></radialGradient>
+<pattern id="adots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1" fill="#16264A"/></pattern>
+<clipPath id="card"><rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18"/></clipPath></defs>
+<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" fill="#070C1A"/>
+<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" fill="url(#adots)" opacity=".6"/>
+<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" stroke="url(#ab)" stroke-width="1.5"/>
+<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" stroke="{CYAN}" stroke-width="2.5" pathLength="1000" stroke-dasharray="90 910" stroke-linecap="round">
+<animate attributeName="stroke-dashoffset" values="1000;0" dur="6s" repeatCount="indefinite"/></rect>''']
+    b.append('<g clip-path="url(#card)">')
+    # rotating light rays
+    rays = "".join(f'<path d="M0 0L{n(230 * math.cos(math.radians(a - 6)))} {n(230 * math.sin(math.radians(a - 6)))}'
+                   f'L{n(230 * math.cos(math.radians(a + 6)))} {n(230 * math.sin(math.radians(a + 6)))}z"/>' for a in range(0, 360, 30))
+    b.append(f'<g transform="translate({MX} {MY})" fill="url(#ray)"><g>{rays}'
+             f'<animateTransform attributeName="transform" type="rotate" values="0;360" dur="30s" repeatCount="indefinite"/></g></g>')
+    b.append(f'<circle cx="{MX}" cy="{MY}" r="110" fill="url(#ag)"/>')
+    # confetti
+    rnd = random.Random(26)
+    for i in range(22):
+        x = rnd.uniform(20, 310)
+        c = rnd.choice([CYAN, BLUE, "#FFFFFF", "#A9B4C6"])
+        w, h = rnd.uniform(3, 6), rnd.uniform(6, 10)
+        d, bg = rnd.uniform(4, 7), rnd.uniform(0, 6)
+        sway = rnd.uniform(-25, 25)
+        b.append(f'<rect x="{n(-w / 2)}" y="{n(-h / 2)}" width="{n(w)}" height="{n(h)}" rx="1" fill="{c}" opacity=".85">'
+                 f'<animateMotion path="M{n(x)} -10q{n(sway)} 130 0 {H + 20}" dur="{n(d)}s" begin="{n(bg)}s" repeatCount="indefinite" rotate="auto"/>'
+                 f'<animateTransform attributeName="transform" type="rotate" values="0;360" dur="{n(rnd.uniform(1, 2.5))}s" repeatCount="indefinite"/></rect>')
+    b.append('</g>')
+    # ribbon
+    b.append(f'<path d="M{MX - 40} 8l26 0 22 {MY - R - 8}-22 6z" fill="{BLUE}"/><path d="M{MX + 40} 8l-26 0-22 {MY - R - 8} 22 6z" fill="#123A8C"/>'
+             f'<path d="M{MX - 14} 8h28l-14 {MY - R - 6}z" fill="{CYAN}" opacity=".35"/>')
+    # laurel wreath: two branches hugging the lower rim, leaves tangent to the arc
+    rr = R + 17
+    for side in (-1, 1):
+        a0, a1 = math.radians(90 + side * 14), math.radians(90 + side * 140)
+        b.append(f'<path d="M{n(MX + rr * math.cos(a0))} {n(MY + rr * math.sin(a0))}A{rr} {rr} 0 0 {1 if side > 0 else 0} '
+                 f'{n(MX + rr * math.cos(a1))} {n(MY + rr * math.sin(a1))}" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>')
+        for k in range(7):
+            phi = 90 + side * (22 + k * 19)          # degrees, y-down; starts near bottom, climbs the side
+            for tilt, off in ((32, 4), (-32, -4)):
+                f = math.radians(phi)
+                lx, ly = MX + (rr + off) * math.cos(f), MY + (rr + off) * math.sin(f)
+                rot = phi + 90 + side * tilt
+                b.append(f'<ellipse cx="{n(lx)}" cy="{n(ly)}" rx="8.5" ry="3.4" transform="rotate({n(rot)} {n(lx)} {n(ly)})" '
+                         f'fill="{"#E2E8F0" if off > 0 else "#94A3B8"}" opacity="0">'
+                         f'<animate attributeName="opacity" values="0;.9" dur=".3s" begin="{n(.2 + k * .08)}s" fill="freeze"/></ellipse>')
+    # 3D coin: thickness slices + face; flip keyframes from a real Y rotation
+    N = 25
+    ths = [i * 360 / (N - 1) for i in range(N)]
+    flip = [t for t in ths]
+    kt = ";".join(n(0.45 * i / (N - 1)) for i in range(N)) + ";1"
+
+    def vals(f):
+        return ";".join(f(math.radians(t)) for t in flip) + ";" + f(0)
+    sl = 6
+    for s in range(sl, 0, -1):
+        fr = s / sl
+        b.append(f'<g transform="translate({MX} {MY})"><g><circle r="{R}" fill="url(#se)"/>'
+                 f'<animateTransform attributeName="transform" type="translate" values="{vals(lambda a: n(-math.sin(a) * T * fr) + " 0")}" keyTimes="{kt}" dur="7s" repeatCount="indefinite"/>'
+                 f'<animateTransform attributeName="transform" type="scale" additive="sum" values="{vals(lambda a: "%.3f 1" % max(abs(math.cos(a)), .02))}" keyTimes="{kt}" dur="7s" repeatCount="indefinite"/></g></g>')
+    b.append(f'<g transform="translate({MX} {MY})"><g>'
+             f'<animateTransform attributeName="transform" type="scale" values="{vals(lambda a: "%.3f 1" % max(abs(math.cos(a)), .02))}" keyTimes="{kt}" dur="7s" repeatCount="indefinite"/>'
+             f'<circle r="{R}" fill="url(#sv)"/><circle r="{R - 10}" stroke="#fff" stroke-opacity=".6" stroke-dasharray="2 3"/>'
+             f'<circle r="{R - 4}" stroke="#6B7790" stroke-opacity=".5"/>'
+             f'<text y="20" text-anchor="middle" font-family="{FONT}" font-size="60" font-weight="800" fill="#334155">2</text>'
+             f'<text y="38" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="#334155" letter-spacing="2">SIH 2026</text>'
+             f'<ellipse cx="-22" cy="-30" rx="18" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 -22 -30)"/></g></g>')
+    # sparkles
+    for (x, y, s, d) in [(62, 70, 7, 0), (262, 64, 9, .7), (270, 200, 6, 1.4), (58, 210, 8, 2.1), (230, 238, 5, 1)]:
         b.append(f'<path d="M{x} {y - s}Q{x} {y} {x + s} {y}Q{x} {y} {x} {y + s}Q{x} {y} {x - s} {y}Q{x} {y} {x} {y - s}z" fill="#E2E8F0">'
                  f'{anim("opacity", ["0", "1", "0"], 2.4, beg(d))}</path>')
-    X = 285
-    b.append(f'<text x="{X}" y="52" font-family="{MONO}" font-size="12" fill="{CYAN}" letter-spacing="3">ACHIEVEMENT UNLOCKED</text>')
-    b.append(f'<text x="{X}" y="96" font-family="{FONT}" font-size="36" font-weight="800" fill="#fff">1st Runner-Up</text>')
-    b.append(f'<text x="{X}" y="126" font-family="{FONT}" font-size="16.5" font-weight="600" fill="{CYAN}">Smart India Hackathon · Internal Hackathon 2026</text>')
-    b.append(f'<text x="{X}" y="156" font-family="{FONT}" font-size="14.5" fill="#A8B3CF">AI-Based Smart Logistics &amp; Accessibility Intelligence</text>')
-    b.append(f'<text x="{X}" y="177" font-family="{FONT}" font-size="14.5" fill="#A8B3CF">Platform for North-Eastern Region (NER)</text>')
-    s, _ = chip(X, 192, "PROBLEM ID · SIH26002", BLUE, 11.5, 24)
-    b.append(s)
+    # info panel
+    X = 340
+    b.append(f'<path d="M{X} 40l7-12h12l7 12-13 9z" fill="{CYAN}" opacity=".9"/>'
+             f'<text x="{X + 30}" y="45" font-family="{MONO}" font-size="12" fill="{CYAN}" letter-spacing="3">ACHIEVEMENT UNLOCKED</text>')
+    b.append(f'<rect x="{X + 230}" y="35" width="150" height="8" rx="4" fill="#0F1B36" stroke="#1B2B4F"/>'
+             f'<rect x="{X + 230}" y="35" width="0" height="8" rx="4" fill="url(#bar)"><animate attributeName="width" values="0;150" dur="1.6s" begin=".3s" fill="freeze"/></rect>'
+             f'<text x="{X + 388}" y="44" font-family="{MONO}" font-size="10" fill="#fff" opacity="0">100%<animate attributeName="opacity" values="0;1" dur=".3s" begin="1.9s" fill="freeze"/></text>')
+    b.append(f'<text x="{X}" y="98" font-family="{FONT}" font-size="42" font-weight="800" fill="url(#shim)">1st Runner-Up</text>')
+    b.append(f'<text x="{X}" y="128" font-family="{FONT}" font-size="17" font-weight="600" fill="{CYAN}">Smart India Hackathon · Internal 2026</text>')
+    b.append(f'<text x="{X}" y="152" font-family="{FONT}" font-size="14" fill="#A8B3CF">AI Smart Logistics &amp; Accessibility Intelligence · NER</text>')
+    tiles = [("RANK", "#2", "#E2E8F0"), ("PROBLEM ID", "SIH26002", CYAN), ("PROTOTYPE", "LIVE", "#34D399")]
+    tx = X
+    for i, (lab, val, col) in enumerate(tiles):
+        tw = 160
+        b.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".4s" begin="{n(.6 + i * .2)}s" fill="freeze"/>'
+                 f'<rect x="{tx}" y="172" width="{tw}" height="56" rx="12" fill="#0C1730" stroke="#1E3566"/>'
+                 f'<rect x="{tx}" y="172" width="3" height="56" rx="1.5" fill="{col}"/>'
+                 f'<text x="{tx + 16}" y="193" font-family="{MONO}" font-size="9.5" fill="#7C8AA8" letter-spacing="2">{lab}</text>'
+                 f'<text x="{tx + 16}" y="216" font-family="{FONT}" font-size="18" font-weight="800" fill="{col}">{val}</text>')
+        if lab == "PROTOTYPE":
+            b.append(f'<circle cx="{tx + 70}" cy="210" r="4" fill="#34D399">{anim("opacity", ["1", "0.2", "1"], 1.4)}</circle>'
+                     f'<circle cx="{tx + 70}" cy="210" r="4" stroke="#34D399">{anim("r", ["4", "10"], 1.4)}{anim("stroke-opacity", ["0.8", "0"], 1.4)}</circle>')
+        b.append('</g>')
+        tx += tw + 12
     save("achievement.svg", "".join(b), W, H)
 
 
