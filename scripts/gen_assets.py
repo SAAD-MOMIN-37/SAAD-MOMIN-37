@@ -258,33 +258,54 @@ def picon(key, x, y, size=14, color=CYAN):
 PKT = ' keyTimes="0;.8;.85;1"'
 
 
-def card(fname, idx, title, desc, steps, logos, accent, visual, caption, live=False):
-    W, H = 900, 250
-    b = [card_frame(W, H, accent).replace(f'height="{H-32}"', f'height="{H-32}"')]
-    # moving border light + faint big index for depth
-    b.append(f'<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="18" stroke="{accent}" stroke-width="2.2" pathLength="1000" '
-             f'stroke-dasharray="70 930" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="1000;0" '
-             f'dur="7s" begin="{idx * 1.3:.1f}s" repeatCount="indefinite"/></rect>')
-    b.append(f'<text x="{W - 26}" y="{H - 26}" text-anchor="end" font-family="{FONT}" font-size="150" font-weight="900" '
-             f'fill="{accent}" fill-opacity=".05">{idx:02d}</text>')
-    b.append(f'<g transform="translate(16 26)">{visual}'
-             f'<text x="125" y="196" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{CYAN}" letter-spacing="2" opacity=".8">{caption}</text></g>')
-    X = 298
+def card(fname, idx, title, desc, stats, steps, logos, accent, visual, caption, overlay="", live=False):
+    W, H = 900, 312
+    b = [f'''<defs><linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}"/><stop offset=".5" stop-color="#1B2B4F"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
+<linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1022"/><stop offset="1" stop-color="#060A15"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="pglow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="{accent}" stop-opacity=".22"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>
+<pattern id="pgrid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#13213F"/></pattern>
+<clipPath id="cc"><rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18"/></clipPath>
+<clipPath id="pc"><rect x="16" y="16" width="270" height="{H - 32}" rx="14"/></clipPath></defs>
+<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" fill="url(#cbg)" stroke="url(#bd)" stroke-width="1.5"/>
+<g clip-path="url(#cc)"><rect x="0" y="0" width="240" height="{H}" fill="url(#sh)" transform="skewX(-20)">
+<animateTransform attributeName="transform" type="translate" values="-300 0;1100 0;1100 0" keyTimes="0;.4;1" dur="8s" repeatCount="indefinite" additive="sum"/></rect></g>
+<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" stroke="{accent}" stroke-width="2.2" pathLength="1000" stroke-dasharray="70 930" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="1000;0" dur="7s" begin="{idx * 1.3:.1f}s" repeatCount="indefinite"/></rect>
+<text x="{W - 24}" y="{H - 40}" text-anchor="end" font-family="{FONT}" font-size="170" font-weight="900" fill="{accent}" fill-opacity=".045">{idx:02d}</text>
+<rect x="16" y="16" width="270" height="{H - 32}" rx="14" fill="#081127"/>
+<g clip-path="url(#pc)"><rect x="16" y="16" width="270" height="{H - 32}" fill="url(#pgrid)" opacity=".7"/><rect x="16" y="16" width="270" height="{H - 32}" fill="url(#pglow)"/></g>
+<rect x="16" y="16" width="270" height="{H - 32}" rx="14" stroke="{accent}" stroke-opacity=".35"/>''']
+    for (px, py, sx, sy) in [(24, 24, 1, 1), (278, 24, -1, 1), (24, H - 24, 1, -1), (278, H - 24, -1, -1)]:
+        b.append(f'<path d="M{px} {py + 12 * sy}V{py}H{px + 12 * sx}" stroke="{CYAN}" stroke-width="1.6" opacity=".7"/>')
+    b.append(f'<g transform="translate(26 34)">{visual}{overlay}</g>'
+             f'<text x="151" y="{H - 30}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{CYAN}" letter-spacing="2" opacity=".85">{caption}</text>')
+    X, RW = 312, 566
     b.append(f'<text x="{X}" y="46" font-family="{MONO}" font-size="12" fill="{accent}" letter-spacing="3">PROJECT {idx:02d}</text>')
     tag, tcol = ("LIVE DEMO", "#34D399") if live else ("OPEN SOURCE", CYAN)
     tw = len(tag) * 7.4 + 34
-    tx = W - 28 - tw
+    tx = W - 24 - tw
     b.append(f'<rect x="{n(tx)}" y="30" width="{n(tw)}" height="22" rx="11" fill="{tcol}" fill-opacity=".1" stroke="{tcol}" stroke-opacity=".55"/>'
              f'<circle cx="{n(tx + 13)}" cy="41" r="3.5" fill="{tcol}">{anim("opacity", ["1", "0.25", "1"], 1.4)}</circle>'
              f'<text x="{n(tx + 23)}" y="45.5" font-family="{MONO}" font-size="11" fill="{tcol}" letter-spacing="1.5">{tag}</text>')
-    b.append(f'<text x="{X}" y="82" font-family="{FONT}" font-size="27" font-weight="800" fill="#FFFFFF">{title}</text>')
-    b.append(f'<text x="{X}" y="108" font-family="{FONT}" font-size="14" fill="#A8B3CF">{desc}</text>')
+    b.append(f'<text x="{X}" y="82" font-family="{FONT}" font-size="28" font-weight="800" fill="#FFFFFF">{title}</text>')
+    b.append(f'<text x="{X}" y="107" font-family="{FONT}" font-size="14" fill="#A8B3CF">{desc}</text>')
+    # stat tiles
+    SW = (RW - 3 * 10) / 4
+    for i, (val, lab) in enumerate(stats):
+        sx = X + i * (SW + 10)
+        d = .3 + i * .15
+        b.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".4s" begin="{d:.2f}s" fill="freeze"/>'
+                 f'<animateTransform attributeName="transform" type="translate" values="0 8;0 0" dur=".4s" begin="{d:.2f}s" fill="freeze"/>'
+                 f'<rect x="{n(sx)}" y="122" width="{n(SW)}" height="52" rx="10" fill="#0C1730" stroke="#1E3566"/>'
+                 f'<rect x="{n(sx)}" y="133" width="3" height="30" rx="1.5" fill="{accent}"/>'
+                 f'<text x="{n(sx + 14)}" y="149" font-family="{FONT}" font-size="18" font-weight="800" fill="#fff">{val}</text>'
+                 f'<text x="{n(sx + 14)}" y="165" font-family="{MONO}" font-size="8.6" fill="#7C8AA8" letter-spacing=".8">{lab}</text></g>')
     # animated pipeline
-    PW, GAP, PY, D = 104, 14, 126, 5
+    PW, GAP, PY, D = 104, 11.5, 188, 5
     cxs = [X + i * (PW + GAP) + PW / 2 for i in range(len(steps))]
     b.append(f'<path d="M{n(cxs[0])} {PY + 14}H{n(cxs[-1])}" stroke="{accent}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 5">'
              f'<animate attributeName="stroke-dashoffset" values="18;0" dur="1s" repeatCount="indefinite"/></path>')
-    b.append(f'<circle r="4" fill="#fff"><animateMotion path="M{n(cxs[0])} {PY + 14}H{n(cxs[-1])}" keyPoints="0;1;1" keyTimes="0;.8;1" '
+    b.append(f'<circle r="4.5" fill="#fff"><animateMotion path="M{n(cxs[0])} {PY + 14}H{n(cxs[-1])}" keyPoints="0;1;1" keyTimes="0;.8;1" '
              f'calcMode="linear" dur="{D}s" repeatCount="indefinite"/>{anim("opacity", ["1", "1", "0", "0"], D, PKT)}</circle>')
     for i, st in enumerate(steps):
         x = X + i * (PW + GAP)
@@ -294,19 +315,65 @@ def card(fname, idx, title, desc, steps, logos, accent, visual, caption, live=Fa
                  f'<rect x="{n(x)}" y="{PY}" width="{PW}" height="28" rx="8" fill="{accent}" fill-opacity="0" stroke="{CYAN}" stroke-opacity="0">'
                  f'<animate attributeName="fill-opacity" values="0;0;.28;0;0" keyTimes="{kt}" dur="{D}s" repeatCount="indefinite"/>'
                  f'<animate attributeName="stroke-opacity" values="0;0;1;0;0" keyTimes="{kt}" dur="{D}s" repeatCount="indefinite"/></rect>'
-                 f'<text x="{n(x + PW / 2)}" y="{PY + 18}" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="#DCE7FF" letter-spacing=".8">{st}</text>')
-    # tech logos
+                 f'<text x="{n(x + PW / 2)}" y="{PY + 18}" text-anchor="middle" font-family="{MONO}" font-size="9.3" fill="#DCE7FF" letter-spacing=".6">{st}</text>')
+    # tech logos + CTA
     x = X
     for label, key in logos:
         w = len(label) * 6.6 + 40
-        b.append(f'<rect x="{n(x)}" y="176" width="{n(w)}" height="28" rx="14" fill="#0F1B36" stroke="#1E3566"/>'
-                 f'{picon(key, x + 10, 183, 14)}'
-                 f'<text x="{n(x + 30)}" y="194.5" font-family="{FONT}" font-size="11.5" font-weight="600" fill="#DCE7FF">{label}</text>')
+        b.append(f'<rect x="{n(x)}" y="234" width="{n(w)}" height="28" rx="14" fill="#0F1B36" stroke="#1E3566"/>'
+                 f'{picon(key, x + 10, 241, 14)}'
+                 f'<text x="{n(x + 30)}" y="252.5" font-family="{FONT}" font-size="11.5" font-weight="600" fill="#DCE7FF">{label}</text>')
         x += w + 8
-    # call to action
-    b.append(f'<text x="{W - 28}" y="{H - 22}" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" fill="{CYAN}" letter-spacing="2">'
+    b.append(f'<path d="M{X} 278H{W - 24}" stroke="#1B2B4F"/>'
+             f'<text x="{X}" y="297" font-family="{MONO}" font-size="10.5" fill="#5B6B91" letter-spacing="1">github.com/SAAD-MOMIN-37</text>'
+             f'<text x="{W - 24}" y="297" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" fill="{CYAN}" letter-spacing="2">'
              f'VIEW CODE<tspan dx="6">→<animate attributeName="dx" values="6;12;6" dur="1.4s" repeatCount="indefinite"/></tspan></text>')
     save(fname, "".join(b), W, H)
+
+
+def cancer_overlay():
+    return (f'<rect x="0" y="14" width="250" height="2.5" fill="{CYAN}" opacity=".8">'
+            f'<animate attributeName="y" values="14;176;14" dur="4s" repeatCount="indefinite"/></rect>'
+            f'<rect x="0" y="0" width="250" height="16" fill="{CYAN}" opacity=".08">'
+            f'<animate attributeName="y" values="0;162;0" dur="4s" repeatCount="indefinite"/></rect>'
+            f'<rect x="30" y="196" width="190" height="8" rx="4" fill="#FF6B9D"/>'
+            f'<rect x="30" y="196" width="120" height="8" rx="4" fill="{CYAN}">'
+            f'<animate attributeName="width" values="60;150;110;140;60" dur="6s" repeatCount="indefinite"/></rect>'
+            f'<text x="30" y="219" font-family="{MONO}" font-size="8.5" fill="{CYAN}" letter-spacing="1">BENIGN</text>'
+            f'<text x="220" y="219" text-anchor="end" font-family="{MONO}" font-size="8.5" fill="#FF6B9D" letter-spacing="1">MALIGNANT</text>')
+
+
+def stock_overlay():
+    return (f'<rect x="166" y="22" width="74" height="150" fill="#FF6B9D" fill-opacity=".07" stroke="#FF6B9D" stroke-opacity=".35" stroke-dasharray="3 4"/>'
+            f'<text x="203" y="16" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="#FF6B9D" letter-spacing="1">FORECAST</text>'
+            f'<path d="M30 200H220" stroke="#1E3566" stroke-width="4" stroke-linecap="round"/>'
+            f'<path d="M30 200H150" stroke="{BLUE}" stroke-width="4" stroke-linecap="round">'
+            f'<animate attributeName="d" values="M30 200H80;M30 200H200;M30 200H80" dur="6s" repeatCount="indefinite"/></path>'
+            f'<circle cy="200" r="6" fill="#fff" stroke="{BLUE}" stroke-width="2"><animate attributeName="cx" values="80;200;80" dur="6s" repeatCount="indefinite"/></circle>'
+            f'<text x="30" y="219" font-family="{MONO}" font-size="8.5" fill="#7C8AA8" letter-spacing="1">HORIZON</text>'
+            f'<text x="220" y="219" text-anchor="end" font-family="{MONO}" font-size="8.5" fill="#7C8AA8" letter-spacing="1">DAYS →</text>')
+
+
+def leadgen_overlay():
+    return (f'<path d="M30 86H220" stroke="#34D399" stroke-dasharray="5 4" stroke-width="1.4"/>'
+            f'<text x="222" y="82" text-anchor="end" font-family="{MONO}" font-size="8.5" fill="#34D399" letter-spacing="1">SCORE ≥ 40</text>'
+            f'<defs><linearGradient id="sc" x1="0" x2="1"><stop offset="0" stop-color="#5B6B91"/><stop offset=".4" stop-color="#5B6B91"/><stop offset=".4" stop-color="#34D399"/><stop offset="1" stop-color="{CYAN}"/></linearGradient></defs>'
+            f'<rect x="30" y="196" width="190" height="8" rx="4" fill="url(#sc)"/>'
+            f'<path d="M106 191v18" stroke="#fff" stroke-width="2"/>'
+            f'<circle cy="200" r="5" fill="#fff"><animate attributeName="cx" values="40;210;150;60;40" dur="7s" repeatCount="indefinite"/></circle>'
+            f'<text x="30" y="219" font-family="{MONO}" font-size="8.5" fill="#7C8AA8" letter-spacing="1">0</text>'
+            f'<text x="106" y="219" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="#34D399" letter-spacing="1">40</text>'
+            f'<text x="220" y="219" text-anchor="end" font-family="{MONO}" font-size="8.5" fill="#7C8AA8" letter-spacing="1">100</text>')
+
+
+def movie_overlay():
+    out = [f'<text x="125" y="186" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="#8B5CF6" letter-spacing="2">TOP 5 MATCHES</text>']
+    for i in range(5):
+        x = 45 + i * 34
+        out.append(f'<rect x="{x}" y="194" width="26" height="30" rx="4" fill="#8B5CF6" fill-opacity=".12" stroke="#8B5CF6" stroke-opacity=".5">'
+                   f'{anim("fill-opacity", ["0.12", "0.6", "0.12"], 3, beg(i * .4))}</rect>'
+                   f'<text x="{x + 13}" y="214" text-anchor="middle" font-family="{FONT}" font-size="12" font-weight="800" fill="#fff">{i + 1}</text>')
+    return "".join(out)
 
 
 def funnel_visual():
@@ -800,25 +867,29 @@ def direction():
 hero()
 divider()
 card("project-cancer.svg", 1, "Breast Cancer Prediction",
-     "Ensemble ML that classifies tumours as malignant or benign (Wisconsin dataset).",
-     ["DATASET", "PREPROCESS", "MULTI-MODEL", "ENSEMBLE", "PREDICT"],
-     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("XGBoost", "boost"), ("Pandas", "pandas"), ("TypeScript", "typescript")],
-     "#FF6B9D", dna_visual(), "ENSEMBLE CLASSIFIER", live=True)
+     "Ensemble ML that classifies tumours as benign or malignant, with live confidence scores.",
+     [("30", "INPUT FEATURES"), ("VOTING", "ENSEMBLE MODEL"), ("2-CLASS", "BENIGN / MALIGNANT"), ("LIVE", "CONFIDENCE + PROBS")],
+     ["30 FEATURES", "STD SCALING", "VOTING ENS.", "FASTAPI", "REACT UI"],
+     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
+     "#FF6B9D", dna_visual(), "ENSEMBLE CLASSIFIER", cancer_overlay(), live=True)
 card("project-stock.svg", 2, "Stock Price Prediction",
-     "Hybrid GRU + LSTM forecasting trained on S&amp;P 500 history, with an interactive app.",
+     "Hybrid GRU + LSTM forecasting trained on S&amp;P 500 history, with an interactive dashboard.",
+     [("S&amp;P 500", "TRAINING DATA"), ("GRU+LSTM", "HYBRID NETWORK"), ("PER-CO.", "PRICE SCALERS"), ("CUSTOM", "FORECAST HORIZON")],
      ["S&amp;P 500 DATA", "SCALERS", "GRU + LSTM", "FASTAPI", "REACT UI"],
      [("TensorFlow", "tensorflow"), ("Keras", "keras"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
-     BLUE, stock_visual(), "GRU + LSTM FORECAST", live=True)
-card("project-movie.svg", 4, "Movie Recommender",
-     "Content-based engine that suggests the 10 most similar films from TMDB 5000.",
-     ["TMDB 5000", "FEATURES", "TF-IDF", "COSINE SIM", "TOP-10 RECS"],
-     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("Pandas", "pandas"), ("NLP", "nlp"), ("Jupyter", "jupyter")],
-     "#8B5CF6", movie_visual(), "CONTENT-BASED RECS")
+     BLUE, stock_visual(), "GRU + LSTM FORECAST", stock_overlay(), live=True)
 card("project-leadgen.svg", 3, "AI Lead Generation Agent",
-     "Finds, scores and logs prospects on autopilot: Tavily search + Gemini + Sheets.",
-     ["ICP QUERY", "TAVILY SEARCH", "GEMINI SCORE", "RANK LEADS", "GOOGLE SHEETS"],
-     [("Python", "python"), ("Gemini", "googlegemini"), ("Tavily", "search"), ("Google Sheets", "googlesheets")],
-     "#34D399", funnel_visual(), "AI SALES AGENT")
+     "Finds high-intent buyers on the web, scores them with Gemini and saves leads to Sheets.",
+     [("0–100", "INTENT SCORE"), ("≥ 40", "LEAD THRESHOLD"), ("3", "REDDIT · QUORA · HN"), ("FREE", "TIER STACK")],
+     ["ICP QUERY", "TAVILY SEARCH", "GEMINI SCORE", "DEDUPE ≥ 40", "SHEETS / CSV"],
+     [("Python", "python"), ("Gemini", "googlegemini"), ("Tavily", "search"), ("Google Sheets", "googlesheets"), ("Streamlit", "streamlit")],
+     "#34D399", funnel_visual(), "AI SALES AGENT", leadgen_overlay())
+card("project-movie.svg", 4, "Movie Recommender",
+     "Content-based engine that recommends similar films from genres, cast, crew and plot.",
+     [("~4,800", "MOVIES INDEXED"), ("5,000", "TF-IDF FEATURES"), ("TOP 5", "RECOMMENDATIONS"), ("OMDb", "POSTERS + RATINGS")],
+     ["TMDB 5000", "TAGS", "TF-IDF", "COSINE SIM", "TOP-5 + OMDb"],
+     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("Pandas", "pandas"), ("Flask", "flask"), ("NLP", "nlp")],
+     "#8B5CF6", movie_visual(), "CONTENT-BASED RECS", movie_overlay())
 about()
 skills()
 section_headers()
