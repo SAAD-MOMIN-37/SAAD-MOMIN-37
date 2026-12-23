@@ -158,7 +158,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/SAAD-MOMIN-37/SAAD-MOMIN-37/output/github-snake-dark.svg" width="100%" alt="Contribution snake"/>
+<img src="https://raw.githubusercontent.com/SAAD-MOMIN-37/SAAD-MOMIN-37/output/snake-arcade.svg" width="100%" alt="Snake game eating my contributions"/>
 
 </div>
 

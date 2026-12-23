@@ -12,12 +12,17 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#7DD3FC&color_dots=#0b1530,#0e3a8a,#1a55c4,#247bff,#7dd3fc
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#7DD3FC&color_dots=#13213F,#123A8C,#1A55C4,#247BFF,#7DD3FC
+
+      - name: Wrap snake in arcade screen
+        run: python3 scripts/snake_arcade.py dist/github-snake-dark.svg dist/snake-arcade.svg "${{ github.repository_owner }}"
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:
