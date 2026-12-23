@@ -154,7 +154,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <div align="center">
 
-<img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D contribution graph"/>
+<img src="./profile-3d-contrib/profile-saad-3d.svg" width="100%" alt="3D contribution graph"/>
 
 <br/>
 
