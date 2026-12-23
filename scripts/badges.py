@@ -13,6 +13,8 @@ FONT = "'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif"
 CYAN, BLUE = "#7DD3FC", "#247BFF"
 
 GLYPHS = {  # 24x24 stroke glyphs for things without a brand logo
+    "n8n": '<circle cx="2.6" cy="12" r="1.9"/><circle cx="8.8" cy="12" r="1.9"/><circle cx="21" cy="7.6" r="1.9"/><circle cx="18.6" cy="16.4" r="1.9"/>'
+           '<path d="M4.5 12h2.4M10.7 12H12.6c1 0 1.4-.8 1.6-1.9.2-1.2.7-2.5 2.1-2.5h2.8M12.6 12c1 0 1.4.8 1.6 1.9.2 1.2.7 2.5 2.1 2.5h.4"/>',
     "ai": '<circle cx="5" cy="6" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="12" r="2.6"/><circle cx="12" cy="12" r="2"/>'
           '<path d="M7 7l3.4 3.6M7 17l3.4-3.6M14 12h2.4"/>',
     "data": '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
