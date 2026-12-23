@@ -10,11 +10,7 @@
 
 <br/>
 
-<img src="https://img.shields.io/badge/Python-070B16?style=for-the-badge&logo=python&logoColor=7DD3FC"/>
-<img src="https://img.shields.io/badge/SQL-070B16?style=for-the-badge&logo=mysql&logoColor=7DD3FC"/>
-<img src="https://img.shields.io/badge/AI%2FML-070B16?style=for-the-badge&logo=googlecloud&logoColor=7DD3FC"/>
-<img src="https://img.shields.io/badge/Data%20Science-070B16?style=for-the-badge&logo=databricks&logoColor=7DD3FC"/>
-<img src="https://komarev.com/ghpvc/?username=SAAD-MOMIN-37&color=247BFF&style=for-the-badge&label=PROFILE+VIEWS"/>
+<img src="./assets/badges-hero.svg" alt="Python · SQL · AI/ML · Data Science · Deep Learning"/>
 
 </div>
 
@@ -60,19 +56,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <br/><br/>
 
-<img src="https://img.shields.io/badge/Keras-247BFF?style=for-the-badge&logo=keras&logoColor=white"/>
-<img src="https://img.shields.io/badge/XGBoost-247BFF?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/LightGBM-247BFF?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Pandas-247BFF?style=for-the-badge&logo=pandas&logoColor=white"/>
-<img src="https://img.shields.io/badge/NumPy-247BFF?style=for-the-badge&logo=numpy&logoColor=white"/>
-<img src="https://img.shields.io/badge/Jupyter-247BFF?style=for-the-badge&logo=jupyter&logoColor=white"/>
-<img src="https://img.shields.io/badge/Streamlit-247BFF?style=for-the-badge&logo=streamlit&logoColor=white"/>
-<br/>
-<img src="https://img.shields.io/badge/NLP-070B16?style=for-the-badge&logoColor=7DD3FC"/>
-<img src="https://img.shields.io/badge/Computer%20Vision-070B16?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Generative%20AI%20%2F%20LLMs-070B16?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/AI%20Agents-070B16?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Automation-070B16?style=for-the-badge"/>
+<img src="./assets/badges-stack.svg" alt="Scikit-learn, XGBoost, LightGBM, Keras, Pandas, NumPy, Jupyter, Streamlit, NLP, Computer Vision, GenAI, AI Agents, Automation"/>
 
 </div>
 
@@ -126,7 +110,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 <img src="./assets/achievement.svg" width="100%" alt="1st Runner-Up, Smart India Hackathon Internal 2026"/>
 
 <a href="https://sih-2026-olive.vercel.app/">
-<img src="https://img.shields.io/badge/VIEW%20WORKING%20PROTOTYPE-247BFF?style=for-the-badge&logo=vercel&logoColor=white"/>
+  <img src="./assets/btn-prototype.svg" alt="View live prototype"/>
 </a>
 
 </div>
@@ -174,22 +158,14 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <div align="center">
 
-<a href="https://www.linkedin.com/in/saad-momin-9a88542bb">
-<img src="https://img.shields.io/badge/LINKEDIN-247BFF?style=for-the-badge&logo=linkedin&logoColor=white"/>
-</a>
-<a href="https://github.com/SAAD-MOMIN-37">
-<img src="https://img.shields.io/badge/GITHUB-070B16?style=for-the-badge&logo=github&logoColor=7DD3FC"/>
-</a>
-<a href="mailto:saadmomin2337@gmail.com">
-<img src="https://img.shields.io/badge/EMAIL-7DD3FC?style=for-the-badge&logo=gmail&logoColor=070B16"/>
-</a>
+<a href="https://www.linkedin.com/in/saad-momin-9a88542bb"><img src="./assets/btn-linkedin.svg" alt="LinkedIn"/></a>
+<a href="https://github.com/SAAD-MOMIN-37"><img src="./assets/btn-github.svg" alt="GitHub"/></a>
+<a href="mailto:saadmomin2337@gmail.com"><img src="./assets/btn-email.svg" alt="Email"/></a>
 
 <br/><br/>
 
-### **BUILD. EVALUATE. DEPLOY.**
+<img src="./assets/footer.svg" width="100%" alt="Build · Evaluate · Deploy"/>
 
-**Turning Data Into Intelligent Solutions.**
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:247BFF,100:070B16&height=120&section=footer" width="100%"/>
+<img src="https://komarev.com/ghpvc/?username=SAAD-MOMIN-37&color=247BFF&style=flat-square&label=PROFILE+VIEWS"/>
 
 </div>
