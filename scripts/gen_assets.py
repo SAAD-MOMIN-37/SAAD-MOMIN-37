@@ -1,7 +1,7 @@
 """Generates the animated pseudo-3D SVG assets for the GitHub profile README.
 All 3D shapes are real 3D points projected per keyframe and animated with SMIL,
 so they render inside GitHub's <img> sandbox (no JS needed)."""
-import math, random, os, sys
+import math, random, os, sys, base64
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -90,7 +90,7 @@ def hero():
     b.append(f'<line x1="0" y1="{hz}" x2="{W}" y2="{hz}" stroke="{CYAN}" stroke-opacity=".35"/>')
 
     # rotating neural sphere
-    cx, cy, R = 905, 175, 120
+    cx, cy, R = 905, 172, 138
     b.append(f'<ellipse cx="{cx}" cy="{hz + 30}" rx="190" ry="26" fill="url(#glow)"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="230" fill="url(#glow)" opacity=".55"/>')
     N = 46
@@ -128,13 +128,58 @@ def hero():
         col = "#FFFFFF" if i % 5 == 0 else CYAN
         b.append(f'<circle cx="{cxs[0]}" cy="{cys[0]}" r="{rs[0]}" fill="{col}">'
                  f'{anim("cx", cxs, DUR)}{anim("cy", cys, DUR)}{anim("r", rs, DUR)}{anim("opacity", op, DUR)}</circle>')
-    # core + orbits
-    b.append(f'<circle cx="{cx}" cy="{cy}" r="26" fill="url(#core)">{anim("r", ["22", "32", "22"], 3)}</circle>')
-    for k, (rx, ry, rot, d, col) in enumerate([(185, 46, -14, 7, CYAN), (165, 38, 22, 9, BLUE)]):
-        path = f"M{cx - rx} {cy}a{rx} {ry} 0 1 0 {2 * rx} 0a{rx} {ry} 0 1 0 {-2 * rx} 0"
-        b.append(f'<g transform="rotate({rot} {cx} {cy})"><path d="{path}" stroke="{col}" stroke-opacity=".35" stroke-dasharray="3 6"/>'
-                 f'<circle r="4.5" fill="{col}"><animateMotion dur="{d}s" repeatCount="indefinite" path="{path}"/></circle>'
-                 f'<circle r="10" fill="{col}" opacity=".25"><animateMotion dur="{d}s" repeatCount="indefinite" path="{path}"/></circle></g>')
+    # orbits: back layer (full ellipse, hidden behind the face where they cross it)
+    orbits = [(196, 50, -14, 7, CYAN), (176, 40, 22, 9, BLUE)]
+
+    def orbit(rx, ry):
+        return (f"M{cx - rx} {cy}a{rx} {ry} 0 1 0 {2 * rx} 0a{rx} {ry} 0 1 0 {-2 * rx} 0",
+                f"M{cx - rx} {cy}a{rx} {ry} 0 0 0 {2 * rx} 0")
+
+    for rx, ry, rot, d, col in orbits:
+        full, _ = orbit(rx, ry)
+        b.append(f'<g transform="rotate({rot} {cx} {cy})"><path d="{full}" stroke="{col}" stroke-opacity=".3" stroke-dasharray="3 6"/>'
+                 f'<circle r="4.5" fill="{col}"><animateMotion dur="{d}s" repeatCount="indefinite" path="{full}"/></circle></g>')
+
+    # holographic avatar
+    with open(os.path.join(OUT, "avatar.jpg"), "rb") as fh:
+        img = base64.b64encode(fh.read()).decode()
+    FR = 94
+    b.append(f'''<defs><clipPath id="face"><circle cx="{cx}" cy="{cy}" r="{FR}"/></clipPath>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CYAN}"/><stop offset=".5" stop-color="{BLUE}"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+<linearGradient id="tint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset="1" stop-color="{BLUE}" stop-opacity=".35"/></linearGradient>
+<linearGradient id="scanbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{CYAN}" stop-opacity="0"/><stop offset="1" stop-color="{CYAN}" stop-opacity=".35"/></linearGradient>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#000" fill-opacity=".18"/></pattern></defs>
+<circle cx="{cx}" cy="{cy}" r="{FR + 34}" fill="url(#glow)"/>
+<circle cx="{cx}" cy="{cy}" r="{FR + 14}" stroke="{CYAN}" stroke-opacity=".7" stroke-width="2" stroke-dasharray="40 14 6 14" fill="none">
+<animateTransform attributeName="transform" type="rotate" values="0 {cx} {cy};360 {cx} {cy}" dur="14s" repeatCount="indefinite"/></circle>
+<circle cx="{cx}" cy="{cy}" r="{FR + 22}" stroke="{BLUE}" stroke-opacity=".5" stroke-dasharray="2 8" fill="none">
+<animateTransform attributeName="transform" type="rotate" values="360 {cx} {cy};0 {cx} {cy}" dur="22s" repeatCount="indefinite"/></circle>
+<circle cx="{cx}" cy="{cy}" r="{FR + 5}" fill="{BG}" stroke="url(#ring)" stroke-width="3.5"/>
+<g clip-path="url(#face)">
+<image href="data:image/jpeg;base64,{img}" x="{cx - FR}" y="{cy - FR}" width="{2 * FR}" height="{2 * FR}" preserveAspectRatio="xMidYMid slice"/>
+<rect x="{cx - FR}" y="{cy - FR}" width="{2 * FR}" height="{2 * FR}" fill="url(#tint)"/>
+<rect x="{cx - FR}" y="{cy - FR}" width="{2 * FR}" height="{2 * FR}" fill="url(#scan)"/>
+<rect x="{cx - FR}" y="{cy - FR - 40}" width="{2 * FR}" height="40" fill="url(#scanbar)">
+<animate attributeName="y" values="{cy - FR - 40};{cy + FR}" dur="3.2s" repeatCount="indefinite"/></rect>
+</g>''')
+    # HUD corner brackets around the avatar
+    q, L = FR + 30, 16
+    for sx, sy in [(-1, -1), (1, -1), (1, 1), (-1, 1)]:
+        x0, y0 = cx + sx * q, cy + sy * q
+        b.append(f'<path d="M{x0} {y0 - sy * L}V{y0}H{x0 - sx * L}" stroke="{CYAN}" stroke-width="2" stroke-opacity=".8">'
+                 f'{anim("stroke-opacity", ["0.3", "0.9", "0.3"], 2.6)}</path>')
+    b.append(f'<g transform="translate({cx} {cy + FR + 34})"><rect x="-80" y="-12" width="160" height="24" rx="12" fill="#0F1B36" stroke="{CYAN}" stroke-opacity=".6"/>'
+             f'<circle cx="-64" cy="0" r="4" fill="#22C55E">{anim("opacity", ["1", "0.3", "1"], 1.6)}</circle>'
+             f'<text x="-52" y="4.5" font-family="{MONO}" font-size="11.5" fill="#DCE7FF" letter-spacing="1.5">SAAD.AI ONLINE</text></g>')
+
+    # orbits: front layer (lower arc drawn over the face, dot visible only on that half)
+    for rx, ry, rot, d, col in orbits:
+        full, front = orbit(rx, ry)
+        b.append(f'<g transform="rotate({rot} {cx} {cy})"><path d="{front}" stroke="{col}" stroke-opacity=".55" stroke-dasharray="3 6"/>'
+                 f'<circle r="5" fill="{col}"><animateMotion dur="{d}s" repeatCount="indefinite" path="{full}"/>'
+                 f'<animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="{d}s" repeatCount="indefinite"/></circle>'
+                 f'<circle r="12" fill="{col}" opacity=".25"><animateMotion dur="{d}s" repeatCount="indefinite" path="{full}"/>'
+                 f'<animate attributeName="opacity" values=".25;0" keyTimes="0;.5" calcMode="discrete" dur="{d}s" repeatCount="indefinite"/></circle></g>')
 
     # left text block
     b.append(f'<text x="72" y="104" font-family="{MONO}" font-size="15" fill="{CYAN}" letter-spacing="2">&lt;hello world, i\'m /&gt;</text>')
