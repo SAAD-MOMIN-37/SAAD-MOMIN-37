@@ -144,26 +144,44 @@ def hero():
     with open(os.path.join(OUT, "avatar.jpg"), "rb") as fh:
         img = base64.b64encode(fh.read()).decode()
     FR = 94
+    TICKS, SATS = "", ""
+    for k in range(72):
+        t = 2 * math.pi * k / 72
+        big = k % 6 == 0
+        r2 = FR + (27 if big else 23)
+        TICKS += (f'<line x1="{n(cx + (FR + 19) * math.cos(t))}" y1="{n(cy + (FR + 19) * math.sin(t))}" '
+                  f'x2="{n(cx + r2 * math.cos(t))}" y2="{n(cy + r2 * math.sin(t))}" stroke="{CYAN}" '
+                  f'stroke-opacity="{".8" if big else ".3"}" stroke-width="{1.6 if big else 1}"/>')
+    for t in (0.3, 2.4, 4.5):
+        SATS += f'<circle cx="{n(cx + (FR + 34) * math.cos(t))}" cy="{n(cy + (FR + 34) * math.sin(t))}" r="3" fill="{CYAN}"/>'
     b.append(f'''<defs><clipPath id="face"><circle cx="{cx}" cy="{cy}" r="{FR}"/></clipPath>
 <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CYAN}"/><stop offset=".5" stop-color="{BLUE}"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
-<linearGradient id="tint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset="1" stop-color="{BLUE}" stop-opacity=".35"/></linearGradient>
-<linearGradient id="scanbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{CYAN}" stop-opacity="0"/><stop offset="1" stop-color="{CYAN}" stop-opacity=".35"/></linearGradient>
-<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#000" fill-opacity=".18"/></pattern></defs>
-<circle cx="{cx}" cy="{cy}" r="{FR + 34}" fill="url(#glow)"/>
-<circle cx="{cx}" cy="{cy}" r="{FR + 14}" stroke="{CYAN}" stroke-opacity=".7" stroke-width="2" stroke-dasharray="40 14 6 14" fill="none">
-<animateTransform attributeName="transform" type="rotate" values="0 {cx} {cy};360 {cx} {cy}" dur="14s" repeatCount="indefinite"/></circle>
-<circle cx="{cx}" cy="{cy}" r="{FR + 22}" stroke="{BLUE}" stroke-opacity=".5" stroke-dasharray="2 8" fill="none">
-<animateTransform attributeName="transform" type="rotate" values="360 {cx} {cy};0 {cx} {cy}" dur="22s" repeatCount="indefinite"/></circle>
-<circle cx="{cx}" cy="{cy}" r="{FR + 5}" fill="{BG}" stroke="url(#ring)" stroke-width="3.5"/>
+<linearGradient id="tint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset="1" stop-color="{BLUE}" stop-opacity=".18"/></linearGradient>
+<linearGradient id="scanbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{CYAN}" stop-opacity="0"/><stop offset="1" stop-color="{CYAN}" stop-opacity=".22"/></linearGradient>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#000" fill-opacity=".1"/></pattern></defs>
+<circle cx="{cx}" cy="{cy}" r="{FR + 40}" fill="url(#glow)"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+<g>{TICKS}
+<animateTransform attributeName="transform" type="rotate" values="0 {cx} {cy};360 {cx} {cy}" dur="60s" repeatCount="indefinite"/></g>
+<circle cx="{cx}" cy="{cy}" r="{FR + 34}" stroke="{BLUE}" stroke-opacity=".45" stroke-dasharray="1 7" fill="none">
+<animateTransform attributeName="transform" type="rotate" values="360 {cx} {cy};0 {cx} {cy}" dur="30s" repeatCount="indefinite"/></circle>
+<circle cx="{cx}" cy="{cy}" r="{FR + 10}" stroke="#1B2B4F" stroke-width="3" fill="none"/>
+<circle cx="{cx}" cy="{cy}" r="{FR + 10}" stroke="url(#ring)" stroke-width="3.5" stroke-linecap="round" fill="none" stroke-dasharray="{n(2 * math.pi * (FR + 10) * 0.28)} {n(2 * math.pi * (FR + 10) * 0.72)}">
+<animateTransform attributeName="transform" type="rotate" values="0 {cx} {cy};360 {cx} {cy}" dur="4s" repeatCount="indefinite"/></circle>
+<circle cx="{cx}" cy="{cy}" r="{FR + 10}" stroke="{CYAN}" stroke-width="3.5" stroke-linecap="round" fill="none" stroke-opacity=".5" stroke-dasharray="{n(2 * math.pi * (FR + 10) * 0.08)} {n(2 * math.pi * (FR + 10) * 0.92)}">
+<animateTransform attributeName="transform" type="rotate" values="180 {cx} {cy};-180 {cx} {cy}" dur="6s" repeatCount="indefinite"/></circle>
+<g>{SATS}
+<animateTransform attributeName="transform" type="rotate" values="0 {cx} {cy};-360 {cx} {cy}" dur="30s" repeatCount="indefinite"/></g>
+<circle cx="{cx}" cy="{cy}" r="{FR + 3}" fill="{BG}" stroke="{CYAN}" stroke-opacity=".35"/>
 <g clip-path="url(#face)">
 <image href="data:image/jpeg;base64,{img}" x="{cx - FR}" y="{cy - FR}" width="{2 * FR}" height="{2 * FR}" preserveAspectRatio="xMidYMid slice"/>
 <rect x="{cx - FR}" y="{cy - FR}" width="{2 * FR}" height="{2 * FR}" fill="url(#tint)"/>
 <rect x="{cx - FR}" y="{cy - FR}" width="{2 * FR}" height="{2 * FR}" fill="url(#scan)"/>
 <rect x="{cx - FR}" y="{cy - FR - 40}" width="{2 * FR}" height="40" fill="url(#scanbar)">
 <animate attributeName="y" values="{cy - FR - 40};{cy + FR}" dur="3.2s" repeatCount="indefinite"/></rect>
-</g>''')
+</g></g>''')
     # HUD corner brackets around the avatar
-    q, L = FR + 30, 16
+    q, L = FR + 42, 18
     for sx, sy in [(-1, -1), (1, -1), (1, 1), (-1, 1)]:
         x0, y0 = cx + sx * q, cy + sy * q
         b.append(f'<path d="M{x0} {y0 - sy * L}V{y0}H{x0 - sx * L}" stroke="{CYAN}" stroke-width="2" stroke-opacity=".8">'
