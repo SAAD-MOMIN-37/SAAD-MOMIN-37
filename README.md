@@ -160,7 +160,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <a href="https://www.linkedin.com/in/saad-asrar-momin"><img src="./assets/btn-linkedin.svg" alt="LinkedIn"/></a>
 <a href="https://github.com/SAAD-MOMIN-37"><img src="./assets/btn-github.svg" alt="GitHub"/></a>
-<a href="mailto:saadizhan123@gmail.com"><img src="./assets/btn-email.svg" alt="Email"/></a>
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=saadizhan123@gmail.com"><img src="./assets/btn-email.svg" alt="Email"/></a>
 
 <br/><br/>
 
