@@ -1,0 +1,402 @@
+"""Generates the animated pseudo-3D SVG assets for the GitHub profile README.
+All 3D shapes are real 3D points projected per keyframe and animated with SMIL,
+so they render inside GitHub's <img> sandbox (no JS needed)."""
+import math, random, os, sys
+
+OUT = sys.argv[1]
+os.makedirs(OUT, exist_ok=True)
+random.seed(37)
+
+FONT = "'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif"
+MONO = "'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace"
+BG, BLUE, CYAN = "#070B16", "#247BFF", "#7DD3FC"
+
+
+def n(v):
+    s = "%.1f" % v
+    if s.endswith(".0"):
+        s = s[:-2]
+    return "0" if s == "-0" else s
+
+
+def save(name, body, w, h):
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+           f'viewBox="0 0 {w} {h}" fill="none">{body}</svg>')
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
+        fh.write(svg)
+    print(name, len(svg) // 1024, "KB")
+
+
+KT = ' keyTimes="0;.5;.6;1"'
+
+
+def beg(v):
+    return ' begin="%ss"' % (v if isinstance(v, str) else n(v))
+
+
+def anim(attr, vals, dur, extra=""):
+    return f'<animate attributeName="{attr}" values="{";".join(vals)}" dur="{dur}s" repeatCount="indefinite"{extra}/>'
+
+
+def chip(x, y, text, accent, size=12, h=26):
+    w = len(text) * size * 0.62 + 24
+    return (f'<rect x="{n(x)}" y="{y}" width="{n(w)}" height="{h}" rx="{h/2}" fill="#0F1B36" '
+            f'stroke="{accent}" stroke-opacity=".55"/>'
+            f'<text x="{n(x + w/2)}" y="{y + h/2 + size*0.36}" text-anchor="middle" font-family="{MONO}" '
+            f'font-size="{size}" fill="#DCE7FF">{text}</text>'), w
+
+
+# ---------------------------------------------------------------- HERO
+def hero():
+    W, H = 1200, 400
+    b = [f'''<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04060E"/><stop offset=".7" stop-color="#081633"/><stop offset="1" stop-color="#0B1D45"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{BLUE}" stop-opacity=".45"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
+<radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="{CYAN}"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
+<linearGradient id="name" x1="70" y1="0" x2="560" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="{CYAN}"/><stop offset="1" stop-color="{BLUE}"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate" values="-200 0;800 0;800 0" keyTimes="0;.45;1" dur="5s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+<mask id="floorMask"><rect x="0" y="292" width="{W}" height="{H-292}" fill="url(#fade)"/></mask>
+<clipPath id="frame"><rect width="{W}" height="{H}" rx="22"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="{W}" height="{H}" fill="url(#bg)"/>''']
+
+    # stars
+    for _ in range(55):
+        x, y = random.uniform(0, W), random.uniform(0, 280)
+        r = random.choice([0.6, 0.9, 1.2, 1.5])
+        d = random.uniform(2, 6)
+        b.append(f'<circle cx="{n(x)}" cy="{n(y)}" r="{r}" fill="#CFE6FF">'
+                 f'{anim("opacity", ["0.1", "0.9", "0.1"], n(d), beg(random.uniform(0, 4)))}</circle>')
+
+    # perspective floor
+    hz, vx = 292, 900
+    g = [f'<g mask="url(#floorMask)" stroke="{BLUE}" stroke-width="1">']
+    for i in range(-16, 17):
+        g.append(f'<line x1="{vx}" y1="{hz}" x2="{vx + i * 140}" y2="{H}" stroke-opacity=".55"/>')
+    F = 12
+    for k in range(10):
+        vals = []
+        for fr in range(F + 1):
+            z = 1 + k - fr / F
+            y = hz + 108 / z if z > 0.05 else 800
+            vals.append(n(min(y, 800)))
+        g.append(f'<line x1="0" x2="{W}" y1="{vals[0]}" y2="{vals[0]}" stroke-opacity=".6">'
+                 f'{anim("y1", vals, 2)}{anim("y2", vals, 2)}</line>')
+    g.append("</g>")
+    b += g
+    b.append(f'<line x1="0" y1="{hz}" x2="{W}" y2="{hz}" stroke="{CYAN}" stroke-opacity=".35"/>')
+
+    # rotating neural sphere
+    cx, cy, R = 905, 175, 120
+    b.append(f'<ellipse cx="{cx}" cy="{hz + 30}" rx="190" ry="26" fill="url(#glow)"/>')
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="230" fill="url(#glow)" opacity=".55"/>')
+    N = 46
+    pts = []
+    for i in range(N):
+        y = 1 - 2 * (i + 0.5) / N
+        r = math.sqrt(1 - y * y)
+        t = i * math.pi * (3 - math.sqrt(5))
+        pts.append((r * math.cos(t), y, r * math.sin(t)))
+    edges = set()
+    for i, p in enumerate(pts):
+        ds = sorted(range(N), key=lambda j: sum((p[a] - pts[j][a]) ** 2 for a in range(3)))
+        for j in ds[1:4]:
+            edges.add((min(i, j), max(i, j)))
+    F, DUR, tilt = 48, 20, 0.38
+
+    def proj(p, a):
+        x, y, z = p
+        x, z = x * math.cos(a) + z * math.sin(a), -x * math.sin(a) + z * math.cos(a)
+        y, z = y * math.cos(tilt) - z * math.sin(tilt), y * math.sin(tilt) + z * math.cos(tilt)
+        s = 3.4 / (3.4 - z)
+        return cx + R * x * s, cy - R * y * s, z, s
+
+    frames = [[proj(p, 2 * math.pi * f / F) for p in pts] for f in range(F + 1)]
+    for (i, j) in sorted(edges):
+        ds = [f"M{n(fr[i][0])} {n(fr[i][1])}L{n(fr[j][0])} {n(fr[j][1])}" for fr in frames]
+        op = [n(0.06 + 0.55 * ((fr[i][2] + fr[j][2]) / 2 + 1) / 2) for fr in frames]
+        b.append(f'<path d="{ds[0]}" stroke="{CYAN}" stroke-width="1">{anim("d", ds, DUR)}'
+                 f'{anim("stroke-opacity", op, DUR)}</path>')
+    for i in range(N):
+        cxs = [n(fr[i][0]) for fr in frames]
+        cys = [n(fr[i][1]) for fr in frames]
+        rs = [n((1.6 + 2.2 * (fr[i][2] + 1) / 2) * fr[i][3]) for fr in frames]
+        op = [n(0.25 + 0.75 * (fr[i][2] + 1) / 2) for fr in frames]
+        col = "#FFFFFF" if i % 5 == 0 else CYAN
+        b.append(f'<circle cx="{cxs[0]}" cy="{cys[0]}" r="{rs[0]}" fill="{col}">'
+                 f'{anim("cx", cxs, DUR)}{anim("cy", cys, DUR)}{anim("r", rs, DUR)}{anim("opacity", op, DUR)}</circle>')
+    # core + orbits
+    b.append(f'<circle cx="{cx}" cy="{cy}" r="26" fill="url(#core)">{anim("r", ["22", "32", "22"], 3)}</circle>')
+    for k, (rx, ry, rot, d, col) in enumerate([(185, 46, -14, 7, CYAN), (165, 38, 22, 9, BLUE)]):
+        path = f"M{cx - rx} {cy}a{rx} {ry} 0 1 0 {2 * rx} 0a{rx} {ry} 0 1 0 {-2 * rx} 0"
+        b.append(f'<g transform="rotate({rot} {cx} {cy})"><path d="{path}" stroke="{col}" stroke-opacity=".35" stroke-dasharray="3 6"/>'
+                 f'<circle r="4.5" fill="{col}"><animateMotion dur="{d}s" repeatCount="indefinite" path="{path}"/></circle>'
+                 f'<circle r="10" fill="{col}" opacity=".25"><animateMotion dur="{d}s" repeatCount="indefinite" path="{path}"/></circle></g>')
+
+    # left text block
+    b.append(f'<text x="72" y="104" font-family="{MONO}" font-size="15" fill="{CYAN}" letter-spacing="2">&lt;hello world, i\'m /&gt;</text>')
+    for i in range(9, 0, -1):
+        b.append(f'<text x="{n(70 + i * 0.7)}" y="{n(188 + i * 0.9)}" font-family="{FONT}" font-size="78" font-weight="800" '
+                 f'fill="#0E2C70" fill-opacity="{n(0.35 + 0.07 * (9 - i))}">SAAD MOMIN</text>')
+    b.append(f'<text x="70" y="188" font-family="{FONT}" font-size="78" font-weight="800" fill="url(#name)">SAAD MOMIN</text>')
+    b.append(f'<text x="70" y="188" font-family="{FONT}" font-size="78" font-weight="800" fill="url(#shine)" opacity=".55">SAAD MOMIN</text>')
+    b.append(f'<text x="73" y="230" font-family="{FONT}" font-size="21" font-weight="600" fill="{CYAN}" letter-spacing="7">AI / ML ENGINEER</text>')
+    b.append(f'<text x="73" y="263" font-family="{MONO}" font-size="14.5" fill="#9FB3D9">Turning data into intelligent solutions'
+             f'<tspan fill="{CYAN}">▌{anim("opacity", ["1", "1", "0", "0"], 1.1)}</tspan></text>')
+    x = 73
+    for t in ["Machine Learning", "Deep Learning", "NLP", "Generative AI"]:
+        s, w = chip(x, 290, t, BLUE)
+        b.append(s)
+        x += w + 10
+    b.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="22" stroke="{BLUE}" stroke-opacity=".45"/></g>')
+    save("hero.svg", "".join(b), W, H)
+
+
+# ---------------------------------------------------------------- DIVIDER
+def divider():
+    W, H = 900, 24
+    body = f'''<defs><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset=".5" stop-color="{CYAN}"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></linearGradient>
+<radialGradient id="d" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="{CYAN}"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="11" width="{W}" height="2" fill="url(#l)" opacity=".7"/>
+<ellipse cx="0" cy="12" rx="60" ry="5" fill="url(#d)"><animate attributeName="cx" values="-60;960" dur="4s" repeatCount="indefinite"/></ellipse>'''
+    save("divider.svg", body, W, H)
+
+
+# ---------------------------------------------------------------- PROJECT CARDS
+def card_frame(W, H, accent):
+    return f'''<defs><linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}"/><stop offset=".5" stop-color="#1B2B4F"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
+<linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1022"/><stop offset="1" stop-color="#060A15"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="cc"><rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="18"/></clipPath></defs>
+<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="18" fill="url(#cbg)" stroke="url(#bd)" stroke-width="1.5"/>
+<g clip-path="url(#cc)"><rect x="0" y="0" width="220" height="{H}" fill="url(#sh)" transform="skewX(-20)">
+<animateTransform attributeName="transform" type="translate" values="-300 0;1100 0;1100 0" keyTimes="0;.4;1" dur="7s" repeatCount="indefinite" additive="sum"/></rect></g>
+<rect x="16" y="16" width="250" height="{H-32}" rx="12" fill="#081127" stroke="#1B2B4F"/>'''
+
+
+def card(fname, idx, title, desc, chips, repo, accent, visual, caption):
+    W, H = 900, 230
+    b = [card_frame(W, H, accent)]
+    b.append(f'<g transform="translate(16 16)">{visual}'
+             f'<text x="125" y="188" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{CYAN}" letter-spacing="2" opacity=".8">{caption}</text></g>')
+    X = 298
+    b.append(f'<text x="{X}" y="50" font-family="{MONO}" font-size="12" fill="{accent}" letter-spacing="3">PROJECT {idx:02d}</text>')
+    b.append(f'<text x="{X}" y="86" font-family="{FONT}" font-size="28" font-weight="700" fill="#FFFFFF">{title}</text>')
+    for k, line in enumerate(desc):
+        b.append(f'<text x="{X}" y="{116 + k * 21}" font-family="{FONT}" font-size="14.5" fill="#A8B3CF">{line}</text>')
+    x = X
+    for t in chips:
+        s, w = chip(x, 160, t, accent, 11.5, 24)
+        b.append(s)
+        x += w + 8
+    b.append(f'<text x="{X}" y="210" font-family="{MONO}" font-size="12" fill="{CYAN}">→ github.com/SAAD-MOMIN-37/{repo}'
+             f'{anim("opacity", ["0.55", "1", "0.55"], 2.5)}</text>')
+    save(fname, "".join(b), W, H)
+
+
+def dna_visual():
+    F, DUR, out = 40, 7, []
+    pairs = 12
+    frames = []
+    for f in range(F + 1):
+        rot = 2 * math.pi * f / F
+        row = []
+        for i in range(pairs):
+            y = 24 + i * 12.5
+            for s in range(2):
+                a = i * 0.55 + rot + s * math.pi
+                row.append((125 + 52 * math.cos(a), y, math.sin(a)))
+        frames.append(row)
+    for i in range(pairs):
+        x1 = [n(fr[2 * i][0]) for fr in frames]
+        x2 = [n(fr[2 * i + 1][0]) for fr in frames]
+        y = n(frames[0][2 * i][1])
+        out.append(f'<line x1="{x1[0]}" x2="{x2[0]}" y1="{y}" y2="{y}" stroke="#5B6B91" stroke-opacity=".6">'
+                   f'{anim("x1", x1, DUR)}{anim("x2", x2, DUR)}</line>')
+    for k in range(pairs * 2):
+        col = "#FF6B9D" if k % 2 == 0 else CYAN
+        xs = [n(fr[k][0]) for fr in frames]
+        rs = [n(2.4 + 2.8 * (fr[k][2] + 1) / 2) for fr in frames]
+        op = [n(0.3 + 0.7 * (fr[k][2] + 1) / 2) for fr in frames]
+        out.append(f'<circle cx="{xs[0]}" cy="{n(frames[0][k][1])}" r="{rs[0]}" fill="{col}">'
+                   f'{anim("cx", xs, DUR)}{anim("r", rs, DUR)}{anim("opacity", op, DUR)}</circle>')
+    return "".join(out)
+
+
+def stock_visual():
+    out = []
+    for gy in range(30, 171, 28):
+        out.append(f'<line x1="14" x2="236" y1="{gy}" y2="{gy}" stroke="#1B2B4F" stroke-dasharray="2 4"/>')
+    hs = [40, 58, 46, 70, 62, 84, 76, 98, 90, 112]
+    base = 166
+    for i, h in enumerate(hs):
+        x, w, d = 22 + i * 21, 12, 6
+        top = base - h
+        out.append(f'<g opacity=".85">{anim("opacity", ["0.45", "0.95", "0.45"], 3, beg(i * 0.25))}'
+                   f'<rect x="{x}" y="{top}" width="{w}" height="{h}" fill="{BLUE}" fill-opacity=".55"/>'
+                   f'<path d="M{x + w} {top}l{d} -{d / 1.5:.1f}v{h}l-{d} {d / 1.5:.1f}z" fill="#123A8C"/>'
+                   f'<path d="M{x} {top}l{d} -{d / 1.5:.1f}h{w}l-{d} {d / 1.5:.1f}z" fill="{CYAN}" fill-opacity=".7"/></g>')
+    ys = [140, 128, 134, 112, 118, 96, 102, 80, 86, 62, 70, 50, 56, 34]
+    pts = [(18 + i * 16.5, y) for i, y in enumerate(ys)]
+    split = 9
+    hist = "M" + "L".join(f"{n(x)} {n(y)}" for x, y in pts[:split + 1])
+    pred = "M" + "L".join(f"{n(x)} {n(y)}" for x, y in pts[split:])
+    full = "M" + "L".join(f"{n(x)} {n(y)}" for x, y in pts)
+    L = sum(math.dist(pts[i], pts[i + 1]) for i in range(split))
+    out.append(f'<path d="{hist}" stroke="{CYAN}" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="{n(L)}" stroke-dashoffset="{n(L)}">'
+               f'<animate attributeName="stroke-dashoffset" values="{n(L)};0;0" keyTimes="0;.5;1" dur="5s" repeatCount="indefinite"/></path>')
+    out.append(f'<path d="{pred}" stroke="#FF6B9D" stroke-width="2.5" stroke-dasharray="5 4">'
+               f'{anim("opacity", ["0", "0", "1", "1"], 5, KT)}</path>')
+    out.append(f'<circle r="5" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="{full}"/></circle>'
+               f'<circle r="12" fill="{CYAN}" opacity=".25"><animateMotion dur="5s" repeatCount="indefinite" path="{full}"/></circle>')
+    return "".join(out)
+
+
+def movie_visual():
+    out = []
+    F, DUR, cx, cy, R, d = 48, 12, 125, 88, 72, 330
+    cols = ["#247BFF", "#8B5CF6", "#FF6B9D", "#7DD3FC", "#22C55E", "#F59E0B"]
+    M = 6
+    out.append(f'<defs>' + "".join(
+        f'<linearGradient id="p{j}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c}"/><stop offset="1" stop-color="#0A1022"/></linearGradient>'
+        for j, c in enumerate(cols)) + '</defs>')
+    out.append(f'<ellipse cx="{cx}" cy="{cy + 52}" rx="88" ry="14" stroke="{CYAN}" stroke-opacity=".25"/>')
+    for j in range(M):
+        pts_v, op_v = [], []
+        for f in range(F + 1):
+            phi = 2 * math.pi * (j / M + f / F)
+            px, pz = R * math.sin(phi), R * math.cos(phi)
+            tx, tz = math.cos(phi), -math.sin(phi)
+            corners = []
+            for sx, sy in [(-1, 1), (1, 1), (1, -1), (-1, -1)]:
+                x = px + tx * 22 * sx
+                z = pz + tz * 22 * sx
+                y = 32 * sy
+                s = d / (d - z)
+                corners.append(f"{n(cx + x * s)},{n(cy - y * s)}")
+            pts_v.append(" ".join(corners))
+            op_v.append(n(0.15 + 0.85 * (pz / R + 1) / 2))
+        out.append(f'<polygon points="{pts_v[0]}" fill="url(#p{j})" stroke="{cols[j]}" stroke-width="1">'
+                   f'{anim("points", pts_v, DUR)}{anim("opacity", op_v, DUR)}</polygon>')
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- TIMELINE
+def timeline():
+    W, H = 900, 250
+    b = [f'''<defs><linearGradient id="tl" x1="0" x2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset=".15" stop-color="{BLUE}"/><stop offset=".85" stop-color="{CYAN}"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></linearGradient></defs>
+<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="#070C1A" stroke="#1B2B4F"/>
+<line x1="60" y1="95" x2="840" y2="95" stroke="url(#tl)" stroke-width="2"/>
+<circle r="4" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M60 95H840"/></circle>
+<circle r="12" fill="{CYAN}" opacity=".25"><animateMotion dur="5s" repeatCount="indefinite" path="M60 95H840"/></circle>''']
+    items = [(250, "AUG 2025 — OCT 2025", "Machine Learning Intern", "Acmegrade",
+              ["Data preprocessing, model development,", "evaluation &amp; applied ML implementation."], BLUE),
+             (650, "JUL 2026 — AUG 2026", "Data Science Intern", "Saiket Systems",
+              ["Data processing, analysis &amp;", "ML-oriented problem solving."], CYAN)]
+    for k, (x, date, role, comp, desc, col) in enumerate(items):
+        b.append(f'<text x="{x}" y="62" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{col}" letter-spacing="2">{date}</text>')
+        b.append(f'<circle cx="{x}" cy="95" r="10" stroke="{col}" fill="none">{anim("r", ["9", "22"], 2.2, beg(k))}'
+                 f'{anim("opacity", ["0.9", "0"], 2.2, beg(k))}</circle>')
+        b.append(f'<circle cx="{x}" cy="95" r="9" fill="#070C1A" stroke="{col}" stroke-width="2"/><circle cx="{x}" cy="95" r="4" fill="{col}"/>')
+        b.append(f'<text x="{x}" y="140" text-anchor="middle" font-family="{FONT}" font-size="21" font-weight="700" fill="#fff">{role}</text>')
+        b.append(f'<text x="{x}" y="164" text-anchor="middle" font-family="{FONT}" font-size="15" font-weight="600" fill="{col}">{comp}</text>')
+        for i, l in enumerate(desc):
+            b.append(f'<text x="{x}" y="{194 + i * 19}" text-anchor="middle" font-family="{FONT}" font-size="13" fill="#9FB3D9">{l}</text>')
+    b.append(f'<text x="840" y="62" text-anchor="end" font-family="{MONO}" font-size="11" fill="#5B6B91" letter-spacing="2">NEXT →</text>')
+    save("experience.svg", "".join(b), W, H)
+
+
+# ---------------------------------------------------------------- ACHIEVEMENT
+def achievement():
+    W, H = 900, 240
+    b = [f'''<defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".45" stop-color="#A9B4C6"/><stop offset=".55" stop-color="#E2E8F0"/><stop offset="1" stop-color="#6B7790"/></linearGradient>
+<linearGradient id="ab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2E8F0"/><stop offset=".5" stop-color="#1B2B4F"/><stop offset="1" stop-color="{BLUE}"/></linearGradient>
+<radialGradient id="ag" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E2E8F0" stop-opacity=".35"/><stop offset="1" stop-color="#E2E8F0" stop-opacity="0"/></radialGradient></defs>
+<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="18" fill="#070C1A" stroke="url(#ab)" stroke-width="1.5"/>
+<circle cx="150" cy="128" r="105" fill="url(#ag)"/>
+<path d="M118 20l20 60h-26l-22-60z" fill="{BLUE}"/><path d="M182 20l-20 60h26l22-60z" fill="#123A8C"/>''']
+    b.append('<g transform="translate(150 132)"><g>'
+             '<animateTransform attributeName="transform" type="scale" values="1 1;0.04 1;-1 1;0.04 1;1 1;1 1" keyTimes="0;.1;.2;.3;.4;1" dur="6s" repeatCount="indefinite"/>'
+             '<circle r="60" fill="url(#sv)"/><circle r="49" fill="none" stroke="#fff" stroke-opacity=".6" stroke-dasharray="2 3"/>'
+             f'<text y="22" text-anchor="middle" font-family="{FONT}" font-size="64" font-weight="800" fill="#334155">2</text>'
+             f'<text y="38" text-anchor="middle" font-family="{MONO}" font-size="9" fill="#334155" letter-spacing="2">SIH 2026</text></g></g>')
+    for (x, y, s, d) in [(62, 70, 7, 0), (238, 60, 9, 0.7), (250, 190, 6, 1.4), (55, 196, 8, 2.1), (205, 225, 5, 1)]:
+        b.append(f'<path d="M{x} {y - s}Q{x} {y} {x + s} {y}Q{x} {y} {x} {y + s}Q{x} {y} {x - s} {y}Q{x} {y} {x} {y - s}z" fill="#E2E8F0">'
+                 f'{anim("opacity", ["0", "1", "0"], 2.4, beg(d))}</path>')
+    X = 285
+    b.append(f'<text x="{X}" y="52" font-family="{MONO}" font-size="12" fill="{CYAN}" letter-spacing="3">ACHIEVEMENT UNLOCKED</text>')
+    b.append(f'<text x="{X}" y="96" font-family="{FONT}" font-size="36" font-weight="800" fill="#fff">1st Runner-Up</text>')
+    b.append(f'<text x="{X}" y="126" font-family="{FONT}" font-size="16.5" font-weight="600" fill="{CYAN}">Smart India Hackathon · Internal Hackathon 2026</text>')
+    b.append(f'<text x="{X}" y="156" font-family="{FONT}" font-size="14.5" fill="#A8B3CF">AI-Based Smart Logistics &amp; Accessibility Intelligence</text>')
+    b.append(f'<text x="{X}" y="177" font-family="{FONT}" font-size="14.5" fill="#A8B3CF">Platform for North-Eastern Region (NER)</text>')
+    s, _ = chip(X, 192, "PROBLEM ID · SIH26002", BLUE, 11.5, 24)
+    b.append(s)
+    save("achievement.svg", "".join(b), W, H)
+
+
+# ---------------------------------------------------------------- DIRECTION STACK
+def direction():
+    W, H = 900, 480
+    levels = [("Machine Learning", "classification · regression · ensembles"),
+              ("Deep Learning", "neural networks · GRU · LSTM"),
+              ("NLP + LLMs", "text understanding · language models"),
+              ("Generative AI", "generative models · LLM applications"),
+              ("Production AI", "accurate · usable · deployable")]
+    tops = ["#0F2F75", "#16469F", "#247BFF", "#4FA3FF", "#7DD3FC"]
+    lefts = ["#081A45", "#0B2763", "#123A8C", "#1E5FC4", "#3A8FD6"]
+    rights = ["#0B2259", "#103381", "#1A55C4", "#2F7BE0", "#5BB4EC"]
+    cx = 260
+    b = [f'''<defs><radialGradient id="tg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{CYAN}" stop-opacity=".5"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset="1" stop-color="{CYAN}"/></linearGradient></defs>
+<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="#070C1A" stroke="#1B2B4F"/>
+<ellipse cx="{cx}" cy="70" rx="170" ry="60" fill="url(#tg)">{anim("opacity", ["0.5", "1", "0.5"], 3)}</ellipse>''']
+    for i, (name, sub) in enumerate(levels):
+        a = 150 - i * 9
+        bb, t = a / 2, 22
+        cy = 360 - i * 64
+        g = [f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="4s" begin="{n(i * 0.35)}s" repeatCount="indefinite"/>']
+        g.append(f'<path d="M{cx - a} {cy}L{cx} {cy + bb}V{cy + bb + t}L{cx - a} {cy + t}z" fill="{lefts[i]}"/>')
+        g.append(f'<path d="M{cx} {cy + bb}L{cx + a} {cy}V{cy + t}L{cx} {cy + bb + t}z" fill="{rights[i]}"/>')
+        g.append(f'<path d="M{cx} {cy - bb}L{cx + a} {cy}L{cx} {cy + bb}L{cx - a} {cy}z" fill="{tops[i]}" fill-opacity=".92" stroke="{CYAN}" stroke-opacity=".6"/>')
+        # inner grid on top face
+        for q in (0.33, 0.66):
+            g.append(f'<path d="M{n(cx - a + a * q)} {n(cy - bb * q)}L{n(cx + a * q)} {n(cy + bb - bb * q)}" stroke="#fff" stroke-opacity=".12"/>')
+            g.append(f'<path d="M{n(cx + a - a * q)} {n(cy - bb * q)}L{n(cx - a * q)} {n(cy + bb - bb * q)}" stroke="#fff" stroke-opacity=".12"/>')
+        lx = 540
+        g.append(f'<path d="M{cx + a + 6} {cy + 6}H{lx - 14}" stroke="{CYAN}" stroke-opacity=".45" stroke-dasharray="3 4"/>'
+                 f'<circle cx="{lx - 10}" cy="{cy + 6}" r="3" fill="{CYAN}"/>')
+        g.append(f'<text x="{lx}" y="{cy}" font-family="{MONO}" font-size="12" fill="{CYAN}" letter-spacing="2">LAYER {i + 1:02d}</text>')
+        g.append(f'<text x="{lx + 92}" y="{cy}" font-family="{FONT}" font-size="20" font-weight="700" fill="#fff">{name}</text>')
+        g.append(f'<text x="{lx + 92}" y="{cy + 20}" font-family="{FONT}" font-size="12.5" fill="#8EA3CC">{sub}</text>')
+        g.append("</g>")
+        b += g
+    # rising scan ring + beam
+    a, bb = 150, 75
+    b.append(f'<path d="M{cx} {360 - bb}L{cx + a} 360L{cx} {360 + bb}L{cx - a} 360z" stroke="#fff" stroke-width="1.5" fill="none">'
+             f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -260" dur="3.5s" repeatCount="indefinite"/>'
+             f'{anim("opacity", ["0", "0.9", "0"], 3.5)}</path>')
+    b.append(f'<rect x="{cx - 1.5}" y="20" width="3" height="360" fill="url(#beam)" opacity=".7"/>')
+    b.append(f'<text x="540" y="40" font-family="{MONO}" font-size="11" fill="#5B6B91" letter-spacing="3">▲ CURRENT DIRECTION</text>')
+    save("direction.svg", "".join(b), W, H)
+
+
+hero()
+divider()
+card("project-cancer.svg", 1, "Breast Cancer Prediction System",
+     ["End-to-end ML system for breast cancer classification using", "supervised learning, ensemble techniques &amp; API-based prediction."],
+     ["Python", "Scikit-learn", "XGBoost", "Pandas", "NumPy"], "Breast-Cancer-Prediction", "#FF6B9D",
+     dna_visual(), "ENSEMBLE CLASSIFIER")
+card("project-stock.svg", 2, "Stock Price Prediction System",
+     ["Full-stack deep learning app: GRU + LSTM forecasting served via", "FastAPI with an interactive React / TypeScript frontend."],
+     ["TensorFlow", "GRU", "LSTM", "FastAPI", "React", "TypeScript"], "Stock-Price-Prediction", BLUE,
+     stock_visual(), "GRU + LSTM FORECAST")
+card("project-movie.svg", 3, "Movie Recommendation System",
+     ["Content-based recommendation engine using NLP feature", "representation, TF-IDF vectors &amp; cosine similarity scoring."],
+     ["Python", "Scikit-learn", "NLP", "TF-IDF", "Cosine Similarity"], "Movie-Recommender-System", "#8B5CF6",
+     movie_visual(), "CONTENT-BASED RECS")
+timeline()
+achievement()
+direction()
