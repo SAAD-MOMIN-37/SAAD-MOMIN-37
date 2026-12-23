@@ -378,49 +378,58 @@ def achievement():
     save("achievement.svg", "".join(b), W, H)
 
 
-# ---------------------------------------------------------------- DIRECTION STACK
+# ---------------------------------------------------------------- DIRECTION: NEURAL ROADMAP
 def direction():
-    W, H = 900, 480
-    levels = [("Machine Learning", "classification · regression · ensembles"),
-              ("Deep Learning", "neural networks · GRU · LSTM"),
-              ("NLP + LLMs", "text understanding · language models"),
-              ("Generative AI", "generative models · LLM applications"),
-              ("Production AI", "accurate · usable · deployable")]
-    tops = ["#0F2F75", "#16469F", "#247BFF", "#4FA3FF", "#7DD3FC"]
-    lefts = ["#081A45", "#0B2763", "#123A8C", "#1E5FC4", "#3A8FD6"]
-    rights = ["#0B2259", "#103381", "#1A55C4", "#2F7BE0", "#5BB4EC"]
-    cx = 260
-    b = [f'''<defs><radialGradient id="tg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{CYAN}" stop-opacity=".5"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
-<linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset="1" stop-color="{CYAN}"/></linearGradient></defs>
-<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="#070C1A" stroke="#1B2B4F"/>
-<ellipse cx="{cx}" cy="70" rx="170" ry="60" fill="url(#tg)">{anim("opacity", ["0.5", "1", "0.5"], 3)}</ellipse>''']
-    for i, (name, sub) in enumerate(levels):
-        a = 150 - i * 9
-        bb, t = a / 2, 22
-        cy = 360 - i * 64
-        g = [f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="4s" begin="{n(i * 0.35)}s" repeatCount="indefinite"/>']
-        g.append(f'<path d="M{cx - a} {cy}L{cx} {cy + bb}V{cy + bb + t}L{cx - a} {cy + t}z" fill="{lefts[i]}"/>')
-        g.append(f'<path d="M{cx} {cy + bb}L{cx + a} {cy}V{cy + t}L{cx} {cy + bb + t}z" fill="{rights[i]}"/>')
-        g.append(f'<path d="M{cx} {cy - bb}L{cx + a} {cy}L{cx} {cy + bb}L{cx - a} {cy}z" fill="{tops[i]}" fill-opacity=".92" stroke="{CYAN}" stroke-opacity=".6"/>')
-        # inner grid on top face
-        for q in (0.33, 0.66):
-            g.append(f'<path d="M{n(cx - a + a * q)} {n(cy - bb * q)}L{n(cx + a * q)} {n(cy + bb - bb * q)}" stroke="#fff" stroke-opacity=".12"/>')
-            g.append(f'<path d="M{n(cx + a - a * q)} {n(cy - bb * q)}L{n(cx - a * q)} {n(cy + bb - bb * q)}" stroke="#fff" stroke-opacity=".12"/>')
-        lx = 540
-        g.append(f'<path d="M{cx + a + 6} {cy + 6}H{lx - 14}" stroke="{CYAN}" stroke-opacity=".45" stroke-dasharray="3 4"/>'
-                 f'<circle cx="{lx - 10}" cy="{cy + 6}" r="3" fill="{CYAN}"/>')
-        g.append(f'<text x="{lx}" y="{cy}" font-family="{MONO}" font-size="12" fill="{CYAN}" letter-spacing="2">LAYER {i + 1:02d}</text>')
-        g.append(f'<text x="{lx + 92}" y="{cy}" font-family="{FONT}" font-size="20" font-weight="700" fill="#fff">{name}</text>')
-        g.append(f'<text x="{lx + 92}" y="{cy + 20}" font-family="{FONT}" font-size="12.5" fill="#8EA3CC">{sub}</text>')
-        g.append("</g>")
-        b += g
-    # rising scan ring + beam
-    a, bb = 150, 75
-    b.append(f'<path d="M{cx} {360 - bb}L{cx + a} 360L{cx} {360 + bb}L{cx - a} 360z" stroke="#fff" stroke-width="1.5" fill="none">'
-             f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -260" dur="3.5s" repeatCount="indefinite"/>'
-             f'{anim("opacity", ["0", "0.9", "0"], 3.5)}</path>')
-    b.append(f'<rect x="{cx - 1.5}" y="20" width="3" height="360" fill="url(#beam)" opacity=".7"/>')
-    b.append(f'<text x="540" y="40" font-family="{MONO}" font-size="11" fill="#5B6B91" letter-spacing="3">▲ CURRENT DIRECTION</text>')
+    """A neural network whose layers are the learning path; signals flow toward Production AI."""
+    W, H = 900, 300
+    names = ["MACHINE LEARNING", "DEEP LEARNING", "NLP + LLMS", "GENERATIVE AI", "PRODUCTION AI"]
+    counts = [4, 5, 5, 4, 1]
+    cols = ["#1A55C4", "#247BFF", "#4FA3FF", "#7DD3FC", "#FFFFFF"]
+    xs = [110, 280, 450, 620, 790]
+    cy = 128
+    nodes = [[(x, cy + (k - (c - 1) / 2) * 44) for k in range(c)] for x, c in zip(xs, counts)]
+    b = [f'''<defs><radialGradient id="ng" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{CYAN}" stop-opacity=".55"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+<radialGradient id="pk" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="{CYAN}"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1" fill="#1B2B4F"/></pattern></defs>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="#070C1A" stroke="#1B2B4F"/>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="url(#dots)"/>
+<circle cx="{xs[-1]}" cy="{cy}" r="120" fill="url(#ng)"/>''']
+    # static weights
+    for L in range(4):
+        for (x1, y1) in nodes[L]:
+            for (x2, y2) in nodes[L + 1]:
+                b.append(f'<path d="M{x1} {n(y1)}L{x2} {n(y2)}" stroke="#1E3566" stroke-opacity=".7"/>')
+    # active signal paths
+    rnd = random.Random(7)
+    for p in range(12):
+        pts = [rnd.choice(col) for col in nodes]
+        d = "M" + "L".join(f"{x} {n(y)}" for x, y in pts)
+        dur, b0 = rnd.uniform(3, 4.5), rnd.uniform(0, 4)
+        b.append(f'<path d="{d}" stroke="{CYAN}" stroke-opacity=".28" stroke-width="1.4" stroke-dasharray="6 12">'
+                 f'<animate attributeName="stroke-dashoffset" values="36;0" dur="1.2s" repeatCount="indefinite"/></path>')
+        b.append(f'<circle r="9" fill="url(#pk)"><animateMotion dur="{n(dur)}s" begin="{n(b0)}s" repeatCount="indefinite" path="{d}"/></circle>')
+    # neurons
+    for L, layer in enumerate(nodes[:-1]):
+        for k, (x, y) in enumerate(layer):
+            d0 = (L * 0.45 + k * 0.17) % 2.4
+            b.append(f'<circle cx="{x}" cy="{n(y)}" r="9" stroke="{cols[L]}" stroke-opacity=".6" fill="none">'
+                     f'{anim("r", ["9", "20"], 2.4, beg(d0))}{anim("stroke-opacity", ["0.7", "0"], 2.4, beg(d0))}</circle>'
+                     f'<circle cx="{x}" cy="{n(y)}" r="9" fill="#0B1530" stroke="{cols[L]}" stroke-width="2"/>'
+                     f'<circle cx="{x}" cy="{n(y)}" r="3.5" fill="{cols[L]}">{anim("opacity", ["0.4", "1", "0.4"], 2.4, beg(d0))}</circle>')
+    # output neuron
+    X, Y = xs[-1], cy
+    b.append(f'<circle cx="{X}" cy="{Y}" r="38" stroke="{CYAN}" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="14 8" fill="none">'
+             f'<animateTransform attributeName="transform" type="rotate" values="0 {X} {Y};360 {X} {Y}" dur="12s" repeatCount="indefinite"/></circle>'
+             f'<circle cx="{X}" cy="{Y}" r="26" fill="#0B1530" stroke="#fff" stroke-width="2.5"/>'
+             f'<circle cx="{X}" cy="{Y}" r="14" fill="url(#pk)">{anim("r", ["11", "17", "11"], 2)}</circle>')
+    # layer labels
+    for L, (x, name) in enumerate(zip(xs, names)):
+        last = L == 4
+        b.append(f'<text x="{x}" y="{H - 38}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{cols[L] if not last else CYAN}" letter-spacing="2">0{L + 1}</text>'
+                 f'<text x="{x}" y="{H - 20}" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">{name}</text>')
+    b.append(f'<path d="M{xs[0]} {H - 58}H{xs[-1]}" stroke="url(#lineg)" stroke-width="2"/>')
+    b.append(f'<circle r="4" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M{xs[0]} {H - 58}H{xs[-1]}"/></circle>')
+    b.insert(1, f'<defs><linearGradient id="lineg" x1="0" x2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity=".2"/><stop offset="1" stop-color="{CYAN}"/></linearGradient></defs>')
     save("direction.svg", "".join(b), W, H)
 
 

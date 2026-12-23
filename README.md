@@ -129,8 +129,6 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
   <img src="./assets/direction.svg" width="100%" alt="ML → DL → NLP + LLMs → Generative AI → Production AI"/>
 </div>
 
-<p align="center"><b>Long-term focus:</b> building AI systems that are <b>accurate, usable, deployable and engineered end-to-end.</b></p>
-
 <img src="./assets/divider.svg" width="100%"/>
 
 ## `07` — GITHUB ACTIVITY
