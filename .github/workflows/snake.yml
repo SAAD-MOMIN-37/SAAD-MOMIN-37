@@ -2,7 +2,9 @@ name: Contribution Snake
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "47 * * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

@@ -346,25 +346,29 @@ def movie_visual():
 # ---------------------------------------------------------------- TIMELINE
 def timeline():
     W, H = 900, 250
-    b = [f'''<defs><linearGradient id="tl" x1="0" x2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset=".15" stop-color="{BLUE}"/><stop offset=".85" stop-color="{CYAN}"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></linearGradient></defs>
+    b = [f'''<defs><linearGradient id="tl" x1="60" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{BLUE}" stop-opacity="0"/><stop offset=".15" stop-color="{BLUE}"/><stop offset=".85" stop-color="{CYAN}"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></linearGradient></defs>
 <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="#070C1A" stroke="#1B2B4F"/>
-<line x1="60" y1="95" x2="840" y2="95" stroke="url(#tl)" stroke-width="2"/>
+<line x1="60" y1="95" x2="840" y2="95" stroke="url(#tl)" stroke-width="2.5"/>
 <circle r="4" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M60 95H840"/></circle>
 <circle r="12" fill="{CYAN}" opacity=".25"><animateMotion dur="5s" repeatCount="indefinite" path="M60 95H840"/></circle>''']
-    items = [(250, "AUG 2025 — OCT 2025", "Machine Learning Intern", "Acmegrade",
-              ["Data preprocessing, model development,", "evaluation &amp; applied ML implementation."], BLUE),
-             (650, "JUL 2026 — AUG 2026", "Data Science Intern", "Saiket Systems",
-              ["Data processing, analysis &amp;", "ML-oriented problem solving."], CYAN)]
+    items = [(160, "AUG 2025 — OCT 2025", "Machine Learning Intern", "Acmegrade",
+              ["End-to-end supervised &amp; unsupervised", "ML: preprocessing to deployment."], BLUE),
+             (450, "JUL 2026 — AUG 2026", "Data Science Intern", "Saiket Systems",
+              ["Customer churn prediction,", "EDA &amp; data preprocessing."], "#4FA3FF"),
+             (740, "DEC 2026 — PRESENT", "AI Automation Intern", "Bizdaftar UK",
+              ["Lead-gen system, email automation", "&amp; an AI CMO branding agent."], CYAN)]
     for k, (x, date, role, comp, desc, col) in enumerate(items):
-        b.append(f'<text x="{x}" y="62" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{col}" letter-spacing="2">{date}</text>')
-        b.append(f'<circle cx="{x}" cy="95" r="10" stroke="{col}" fill="none">{anim("r", ["9", "22"], 2.2, beg(k))}'
-                 f'{anim("opacity", ["0.9", "0"], 2.2, beg(k))}</circle>')
-        b.append(f'<circle cx="{x}" cy="95" r="9" fill="#070C1A" stroke="{col}" stroke-width="2"/><circle cx="{x}" cy="95" r="4" fill="{col}"/>')
-        b.append(f'<text x="{x}" y="140" text-anchor="middle" font-family="{FONT}" font-size="21" font-weight="700" fill="#fff">{role}</text>')
-        b.append(f'<text x="{x}" y="164" text-anchor="middle" font-family="{FONT}" font-size="15" font-weight="600" fill="{col}">{comp}</text>')
+        now = k == len(items) - 1
+        b.append(f'<text x="{x}" y="62" text-anchor="middle" font-family="{MONO}" font-size="11.5" fill="{col}" letter-spacing="2">{date}</text>')
+        b.append(f'<circle cx="{x}" cy="95" r="10" stroke="{col}" fill="none">{anim("r", ["9", "24" if now else "20"], 1.6 if now else 2.2, beg(k * 0.6))}'
+                 f'{anim("opacity", ["0.9", "0"], 1.6 if now else 2.2, beg(k * 0.6))}</circle>')
+        b.append(f'<circle cx="{x}" cy="95" r="{11 if now else 9}" fill="#070C1A" stroke="{col}" stroke-width="2"/>'
+                 f'<circle cx="{x}" cy="95" r="{5 if now else 4}" fill="{"#22C55E" if now else col}">'
+                 f'{anim("opacity", ["1", "0.35", "1"], 1.4) if now else ""}</circle>')
+        b.append(f'<text x="{x}" y="138" text-anchor="middle" font-family="{FONT}" font-size="19" font-weight="700" fill="#fff">{role}</text>')
+        b.append(f'<text x="{x}" y="161" text-anchor="middle" font-family="{FONT}" font-size="14.5" font-weight="600" fill="{col}">{comp}</text>')
         for i, l in enumerate(desc):
-            b.append(f'<text x="{x}" y="{194 + i * 19}" text-anchor="middle" font-family="{FONT}" font-size="13" fill="#9FB3D9">{l}</text>')
-    b.append(f'<text x="840" y="62" text-anchor="end" font-family="{MONO}" font-size="11" fill="#5B6B91" letter-spacing="2">NEXT →</text>')
+            b.append(f'<text x="{x}" y="{192 + i * 19}" text-anchor="middle" font-family="{FONT}" font-size="12.5" fill="#9FB3D9">{l}</text>')
     save("experience.svg", "".join(b), W, H)
 
 

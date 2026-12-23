@@ -144,7 +144,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <div align="center">
 
-<img src="./profile-3d-contrib/profile-saad-3d.svg" width="100%" alt="3D contribution graph"/>
+<img src="./assets/contrib-city.svg" width="100%" alt="3D contribution city"/>
 
 <br/>
 
@@ -158,9 +158,9 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <div align="center">
 
-<a href="https://www.linkedin.com/in/saad-momin-9a88542bb"><img src="./assets/btn-linkedin.svg" alt="LinkedIn"/></a>
+<a href="https://www.linkedin.com/in/saad-asrar-momin"><img src="./assets/btn-linkedin.svg" alt="LinkedIn"/></a>
 <a href="https://github.com/SAAD-MOMIN-37"><img src="./assets/btn-github.svg" alt="GitHub"/></a>
-<a href="mailto:saadmomin2337@gmail.com"><img src="./assets/btn-email.svg" alt="Email"/></a>
+<a href="mailto:saadizhan123@gmail.com"><img src="./assets/btn-email.svg" alt="Email"/></a>
 
 <br/><br/>
 
