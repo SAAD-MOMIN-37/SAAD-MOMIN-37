@@ -24,19 +24,22 @@
 
 ```python
 class Saad:
-    role       = "AI/ML Engineer"
-    education  = "B.E. CSE (AI/ML) · 2023 – 2027"
-    location   = "India 🇮🇳"
+    role        = "AI/ML Engineer"
+    education   = "BEng CSE (AI & ML) · University of Mumbai · 2023 – 2027"
+    location    = "India 🇮🇳"
 
-    focus      = ["Machine Learning", "Deep Learning", "Data Science", "NLP", "Generative AI"]
-    builds_with = ["Python", "SQL", "Scikit-learn", "XGBoost", "TensorFlow/Keras", "Pandas", "NumPy"]
-    engineering = ["FastAPI", "REST APIs", "React", "TypeScript", "Git", "GitHub"]
+    interests   = ["Time-series forecasting", "NLP & recommendation systems",
+                   "Ensemble learning", "AI for logistics & accessibility", "AI-driven automation"]
+    languages   = ["Python", "SQL"]
+    ml          = ["Scikit-learn", "XGBoost", "LightGBM", "SMOTE", "Hyperparameter tuning"]
+    deep_learning = ["TensorFlow", "Keras", "PyTorch", "LSTM", "GRU", "Computer Vision"]
+    tools       = ["Streamlit", "Jupyter", "Git", "GitHub", "VS Code", "AI agents"]
 
     def mindset(self):
         return "Build → Evaluate → Deploy"
 ```
 
-I enjoy building **end-to-end AI/ML applications**: from data preprocessing and model development to API integration, interactive interfaces and deployment.
+I enjoy building **end-to-end AI/ML applications**: from data preprocessing and model development to evaluation, interactive interfaces, automation and deployment.
 
 <img src="./assets/divider.svg" width="100%"/>
 
@@ -44,25 +47,32 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <div align="center">
 
-| 🧠 Machine Learning | 🔮 Deep Learning | 📊 Data & NLP | ⚙️ AI Engineering |
+| 🧠 Machine Learning | 🔮 Deep Learning | 📊 Data & NLP | ⚙️ Tools & Automation |
 |:---:|:---:|:---:|:---:|
-| Classification · Regression | TensorFlow · Keras | Pandas · NumPy · SQL | FastAPI · REST APIs |
-| Feature Engineering | GRU · LSTM | EDA · Statistics | React · TypeScript |
-| Ensemble Learning · Evaluation | Time Series | TF-IDF · Cosine Similarity | Git · GitHub |
+| Predictive Modelling | TensorFlow · Keras · PyTorch | Pandas · NumPy · SQL | Streamlit · Joblib |
+| Scikit-learn · XGBoost · LightGBM | Neural Networks · Computer Vision | EDA · Statistics · Data Viz | Jupyter · VS Code |
+| Ensembles · Feature Engineering | LSTM · GRU | TF-IDF · Cosine Similarity | Git · GitHub |
+| Evaluation · Tuning · SMOTE | Time-Series Modelling | NLP · GenAI / LLMs | AI Agents · Email Automation |
 
 <br/>
 
-<img src="https://skillicons.dev/icons?i=python,mysql,tensorflow,pytorch,sklearn,fastapi,react,typescript,git,github,vscode&perline=11" />
+<img src="https://skillicons.dev/icons?i=python,mysql,tensorflow,pytorch,sklearn,git,github,vscode&perline=8" />
 
 <br/><br/>
 
-<img src="https://img.shields.io/badge/Scikit--learn-247BFF?style=for-the-badge&logo=scikit-learn&logoColor=white"/>
+<img src="https://img.shields.io/badge/Keras-247BFF?style=for-the-badge&logo=keras&logoColor=white"/>
 <img src="https://img.shields.io/badge/XGBoost-247BFF?style=for-the-badge"/>
 <img src="https://img.shields.io/badge/LightGBM-247BFF?style=for-the-badge"/>
 <img src="https://img.shields.io/badge/Pandas-247BFF?style=for-the-badge&logo=pandas&logoColor=white"/>
 <img src="https://img.shields.io/badge/NumPy-247BFF?style=for-the-badge&logo=numpy&logoColor=white"/>
-<img src="https://img.shields.io/badge/NLP-247BFF?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Generative%20AI-247BFF?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Jupyter-247BFF?style=for-the-badge&logo=jupyter&logoColor=white"/>
+<img src="https://img.shields.io/badge/Streamlit-247BFF?style=for-the-badge&logo=streamlit&logoColor=white"/>
+<br/>
+<img src="https://img.shields.io/badge/NLP-070B16?style=for-the-badge&logoColor=7DD3FC"/>
+<img src="https://img.shields.io/badge/Computer%20Vision-070B16?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Generative%20AI%20%2F%20LLMs-070B16?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/AI%20Agents-070B16?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Automation-070B16?style=for-the-badge"/>
 
 </div>
 
