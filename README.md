@@ -137,14 +137,12 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=SAAD-MOMIN-37&show_icons=true&hide_border=true&theme=github_dark&bg_color=070B16&title_color=7DD3FC&icon_color=247BFF&text_color=FFFFFF" height="170"/>
-<img src="https://streak-stats.demolab.com?user=SAAD-MOMIN-37&theme=github-dark-blue&hide_border=true&background=070B16&ring=247BFF&fire=7DD3FC&currStreakLabel=7DD3FC" height="170"/>
+<img src="./assets/stats.svg" width="49%" alt="GitHub stats"/>
+<img src="./assets/streak.svg" width="49%" alt="Contribution streak"/>
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=SAAD-MOMIN-37&layout=compact&hide_border=true&theme=github_dark&bg_color=070B16&title_color=7DD3FC&text_color=FFFFFF" height="170"/>
+<img src="./assets/languages.svg" width="99%" alt="Top languages"/>
 
-<br/>
-
-<img src="./assets/activity-graph.svg" width="96%" alt="GitHub Contribution Activity"/>
+<img src="./assets/activity-graph.svg" width="99%" alt="GitHub Contribution Activity"/>
 
 </div>
 

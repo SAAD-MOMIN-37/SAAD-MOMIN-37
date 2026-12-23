@@ -168,10 +168,6 @@ def hero():
         x0, y0 = cx + sx * q, cy + sy * q
         b.append(f'<path d="M{x0} {y0 - sy * L}V{y0}H{x0 - sx * L}" stroke="{CYAN}" stroke-width="2" stroke-opacity=".8">'
                  f'{anim("stroke-opacity", ["0.3", "0.9", "0.3"], 2.6)}</path>')
-    b.append(f'<g transform="translate({cx} {cy + FR + 34})"><rect x="-80" y="-12" width="160" height="24" rx="12" fill="#0F1B36" stroke="{CYAN}" stroke-opacity=".6"/>'
-             f'<circle cx="-64" cy="0" r="4" fill="#22C55E">{anim("opacity", ["1", "0.3", "1"], 1.6)}</circle>'
-             f'<text x="-52" y="4.5" font-family="{MONO}" font-size="11.5" fill="#DCE7FF" letter-spacing="1.5">SAAD.AI ONLINE</text></g>')
-
     # orbits: front layer (lower arc drawn over the face, dot visible only on that half)
     for rx, ry, rot, d, col in orbits:
         full, front = orbit(rx, ry)
