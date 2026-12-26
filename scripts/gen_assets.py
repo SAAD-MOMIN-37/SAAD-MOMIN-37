@@ -884,7 +884,7 @@ card("project-leadgen.svg", 3, "AI Lead Generation Agent",
      ["ICP QUERY", "TAVILY SEARCH", "GEMINI SCORE", "DEDUPE ≥ 40", "SHEETS / CSV"],
      [("Python", "python"), ("Gemini", "googlegemini"), ("Tavily", "search"), ("Google Sheets", "googlesheets"), ("Streamlit", "streamlit")],
      "#34D399", funnel_visual(), "AI SALES AGENT", leadgen_overlay())
-card("project-movie.svg", 4, "FlickShelf",
+card("project-movie.svg", 4, "PickShelf",
      "Name a film and get five more, each with the reasons and where to watch it in India.",
      [("40,720", "FILMS, 1874 TO 2026"), ("5", "KINDS OF CLUE"), ("82%", "OF A SERIES FOUND"), ("LIVE", "WHERE TO WATCH")],
      ["TMDB API", "TF-IDF", "RANKING", "JSON API", "REACT UI"],
