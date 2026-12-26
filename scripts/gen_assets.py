@@ -884,12 +884,12 @@ card("project-leadgen.svg", 3, "AI Lead Generation Agent",
      ["ICP QUERY", "TAVILY SEARCH", "GEMINI SCORE", "DEDUPE ≥ 40", "SHEETS / CSV"],
      [("Python", "python"), ("Gemini", "googlegemini"), ("Tavily", "search"), ("Google Sheets", "googlesheets"), ("Streamlit", "streamlit")],
      "#34D399", funnel_visual(), "AI SALES AGENT", leadgen_overlay())
-card("project-movie.svg", 4, "Movie Recommender",
-     "Content-based engine that recommends similar films from genres, cast, crew and plot.",
-     [("~4,800", "MOVIES INDEXED"), ("5,000", "TF-IDF FEATURES"), ("TOP 5", "RECOMMENDATIONS"), ("OMDb", "POSTERS + RATINGS")],
-     ["TMDB 5000", "TAGS", "TF-IDF", "COSINE SIM", "TOP-5 + OMDb"],
-     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("Pandas", "pandas"), ("Flask", "flask"), ("NLP", "nlp")],
-     "#8B5CF6", movie_visual(), "CONTENT-BASED RECS", movie_overlay())
+card("project-movie.svg", 4, "FlickShelf",
+     "Name a film and get five more, each with the reasons and where to watch it in India.",
+     [("40,720", "FILMS, 1874 TO 2026"), ("5", "KINDS OF CLUE"), ("82%", "OF A SERIES FOUND"), ("LIVE", "WHERE TO WATCH")],
+     ["TMDB API", "TF-IDF", "RANKING", "JSON API", "REACT UI"],
+     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
+     "#8B5CF6", movie_visual(), "CONTENT-BASED RECS", movie_overlay(), live=True)
 about()
 skills()
 section_headers()

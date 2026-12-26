@@ -56,7 +56,8 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <br/><br/>
 
-<a href="https://github.com/SAAD-MOMIN-37/Movie-Recommender-System"><img src="./assets/project-movie.svg" width="100%" alt="Movie Recommender"/></a>
+<a href="https://github.com/SAAD-MOMIN-37/flickshelf"><img src="./assets/project-movie.svg" width="100%" alt="FlickShelf: film recommendations with reasons, from 40,720 films"/></a>
+<a href="https://flickshelf.pages.dev"><img src="./assets/btn-demo.svg" alt="Try the FlickShelf live demo"/></a>
 
 </div>
 
