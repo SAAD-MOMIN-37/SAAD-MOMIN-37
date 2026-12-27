@@ -42,8 +42,8 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <div align="center">
 
-<a href="https://github.com/SAAD-MOMIN-37/Breast-Cancer-Prediction"><img src="./assets/project-cancer.svg" width="100%" alt="Breast Cancer Prediction"/></a>
-<a href="https://breast-cancer-prediction-two.vercel.app"><img src="./assets/btn-demo.svg" alt="Try the Breast Cancer Prediction live demo"/></a>
+<a href="https://github.com/SAAD-MOMIN-37/HistoLens"><img src="./assets/project-cancer.svg" width="100%" alt="HistoLens: breast biopsy slide reader"/></a>
+<a href="https://histolens.pages.dev"><img src="./assets/btn-demo.svg" alt="Try the HistoLens live demo"/></a>
 
 <br/><br/>
 

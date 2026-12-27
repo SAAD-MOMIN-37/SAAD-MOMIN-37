@@ -866,12 +866,12 @@ def direction():
 
 hero()
 divider()
-card("project-cancer.svg", 1, "Breast Cancer Prediction",
-     "Ensemble ML that classifies tumours as benign or malignant, with live confidence scores.",
-     [("30", "INPUT FEATURES"), ("VOTING", "ENSEMBLE MODEL"), ("2-CLASS", "BENIGN / MALIGNANT"), ("LIVE", "CONFIDENCE + PROBS")],
-     ["30 FEATURES", "STD SCALING", "VOTING ENS.", "FASTAPI", "REACT UI"],
-     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
-     "#FF6B9D", dna_visual(), "ENSEMBLE CLASSIFIER", cancer_overlay(), live=True)
+card("project-cancer.svg", 1, "HistoLens",
+     "Reads a biopsy slide in the browser: benign or malignant, tumour type, and a heat map.",
+     [("94.9%", "NEW-PATIENT ACC."), ("8", "TUMOUR TYPES"), ("IN-BROWSER", "ONNX / WASM"), ("HEAT MAP", "MODEL EVIDENCE")],
+     ["ASK FIRST", "GUARD CHECK", "5 CROPS", "CNN READ", "HEAT MAP"],
+     [("PyTorch", "pytorch"), ("Python", "python"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
+     "#FF6B9D", dna_visual(), "BIOPSY SLIDE READER", cancer_overlay(), live=True)
 card("project-stock.svg", 2, "Stock Price Prediction",
      "Hybrid GRU + LSTM forecasting trained on S&amp;P 500 history, with an interactive dashboard.",
      [("S&amp;P 500", "TRAINING DATA"), ("GRU+LSTM", "HYBRID NETWORK"), ("PER-CO.", "PRICE SCALERS"), ("CUSTOM", "FORECAST HORIZON")],
