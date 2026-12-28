@@ -102,11 +102,11 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <div align="center">
 
-<img src="./assets/contrib-city.svg" width="100%" alt="3D contribution city"/>
+<img src="./assets/city-3d.svg" width="100%" alt="3D contribution city with live stats"/>
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/SAAD-MOMIN-37/SAAD-MOMIN-37/output/snake-arcade.svg" width="100%" alt="Snake game eating my contributions"/>
+<img src="./assets/fish.svg" width="100%" alt="Animated fish tank on contribution graph"/>
 
 </div>
 
