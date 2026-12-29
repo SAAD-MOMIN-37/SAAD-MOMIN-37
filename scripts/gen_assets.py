@@ -891,8 +891,8 @@ card("project-movie.svg", 4, "PickShelf",
      [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
      "#8B5CF6", movie_visual(), "CONTENT-BASED RECS", movie_overlay(), live=True)
 card("project-skillforge.svg", 5, "SAM SkillForge",
-     "A curated vault of 9,429 AI-agent skills, linked into every agent with zero-duplicate junctions.",
-     [("9,429", "UNIQUE SKILLS"), ("12", "DOMAINS"), ("0 BYTES", "PER AGENT"), ("40+", "AGENTS LINKED")],
+     "A curated vault of 9,994 AI-agent skills, linked into every agent with zero-duplicate junctions.",
+     [("9,994", "UNIQUE SKILLS"), ("12", "DOMAINS"), ("0 BYTES", "PER AGENT"), ("40+", "AGENTS LINKED")],
      ["12 DOMAINS", "32 SUBCATS", "mklink /J", "0 DUPLICATES", "CATALOG.JSON"],
      [("Python", "python"), ("GitHub", "github"), ("TypeScript", "typescript"), ("React", "react"), ("Vite", "vite")],
      BLUE, dna_visual(), "AGENT SKILL VAULT", "", live=False)

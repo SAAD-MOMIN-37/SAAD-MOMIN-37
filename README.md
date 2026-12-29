@@ -61,7 +61,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <br/><br/>
 
-<a href="https://github.com/SAAD-MOMIN-37/sam-skillforge"><img src="./assets/project-skillforge.svg" width="100%" alt="SAM SkillForge: a vault of 9,429 AI-agent skills"/></a>
+<a href="https://github.com/SAAD-MOMIN-37/sam-skillforge"><img src="./assets/project-skillforge.svg" width="100%" alt="SAM SkillForge: a vault of 9,994 AI-agent skills"/></a>
 
 <br/><br/>
 
