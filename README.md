@@ -47,8 +47,8 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <br/><br/>
 
-<a href="https://github.com/SAAD-MOMIN-37/Stock-Price-Prediction"><img src="./assets/project-stock.svg" width="100%" alt="Stock Price Prediction"/></a>
-<a href="https://stock-price-prediction-lac-theta.vercel.app"><img src="./assets/btn-demo.svg" alt="Try the Stock Price Prediction live demo"/></a>
+<a href="https://github.com/SAAD-MOMIN-37/CandleCast"><img src="./assets/project-stock.svg" width="100%" alt="CandleCast: charts, screener and 60-day price ranges"/></a>
+<a href="https://candlecast.pages.dev"><img src="./assets/btn-demo.svg" alt="Try the CandleCast live demo"/></a>
 
 <br/><br/>
 
@@ -58,6 +58,14 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <a href="https://github.com/SAAD-MOMIN-37/pickshelf"><img src="./assets/project-movie.svg" width="100%" alt="PickShelf: film recommendations with reasons, from 40,720 films"/></a>
 <a href="https://pickshelf.pages.dev"><img src="./assets/btn-demo.svg" alt="Try the PickShelf live demo"/></a>
+
+<br/><br/>
+
+<a href="https://github.com/SAAD-MOMIN-37/sam-skillforge"><img src="./assets/project-skillforge.svg" width="100%" alt="SAM SkillForge: a vault of 9,429 AI-agent skills"/></a>
+
+<br/><br/>
+
+<a href="https://github.com/SAAD-MOMIN-37/sam-toolforge"><img src="./assets/project-toolforge.svg" width="100%" alt="sam-toolforge: 74 open-source engines behind the skills"/></a>
 
 </div>
 
