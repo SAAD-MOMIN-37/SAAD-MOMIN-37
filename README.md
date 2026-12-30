@@ -1,136 +1,67 @@
 <div align="center">
 
-<a href="https://github.com/SAAD-MOMIN-37">
-  <img src="./assets/hero.svg" width="100%" alt="Saad Momin, AI-powered full-stack developer"/>
-</a>
+<p><a href="https://github.com/SAAD-MOMIN-37"><img src="./assets/hero.svg" width="100%" alt="Saad Momin, AI-powered full-stack developer"></a></p>
 
-<a href="https://github.com/SAAD-MOMIN-37">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&pause=1100&color=7DD3FC&center=true&vCenter=true&width=720&lines=AI-Powered+Full-Stack+Developer;Machine+Learning+%7C+Deep+Learning;NLP+%7C+LLMs+%7C+Generative+AI;Build+%E2%86%92+Evaluate+%E2%86%92+Deploy" alt="Typing SVG"/>
-</a>
+<p><picture><source media="(prefers-color-scheme: light)" srcset="./assets/h-about-light.svg"><img src="./assets/h-about-dark.svg" width="100%" alt="About"></picture></p>
 
-<br/>
+<p><img src="./assets/about.svg" width="100%" alt="BEng Computer Science (AI and ML) at the University of Mumbai. AI Automation Intern at Bizdaftar UK. Python, TypeScript, SQL, React, FastAPI, scikit-learn, PyTorch, TensorFlow and n8n."></p>
 
-<img src="./assets/badges-hero.svg" alt="Python · SQL · AI/ML · Data Science · Deep Learning"/>
+<p><picture><source media="(prefers-color-scheme: light)" srcset="./assets/h-skills-light.svg"><img src="./assets/h-skills-dark.svg" width="100%" alt="Skills"></picture></p>
 
-</div>
+<p><img src="./assets/skills.svg" width="100%" alt="Machine learning, deep learning, full stack, data and NLP, automation"></p>
 
-<img src="./assets/h01.svg" width="100%" alt="01 — WHO I AM"/>
+<p><picture><source media="(prefers-color-scheme: light)" srcset="./assets/h-projects-light.svg"><img src="./assets/h-projects-dark.svg" width="100%" alt="Projects"></picture></p>
 
-<div align="center">
-  <img src="./assets/about.svg" width="100%" alt="class Saad: AI-Powered Full-Stack Developer · BEng CSE (AI &amp; ML), University of Mumbai · AI Automation Intern @ Bizdaftar UK"/>
-</div>
+<p><a href="https://github.com/SAAD-MOMIN-37/sam-skillforge"><img src="./assets/project-skillforge.svg" width="100%" alt="SkillForge: a vault of 9,994 AI-agent skills"></a></p>
 
-I enjoy building **AI products end to end**: the data and the model, the API behind it, the React front end people use, and the deployment.
+<p><a href="https://github.com/SAAD-MOMIN-37/sam-toolforge"><img src="./assets/project-toolforge.svg" width="100%" alt="toolforge: 74 open-source engines behind the skills"></a></p>
 
-<img src="./assets/h02.svg" width="100%" alt="02 — WHAT I WORK WITH"/>
+<p><a href="https://github.com/SAAD-MOMIN-37/HistoLens"><img src="./assets/project-histolens.svg" width="100%" alt="HistoLens: a breast biopsy slide reader"></a></p>
 
-<div align="center">
+<p><a href="https://histolens.pages.dev"><img src="./assets/btn-demo.svg" height="44" alt="Open the HistoLens live demo"></a></p>
 
-<img src="./assets/skills.svg" width="100%" alt="Machine Learning · Deep Learning · Data &amp; NLP · Automation"/>
+<p><a href="https://github.com/SAAD-MOMIN-37/pickshelf"><img src="./assets/project-pickshelf.svg" width="100%" alt="PickShelf: film and series picks with reasons"></a></p>
 
-<br/>
+<p><a href="https://pickshelf.pages.dev"><img src="./assets/btn-demo.svg" height="44" alt="Open the PickShelf live demo"></a></p>
 
-<img src="https://skillicons.dev/icons?i=python,mysql,tensorflow,pytorch,sklearn,git,github,vscode&perline=8" /><img src="./assets/icon-n8n.svg" height="48" alt="n8n"/>
+<p><a href="https://github.com/SAAD-MOMIN-37/CandleCast"><img src="./assets/project-candlecast.svg" width="100%" alt="CandleCast: charts, a screener and 60-day price ranges"></a></p>
 
-<br/><br/>
+<p><a href="https://candlecast.pages.dev"><img src="./assets/btn-demo.svg" height="44" alt="Open the CandleCast live demo"></a></p>
 
-<img src="./assets/badges-stack.svg" alt="Scikit-learn, XGBoost, LightGBM, Keras, Pandas, NumPy, Jupyter, Streamlit, NLP, Computer Vision, GenAI, AI Agents, n8n, Automation"/>
+<p><a href="https://github.com/SAAD-MOMIN-37/AI-Lead-Generation-Agent"><img src="./assets/project-leadgen.svg" width="100%" alt="Lead finder: finds and scores people who want to buy"></a></p>
 
-</div>
+<p><a href="https://saad-lead-finder.pages.dev"><img src="./assets/btn-demo.svg" height="44" alt="Open the Lead finder live demo"></a></p>
 
-<img src="./assets/h03.svg" width="100%" alt="03 — FEATURED PROJECTS"/>
+<p><picture><source media="(prefers-color-scheme: light)" srcset="./assets/h-experience-light.svg"><img src="./assets/h-experience-dark.svg" width="100%" alt="Experience"></picture></p>
 
-<div align="center">
+<p><img src="./assets/experience.svg" width="100%" alt="Machine Learning Intern at Acmegrade, Data Science Intern at Saiket Systems, AI Automation Intern at Bizdaftar UK"></p>
 
-<a href="https://github.com/SAAD-MOMIN-37/sam-skillforge"><img src="./assets/project-skillforge.svg" width="100%" alt="SAM SkillForge: a vault of 9,994 AI-agent skills"/></a>
+<p><picture><source media="(prefers-color-scheme: light)" srcset="./assets/h-award-light.svg"><img src="./assets/h-award-dark.svg" width="100%" alt="Award"></picture></p>
 
-<br/><br/>
+<p><img src="./assets/award.svg" width="100%" alt="1st Runner-Up, Smart India Hackathon internal round 2026"></p>
 
-<a href="https://github.com/SAAD-MOMIN-37/sam-toolforge"><img src="./assets/project-toolforge.svg" width="100%" alt="sam-toolforge: 74 open-source engines behind the skills"/></a>
+<p><a href="https://sih-2026-olive.vercel.app/"><img src="./assets/btn-prototype.svg" height="44" alt="Open the hackathon prototype"></a></p>
 
-<br/><br/>
+<p><picture><source media="(prefers-color-scheme: light)" srcset="./assets/h-path-light.svg"><img src="./assets/h-path-dark.svg" width="100%" alt="Where I'm heading"></picture></p>
 
-<a href="https://github.com/SAAD-MOMIN-37/HistoLens"><img src="./assets/project-cancer.svg" width="100%" alt="HistoLens: breast biopsy slide reader"/></a>
-<a href="https://histolens.pages.dev"><img src="./assets/btn-demo.svg" alt="Try the HistoLens live demo"/></a>
+<p><img src="./assets/path.svg" width="100%" alt="Machine learning, deep learning, language models, generative AI, then AI products in use"></p>
 
-<br/><br/>
+<p><picture><source media="(prefers-color-scheme: light)" srcset="./assets/h-activity-light.svg"><img src="./assets/h-activity-dark.svg" width="100%" alt="Activity"></picture></p>
 
-<a href="https://github.com/SAAD-MOMIN-37/pickshelf"><img src="./assets/project-movie.svg" width="100%" alt="PickShelf: film and series recommendations with reasons"/></a>
-<a href="https://pickshelf.pages.dev"><img src="./assets/btn-demo.svg" alt="Try the PickShelf live demo"/></a>
+<p><img src="./assets/streak.svg" width="49%" alt="Activity rings for the past year"> <img src="./assets/stats.svg" width="49%" alt="GitHub counts"></p>
 
-<br/><br/>
+<p><img src="./assets/activity-graph.svg" width="100%" alt="Contributions by week over the past year"></p>
 
-<a href="https://github.com/SAAD-MOMIN-37/CandleCast"><img src="./assets/project-stock.svg" width="100%" alt="CandleCast: charts, screener and 60-day price ranges"/></a>
-<a href="https://candlecast.pages.dev"><img src="./assets/btn-demo.svg" alt="Try the CandleCast live demo"/></a>
+<p><img src="./assets/languages.svg" width="100%" alt="Languages by code size"></p>
 
-<br/><br/>
+<p><img src="./assets/city-3d.svg" width="100%" alt="A 3D city with one building for each day of contributions"></p>
 
-<a href="https://github.com/SAAD-MOMIN-37/AI-Lead-Generation-Agent"><img src="./assets/project-leadgen.svg" width="100%" alt="AI Lead Generation Agent: finds and scores buyers"/></a>
-<a href="https://saad-lead-finder.pages.dev"><img src="./assets/btn-demo.svg" alt="Try the lead finder demo"/></a>
+<p><img src="./assets/fish.svg" width="100%" alt="A fish swimming through the contribution graph"></p>
 
-</div>
+<p><picture><source media="(prefers-color-scheme: light)" srcset="./assets/h-connect-light.svg"><img src="./assets/h-connect-dark.svg" width="100%" alt="Say hello"></picture></p>
 
-<img src="./assets/h04.svg" width="100%" alt="04 — EXPERIENCE"/>
+<p><a href="https://www.linkedin.com/in/saad-asrar-momin"><img src="./assets/btn-linkedin.svg" width="32%" alt="LinkedIn"></a> <a href="https://github.com/SAAD-MOMIN-37"><img src="./assets/btn-github.svg" width="32%" alt="GitHub"></a> <a href="https://mail.google.com/mail/?view=cm&fs=1&to=saadizhan123@gmail.com"><img src="./assets/btn-email.svg" width="32%" alt="Email"></a></p>
 
-<div align="center">
-  <img src="./assets/experience.svg" width="100%" alt="Experience timeline"/>
-</div>
-
-<img src="./assets/h05.svg" width="100%" alt="05 — ACHIEVEMENTS"/>
-
-<div align="center">
-
-<img src="./assets/achievement.svg" width="100%" alt="1st Runner-Up, Smart India Hackathon Internal 2026"/>
-
-<a href="https://sih-2026-olive.vercel.app/">
-  <img src="./assets/btn-prototype.svg" alt="View live prototype"/>
-</a>
-
-</div>
-
-<img src="./assets/h06.svg" width="100%" alt="06 — CURRENT DIRECTION"/>
-
-<div align="center">
-  <img src="./assets/direction.svg" width="100%" alt="ML → DL → NLP + LLMs → Generative AI → Production AI"/>
-</div>
-
-<img src="./assets/h07.svg" width="100%" alt="07 — GITHUB ACTIVITY"/>
-
-<div align="center">
-
-<img src="./assets/stats.svg" width="49%" alt="GitHub stats"/>
-<img src="./assets/streak.svg" width="49%" alt="Contribution streak"/>
-
-<img src="./assets/languages.svg" width="99%" alt="Top languages"/>
-
-<img src="./assets/activity-graph.svg" width="99%" alt="GitHub Contribution Activity"/>
-
-</div>
-
-<img src="./assets/h08.svg" width="100%" alt="08 — 3D CONTRIBUTION CITY"/>
-
-<div align="center">
-
-<img src="./assets/city-3d.svg" width="100%" alt="3D contribution city with live stats"/>
-
-<br/>
-
-<img src="./assets/fish.svg" width="100%" alt="Animated fish tank on contribution graph"/>
-
-</div>
-
-<img src="./assets/h09.svg" width="100%" alt="09 — LET'S CONNECT"/>
-
-<div align="center">
-
-<a href="https://www.linkedin.com/in/saad-asrar-momin"><img src="./assets/btn-linkedin.svg" alt="LinkedIn"/></a>
-<a href="https://github.com/SAAD-MOMIN-37"><img src="./assets/btn-github.svg" alt="GitHub"/></a>
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=saadizhan123@gmail.com"><img src="./assets/btn-email.svg" alt="Email"/></a>
-
-<br/><br/>
-
-<img src="./assets/footer.svg" width="100%" alt="Build · Evaluate · Deploy"/>
-
-<img src="https://komarev.com/ghpvc/?username=SAAD-MOMIN-37&color=247BFF&style=flat-square&label=PROFILE+VIEWS"/>
+<p><img src="./assets/footer.svg" width="100%" alt="Build. Evaluate. Deploy."></p>
 
 </div>

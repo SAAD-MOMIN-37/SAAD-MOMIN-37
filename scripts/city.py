@@ -11,6 +11,8 @@ import os
 import sys
 import urllib.request
 
+from theme import FONT as FAMILY
+
 ACCENT = "#d7ff3c"  # set with --accent
 
 QUERY = """
@@ -74,7 +76,7 @@ def fetch(login, token):
         "name": user["name"] or user["login"],
         "weeks": weeks,
         "total": cc["contributionCalendar"]["totalContributions"],
-        "commits": cc["totalCommitContributions"],
+        "Commits": cc["totalCommitContributions"],
         "prs": cc["totalPullRequestContributions"],
         "issues": cc["totalIssueContributions"],
         "stars": sum(r["stargazerCount"] for r in repos),
@@ -91,8 +93,7 @@ def level(cnt):
     return 0 if cnt == 0 else 1 if cnt < 3 else 2 if cnt < 6 else 3 if cnt < 10 else 4
 
 
-FONT = 'font-family="Segoe UI,Helvetica,Arial,sans-serif"'
-MONO = 'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"'
+FONT = f'font-family="{FAMILY}"'
 
 
 def countup(x, y, value, begin, size, fill, anchor="start", weight=800, suffix=""):
@@ -128,7 +129,7 @@ def render(d):
          '<defs><radialGradient id="sky" cx="35%" cy="25%" r="95%"><stop offset="0" stop-color="#1a1f48"/><stop offset=".55" stop-color="#0a0b1f"/><stop offset="1" stop-color="#03030a"/></radialGradient>'
          '<linearGradient id="shoot" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>'
          f'<radialGradient id="halo"><stop offset="0" stop-color="{ACCENT}" stop-opacity=".55"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient></defs>',
-         f'<rect width="{W}" height="{H}" rx="18" fill="url(#sky)"/>']
+         f'<rect width="{W}" height="{H}" rx="52" fill="url(#sky)"/>']
 
     # sky: twinkling stars and two shooting stars
     for i in range(70):
@@ -184,27 +185,28 @@ def render(d):
         inner = (f'<circle cx="{px:.1f}" cy="{py:.1f}" r="26" fill="url(#halo)"><animate attributeName="r" values="18;34;18" dur="2s" repeatCount="indefinite"/></circle>'
                  f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="{ACCENT}"/>'
                  f'<path d="M{px:.1f} {py:.1f} L{lx + (160 if left else 0):.1f} {ly + 24:.1f}" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="3 3"/>'
-                 f'<rect x="{lx:.1f}" y="{ly:.1f}" width="160" height="48" rx="10" fill="#0f0f16" stroke="{ACCENT}" stroke-opacity=".6"/>'
-                 f'<text x="{lx + 12:.1f}" y="{ly + 20:.1f}" {MONO} font-size="12" fill="{ACCENT}">best day · {day}</text>'
+                 f'<rect x="{lx:.1f}" y="{ly:.1f}" width="160" height="48" rx="16" fill="#1c1c1e" stroke="{ACCENT}" stroke-opacity=".6"/>'
+                 f'<text x="{lx + 12:.1f}" y="{ly + 20:.1f}" {FONT} font-size="12" fill="{ACCENT}">Best day, {day}</text>'
                  f'<text x="{lx + 12:.1f}" y="{ly + 39:.1f}" {FONT} font-size="15" font-weight="700" fill="#fff">{d["peak"]["contributionCount"]} contributions</text>')
         o.append(appear(inner, b + 1.4, 8))
 
     # headline
-    o.append(f'<text x="44" y="56" {MONO} font-size="15" fill="{ACCENT}">~/year-in-code</text>')
+    o.append(f'<text x="44" y="56" {FONT} font-size="19" font-weight="600" fill="{ACCENT}">My year as a city</text>')
     o.append(countup(44, 108, d["total"], .4, 46, "#ffffff"))
-    o.append(appear(f'<text x="44" y="136" {FONT} font-size="17" fill="#a9adc6">contributions in the last 12 months · {d["active"]} active days</text>', 1.2, 6))
+    o.append(appear(f'<text x="44" y="136" {FONT} font-size="17" fill="#a9adc6">contributions in the last 12 months, {d["active"]} active days</text>', 1.2, 6))
 
     # stat tiles
-    tiles = [("commits", d["commits"], "12 months"), ("pull requests", d["prs"], "12 months"),
-             ("stars earned", d["stars"], "all repos"), ("forks", d["forks"], "all repos"),
-             ("public repos", d["repos"], "owned"), ("best streak", d["streak"], "days in a row")]
+    tiles = [("Commits", d["Commits"], "12 months"), ("Pull requests", d["prs"], "12 months"),
+             ("Stars", d["stars"], "all repos"), ("Forks", d["forks"], "all repos"),
+             ("Public repos", d["repos"], "owned"), ("Best streak", d["streak"], "days in a row")]
+    tiles = [t for t in tiles + [("Active days", d["active"], "12 months"), ("Best day", d["peak"]["contributionCount"], "contributions"), ("Languages", len(d["langs"]), "all repos")] if t[1]][:6]
     x0, y0, tw, th, gap = 870, 92, 142, 84, 12
     for i, (label, val, sub) in enumerate(tiles):
         x, y = x0 + (i % 2) * (tw + gap), y0 + (i // 2) * (th + gap)
         b = 1.0 + i * .15
-        inner = (f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="14" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>'
+        inner = (f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="24" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".12"/>'
                  f'<text x="{x + 14}" y="{y + 24}" {FONT} font-size="13" fill="#a9adc6">{label}</text>'
-                 f'<text x="{x + 14}" y="{y + 74}" {MONO} font-size="10.5" fill="#6d7190">{sub}</text>')
+                 f'<text x="{x + 14}" y="{y + 74}" {FONT} font-size="12.5" fill="#9a9fbd">{sub}</text>')
         o.append(appear(inner, b))
         o.append(countup(x + 14, y + 57, val, b + .3, 28, ACCENT if i < 2 else "#ffffff"))
 
@@ -216,7 +218,7 @@ def render(d):
     cx, cy, R = 930, 560, 56
     circ = 2 * math.pi * R
     o.append(appear(f'<text x="{x0}" y="{cy - 88}" {FONT} font-size="15" font-weight="700" fill="#ffffff">Top languages</text>'
-                    f'<text x="{x0 + 296}" y="{cy - 88}" {MONO} font-size="10.5" fill="#6d7190" text-anchor="end">by code size</text>', 2.0, 6))
+                    f'<text x="{x0 + 296}" y="{cy - 88}" {FONT} font-size="12.5" fill="#9a9fbd" text-anchor="end">by code size</text>', 2.0, 6))
     seg, acc = [], 0.0
     for i, (nm, size, color) in enumerate(parts):
         ln = size / total * circ
@@ -227,13 +229,13 @@ def render(d):
         ly = cy - 62 + i * 24
         o.append(appear(f'<circle cx="{x0 + 132}" cy="{ly - 4}" r="5" fill="{color}"/>'
                         f'<text x="{x0 + 144}" y="{ly}" {FONT} font-size="13.5" fill="#e8e8ef">{nm}</text>'
-                        f'<text x="{x0 + 296}" y="{ly}" {MONO} font-size="12.5" fill="#a9adc6" text-anchor="end">{size / total * 100:.1f}%</text>', b, 4))
+                        f'<text x="{x0 + 296}" y="{ly}" {FONT} font-size="12.5" fill="#a9adc6" text-anchor="end">{size / total * 100:.1f}%</text>', b, 4))
     o.append(f'<g transform="rotate(-90 {cx} {cy})"><g>{"".join(seg)}'
              f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="40s" begin="3.5s" repeatCount="indefinite"/></g></g>')
     o.append(f'<text x="{cx}" y="{cy + 6}" {FONT} font-size="17" font-weight="800" fill="#fff" text-anchor="middle">{len(d["langs"])}</text>'
              f'<text x="{cx}" y="{cy + 22}" {FONT} font-size="10" fill="#a9adc6" text-anchor="middle">languages</text>')
 
-    o.append(f'<text x="44" y="{H - 28}" {MONO} font-size="11" fill="#6d7190">one building per day · taller = more contributions · updated {dt.date.today():%d %b %Y}</text>')
+    o.append(f'<text x="44" y="{H - 28}" {FONT} font-size="15" fill="#9a9fbd">One building per day. Taller means more contributions. Updated {dt.date.today():%d %b %Y}</text>')
     o.append("</svg>")
     return "".join(o)
 

@@ -28,8 +28,8 @@ jobs:
         run: |
           python3 scripts/activity_graph.py "$USER_NAME" assets/activity-graph.svg
           python3 scripts/stats_cards.py "$USER_NAME" assets
-          python3 scripts/city.py "$USER_NAME" assets/city-3d.svg --accent "#7DD3FC"
-          python3 scripts/fish.py "$USER_NAME" assets/fish.svg --accent "#7DD3FC"
+          python3 scripts/city.py "$USER_NAME" assets/city-3d.svg --accent "#64D2FF"
+          python3 scripts/fish.py "$USER_NAME" assets/fish.svg --accent "#64D2FF"
 
       - name: Commit changes
         run: |

@@ -11,6 +11,7 @@ import sys
 from collections import deque
 
 from city import fetch, level
+from theme import FONT as FAMILY
 
 P, S = 15, 12            # cell pitch, cell size
 GX, GY = 34, 62          # grid origin inside the panel
@@ -28,7 +29,7 @@ def palette(accent):
 
 CELLS = palette(ACCENT)
 FOOD = "#9fe8ff"
-MONO = 'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"'
+TYPE = f'font-family="{FAMILY}"'
 
 
 def center(c, r):
@@ -148,7 +149,7 @@ def render(weeks, total):
          '<defs><linearGradient id="tank" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#121a46"/><stop offset=".6" stop-color="#0a1230"/><stop offset="1" stop-color="#05141c"/></linearGradient>'
          '<linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe8ff" stop-opacity=".09"/><stop offset="1" stop-color="#9fe8ff" stop-opacity="0"/></linearGradient>'
          '<linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient>'
-         f'<clipPath id="panel"><rect width="{W}" height="{H}" rx="18"/></clipPath></defs>',
+         f'<clipPath id="panel"><rect width="{W}" height="{H}" rx="34"/></clipPath></defs>',
          f'<g clip-path="url(#panel)"><rect width="{W}" height="{H}" fill="url(#tank)"/>']
     for i, x in enumerate((120, 420, 700)):  # light rays, swaying
         o.append(f'<polygon points="{x},0 {x + 70},0 {x + 150},{H} {x + 20},{H}" fill="url(#ray)">'
@@ -176,11 +177,11 @@ def render(weeks, total):
                  f'<animateMotion {motion}/></circle>')
     o.append(f'<g><g transform="scale({SCALE})">{fish_shape()}</g><animateMotion {motion}/></g>')
 
-    o.append(f'<text x="{GX}" y="36" {MONO} font-size="14" font-weight="600" fill="{ACCENT}">~/fish-tank</text>')
-    o.append(f'<text x="{W - GX}" y="36" {MONO} font-size="12" fill="#8f9bc4" text-anchor="end">the fish only eats empty days. the commits stay.</text>')
-    o.append(f'<text x="{GX}" y="{H - 18}" {MONO} font-size="12" fill="#8f9bc4">{active} active days · {total:,} contributions · {len(empty)} empty days of fish food</text>')
-    o.append(f'<text x="{W - GX}" y="{H - 18}" {MONO} font-size="12" fill="#5d6890" text-anchor="end">refilled daily</text>')
-    o.append(f'</g><rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/></svg>')
+    o.append(f'<text x="{GX}" y="36" {TYPE} font-size="17" font-weight="700" fill="#fff">Fish tank</text>')
+    o.append(f'<text x="{W - GX}" y="36" {TYPE} font-size="12" fill="#8f9bc4" text-anchor="end">The fish only eats empty days. The commits stay.</text>')
+    o.append(f'<text x="{GX}" y="{H - 18}" {TYPE} font-size="12" fill="#8f9bc4">{active} active days, {total:,} contributions, {len(empty)} empty days of fish food</text>')
+    o.append(f'<text x="{W - GX}" y="{H - 18}" {TYPE} font-size="12" fill="#8f9bc4" text-anchor="end">Refilled every hour</text>')
+    o.append(f'</g><rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="34" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/></svg>')
     return "".join(o)
 
 

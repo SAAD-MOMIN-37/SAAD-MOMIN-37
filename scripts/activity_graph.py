@@ -1,7 +1,7 @@
-"""Renders a custom animated 3D-ribbon contribution activity graph.
+"""Draws the year's contributions as a line that traces itself, in the style of a stock chart.
 
 Fetches the last year of contributions from the GitHub GraphQL API and writes an SVG
-with weekly totals as an extruded glowing ribbon, line-draw animation and stats.
+with weekly totals, the best week and the main numbers.
 
 usage: GITHUB_TOKEN=... python scripts/activity_graph.py <username> <out.svg>
 """
@@ -10,6 +10,8 @@ import json
 import os
 import sys
 import urllib.request
+
+from theme import FAINT, GREEN, SOFT, SPRING, TEXT, panel, rise, save, text
 
 user, out = sys.argv[1], sys.argv[2]
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
@@ -41,12 +43,8 @@ for c in reversed(seq):
         break
     cur += 1
 
-MONO = "'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace"
-FONT = "'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif"
-CYAN, BLUE = "#7DD3FC", "#247BFF"
-W, H = 900, 360
-X0, X1, Y0, Y1 = 64, 858, 140, 300  # chart box
-DX, DY = 12, -12                    # ribbon extrusion
+W, H = 900, 390
+X0, X1, Y0, Y1 = 32, 832, 170, 330  # chart box
 
 top = max(weekly) or 1
 step = max(1, -(-top // 4))
@@ -74,67 +72,35 @@ def smooth(xs, ys, ox=0.0, oy=0.0):
 
 
 line = smooth(px, py)
-back = smooth(px, py, DX, DY)
 area = f"{line}L{f(X1)} {Y1}L{X0} {Y1}Z"
-back_area = f"{back}L{f(X1 + DX)} {Y1 + DY}L{X0 + DX} {Y1 + DY}Z"
-
-b = [f'''<defs>
-<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BLUE}"/><stop offset=".5" stop-color="#1B2B4F"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
-<linearGradient id="ar" x1="0" y1="{Y0}" x2="0" y2="{Y1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{CYAN}" stop-opacity=".55"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></linearGradient>
-<linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="{BLUE}"/><stop offset=".6" stop-color="{CYAN}"/><stop offset="1" stop-color="#fff"/></linearGradient>
-<filter id="gl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<clipPath id="reveal"><rect x="0" y="0" width="0" height="{H}"><animate attributeName="width" values="0;{W}" dur="2.4s" fill="freeze"/></rect></clipPath>
-</defs>
-<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" fill="#070C1A" stroke="url(#bd)" stroke-width="1.5"/>
-<text x="32" y="46" font-family="{MONO}" font-size="12" fill="{CYAN}" letter-spacing="3">CONTRIBUTION ACTIVITY</text>
-<text x="32" y="80" font-family="{FONT}" font-size="26" font-weight="700" fill="#fff">{total} contributions <tspan font-size="15" font-weight="400" fill="#8EA3CC">in the last year</tspan></text>''']
-
-stats = [("ACTIVE DAYS", active), ("BEST DAY", best_day[1]), ("STREAK", f"{cur}d"), ("LONGEST", f"{longest}d")]
-sx = W - 32
-for label, val in reversed(stats):
-    b.append(f'<text x="{sx}" y="50" text-anchor="end" font-family="{FONT}" font-size="22" font-weight="700" fill="#fff">{val}</text>'
-             f'<text x="{sx}" y="72" text-anchor="end" font-family="{MONO}" font-size="10" fill="#8EA3CC" letter-spacing="1.5">{label}</text>')
-    sx -= 108
-
-# grid (drawn in the extruded "back plane" too for depth)
+back, edge = panel(W, H, r=36)
+b = [back, f'''<defs><linearGradient id="ar" x1="0" y1="{Y0}" x2="0" y2="{Y1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{GREEN}" stop-opacity=".5"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></linearGradient>
+<clipPath id="reveal"><rect x="0" y="0" width="{W}" height="{H}"><animate attributeName="width" values="0;{W}" dur="2.2s" fill="freeze" {SPRING}/></rect></clipPath></defs>''',
+     text(32, 60, f"{total:,}", 46, TEXT, 700), text(33, 86, "contributions in the past year", 15, SOFT)]
+for k, (lab, val) in enumerate([("Active days", active), ("Best day", best_day[1]), ("Streak now", f"{cur} days"), ("Best streak", f"{longest} days")]):
+    x = 440 + k * 112
+    b.append(rise(text(x, 52, val, 21, TEXT, 700) + text(x, 74, lab, 13.5, SOFT), .2 + k * .08, 8))
+b.append(f'<path d="M32 112H{W - 32}" stroke="#fff" stroke-opacity=".1"/>')
 for k in range(5):
     y = Y1 - (Y1 - Y0) * k / 4
-    b.append(f'<path d="M{X0} {f(y)}l{DX} {DY}H{X1 + DX}" stroke="#1B2B4F" stroke-dasharray="2 5"/>'
-             f'<text x="{X0 - 10}" y="{f(y + 4)}" text-anchor="end" font-family="{MONO}" font-size="10" fill="#5B6B91">{step * k}</text>')
+    b.append(f'<path d="M{X0} {f(y)}H{X1}" stroke="#fff" stroke-opacity="{.16 if not k else .07}"/>' + text(W - 32, y + 4.5, step * k, 13, FAINT, 400, "end"))
 last_m = None
 for i, w in enumerate(weeks):
     m = dt.date.fromisoformat(w[0][0]).strftime("%b")
     nxt = [j for j in range(i + 1, n) if dt.date.fromisoformat(weeks[j][0][0]).strftime("%b") != m]
     if m != last_m and i < n - 2 and (not nxt or nxt[0] - i >= 3):
-        b.append(f'<text x="{f(px[i])}" y="{Y1 + 22}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="#5B6B91">{m}</text>')
+        b.append(text(px[i], Y1 + 26, m, 13, FAINT, 400, "" if i < 2 else "middle"))
         last_m = m
-b.append(f'<text x="{W - 32}" y="{H - 14}" text-anchor="end" font-family="{MONO}" font-size="9" fill="#3E4C6E" letter-spacing="1.5">WEEKLY TOTALS · UPDATED {dt.date.today().isoformat()}</text>')
-
-# ribbon: back face, side "walls" at peaks, front face
-b.append(f'<g clip-path="url(#reveal)">')
-b.append(f'<path d="{back_area}" fill="#0E2C70" fill-opacity=".55"/><path d="{back}" stroke="#1A55C4" stroke-width="2"/>')
-for i in range(n):
-    if weekly[i]:
-        b.append(f'<path d="M{f(px[i])} {f(py[i])}l{DX} {DY}" stroke="{CYAN}" stroke-opacity=".35"/>')
-b.append(f'<path d="{area}" fill="url(#ar)"/>')
-b.append(f'<path d="{line}" stroke="url(#ln)" stroke-width="3" stroke-linecap="round" filter="url(#gl)"/>')
 peak = max(range(n), key=lambda i: weekly[i])
-for i in range(n):
-    if weekly[i]:
-        r = 5 if i == peak else 3.5
-        b.append(f'<circle cx="{f(px[i])}" cy="{f(py[i])}" r="{r}" fill="#fff" stroke="{CYAN}" stroke-width="2"/>')
-b.append("</g>")
+b.append(f'<g clip-path="url(#reveal)"><path d="{area}" fill="url(#ar)"/><path d="{line}" stroke="{GREEN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>')
+b.append(f'<circle r="4.5" fill="#fff" fill-opacity="0"><animate attributeName="fill-opacity" values="0;1" dur=".3s" begin="2.2s" fill="freeze"/><animateMotion dur="9s" begin="2.2s" repeatCount="indefinite" path="{line}"/></circle>')
 if weekly[peak]:
-    b.append(f'<g transform="translate({f(px[peak])} {f(py[peak] - 22)})" opacity="0"><animate attributeName="opacity" values="0;1" begin="2.2s" dur=".5s" fill="freeze"/>'
-             f'<rect x="-38" y="-14" width="76" height="22" rx="11" fill="#0F1B36" stroke="{CYAN}"/>'
-             f'<text y="1.5" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#fff">PEAK {weekly[peak]}</text></g>'
-             f'<circle cx="{f(px[peak])}" cy="{f(py[peak])}" r="6" stroke="{CYAN}" fill="none">'
-             f'<animate attributeName="r" values="6;20" dur="1.8s" repeatCount="indefinite"/>'
-             f'<animate attributeName="opacity" values="1;0" dur="1.8s" repeatCount="indefinite"/></circle>')
-# comet riding the ribbon
-b.append(f'<circle r="5" fill="#fff" filter="url(#gl)"><animateMotion dur="7s" begin="2.4s" repeatCount="indefinite" path="{line}"/></circle>')
-
-svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none">'
-       + "".join(b) + "</svg>")
-open(out, "w", encoding="utf-8").write(svg)
-print(f"{out}: total {total}, weeks {n}, peak week {weekly[peak]}, streak {cur}, longest {longest}")
+    x, y = px[peak], py[peak]
+    bx = min(max(x, X0 + 74), X1 - 74)
+    day = dt.date.fromisoformat(weeks[peak][0][0])
+    b.append(rise(f'<path d="M{f(x)} {f(y)}V{Y1}" stroke="#fff" stroke-opacity=".35"/><rect x="{f(bx - 74)}" y="{f(y - 40)}" width="148" height="28" rx="14" fill="#3A3A3C"/>'
+                  + text(bx, y - 21, f"{weekly[peak]}, week of {day.day} {day:%b}", 13, TEXT, 600, "middle")
+                  + f'<circle cx="{f(x)}" cy="{f(y)}" r="6" stroke="{GREEN}"><animate attributeName="r" values="6;20" dur="2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".9;0" dur="2s" repeatCount="indefinite"/></circle>'
+                  f'<circle cx="{f(x)}" cy="{f(y)}" r="6" fill="{GREEN}" stroke="#fff" stroke-width="2.5"/>', 1.6, 8))
+b.append(text(W - 32, H - 18, f"Weekly totals, updated {dt.date.today().day} {dt.date.today():%b %Y}", 12.5, FAINT, 400, "end"))
+save(out, "".join(b) + edge, W, H, f"{total} contributions in the past year, by week")
