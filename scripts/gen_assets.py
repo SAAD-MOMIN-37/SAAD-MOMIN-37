@@ -202,7 +202,7 @@ def hero():
                  f'fill="#0E2C70" fill-opacity="{n(0.35 + 0.07 * (9 - i))}">SAAD MOMIN</text>')
     b.append(f'<text x="70" y="188" font-family="{FONT}" font-size="78" font-weight="800" fill="url(#name)">SAAD MOMIN</text>')
     b.append(f'<text x="70" y="188" font-family="{FONT}" font-size="78" font-weight="800" fill="url(#shine)" opacity=".55">SAAD MOMIN</text>')
-    b.append(f'<text x="73" y="230" font-family="{FONT}" font-size="21" font-weight="600" fill="{CYAN}" letter-spacing="7">AI / ML ENGINEER</text>')
+    b.append(f'<text x="73" y="230" font-family="{FONT}" font-size="19" font-weight="600" fill="{CYAN}" letter-spacing="4">AI-POWERED FULL-STACK DEVELOPER</text>')
     b.append(f'<text x="73" y="263" font-family="{MONO}" font-size="14.5" fill="#9FB3D9">Turning data into intelligent solutions'
              f'<tspan fill="{CYAN}">▌{anim("opacity", ["1", "1", "0", "0"], 1.1)}</tspan></text>')
     x = 73
