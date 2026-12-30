@@ -866,19 +866,19 @@ def direction():
 
 hero()
 divider()
-card("project-cancer.svg", 1, "HistoLens",
+card("project-cancer.svg", 3, "HistoLens",
      "Reads a biopsy slide in the browser: benign or malignant, tumour type, and a heat map.",
      [("94.9%", "NEW-PATIENT ACC."), ("8", "TUMOUR TYPES"), ("IN-BROWSER", "ONNX / WASM"), ("HEAT MAP", "MODEL EVIDENCE")],
      ["ASK FIRST", "GUARD CHECK", "5 CROPS", "CNN READ", "HEAT MAP"],
      [("PyTorch", "pytorch"), ("Python", "python"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
      "#FF6B9D", dna_visual(), "BIOPSY SLIDE READER", cancer_overlay(), live=True)
-card("project-stock.svg", 2, "CandleCast",
+card("project-stock.svg", 5, "CandleCast",
      "Candlestick charts, a screener and a calibrated 60-day price range for 3,670 US stocks.",
      [("3,670", "US COMPANIES"), ("60-DAY", "PRICE RANGE"), ("88 / 100", "RANGE HELD"), ("LSTM+TF", "ENSEMBLE")],
      ["PRICES 2010+", "INDICATORS", "LSTM + TRANSFORMER", "SCREENER", "REACT UI"],
      [("TensorFlow", "tensorflow"), ("Keras", "keras"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
      BLUE, stock_visual(), "60-DAY PRICE RANGE", stock_overlay(), live=True)
-card("project-leadgen.svg", 3, "AI Lead Generation Agent",
+card("project-leadgen.svg", 6, "AI Lead Generation Agent",
      "Finds high-intent buyers on the web, scores them with Gemini and saves leads to Sheets.",
      [("0–100", "INTENT SCORE"), ("≥ 40", "LEAD THRESHOLD"), ("3", "REDDIT · QUORA · HN"), ("FREE", "TIER STACK")],
      ["ICP QUERY", "TAVILY SEARCH", "GEMINI SCORE", "DEDUPE ≥ 40", "SHEETS / CSV"],
@@ -890,13 +890,13 @@ card("project-movie.svg", 4, "PickShelf",
      ["TMDB API", "TF-IDF", "RANKING", "JSON API", "REACT UI"],
      [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
      "#8B5CF6", movie_visual(), "CONTENT-BASED RECS", movie_overlay(), live=True)
-card("project-skillforge.svg", 5, "SAM SkillForge",
+card("project-skillforge.svg", 1, "SAM SkillForge",
      "A curated vault of 9,994 AI-agent skills, linked into every agent with zero-duplicate junctions.",
      [("9,994", "UNIQUE SKILLS"), ("12", "DOMAINS"), ("0 BYTES", "PER AGENT"), ("40+", "AGENTS LINKED")],
      ["12 DOMAINS", "32 SUBCATS", "mklink /J", "0 DUPLICATES", "CATALOG.JSON"],
      [("Python", "python"), ("GitHub", "github"), ("TypeScript", "typescript"), ("React", "react"), ("Vite", "vite")],
      BLUE, dna_visual(), "AGENT SKILL VAULT", "", live=False)
-card("project-toolforge.svg", 6, "sam-toolforge",
+card("project-toolforge.svg", 2, "sam-toolforge",
      "74 hand-picked open-source engines behind the skills: 3D, video, game, MCP and self-hosted apps.",
      [("74", "CURATED TOOLS"), ("11", "DOMAINS"), ("3D · VIDEO", "GAME · MCP"), ("OPEN", "SOURCE")],
      ["3D ENGINES", "VIDEO / AUDIO", "GAME BACKENDS", "MCP SERVERS", "SELF-HOSTED"],
