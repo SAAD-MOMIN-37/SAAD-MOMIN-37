@@ -260,8 +260,8 @@ def wrap(text, width):
 
 def card(fname, idx, title, desc, stats, steps, logos, accent, clip, address, live=False):
     """A project card whose screen plays a short loop of the project itself (scripts/clips/<clip>.webp)."""
-    W, H = 900, 392
-    VW, VH, BAR = 464, 261, 28
+    W, H = 900, 448
+    VW, VH, BAR = 556, 313, 30
     with open(os.path.join(CLIPS, clip + ".webp"), "rb") as fh:
         footage = base64.b64encode(fh.read()).decode()
     b = [f'''<defs><linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}"/><stop offset=".5" stop-color="#1B2B4F"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
@@ -271,7 +271,7 @@ def card(fname, idx, title, desc, stats, steps, logos, accent, clip, address, li
 <clipPath id="cc"><rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18"/></clipPath>
 <clipPath id="pc"><rect x="18" y="18" width="{VW}" height="{VH + BAR}" rx="12"/></clipPath></defs>
 <rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" fill="url(#cbg)" stroke="url(#bd)" stroke-width="1.5"/>
-<g clip-path="url(#cc)"><ellipse cx="250" cy="170" rx="380" ry="230" fill="url(#pglow)"/><rect x="0" y="0" width="240" height="{H}" fill="url(#sh)" transform="skewX(-20)">
+<g clip-path="url(#cc)"><ellipse cx="296" cy="190" rx="430" ry="250" fill="url(#pglow)"/><rect x="0" y="0" width="240" height="{H}" fill="url(#sh)" transform="skewX(-20)">
 <animateTransform attributeName="transform" type="translate" values="-300 0;1100 0;1100 0" keyTimes="0;.4;1" dur="8s" repeatCount="indefinite" additive="sum"/></rect></g>
 <rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" stroke="{accent}" stroke-width="2.2" pathLength="1000" stroke-dasharray="70 930" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="1000;0" dur="7s" begin="{idx * 1.3:.1f}s" repeatCount="indefinite"/></rect>
 <g clip-path="url(#pc)"><rect x="18" y="18" width="{VW}" height="{VH + BAR}" fill="#0C1730"/>
@@ -280,7 +280,7 @@ def card(fname, idx, title, desc, stats, steps, logos, accent, clip, address, li
 <circle cx="34" cy="32" r="4" fill="#FF5F57"/><circle cx="48" cy="32" r="4" fill="#FEBC2E"/><circle cx="62" cy="32" r="4" fill="#28C840"/>
 <rect x="{18 + VW / 2 - 125}" y="23" width="250" height="18" rx="9" fill="#060B18"/>
 <text x="{18 + VW / 2}" y="35.8" text-anchor="middle" font-family="{MONO}" font-size="10" fill="#9FB3D9">{address}</text>''']
-    X, R = 504, W - 22
+    X, R = 594, W - 20
     b.append(f'<text x="{X}" y="42" font-family="{MONO}" font-size="12" fill="{accent}" letter-spacing="3">PROJECT {idx:02d}</text>')
     tag, tcol = ("LIVE DEMO", "#34D399") if live else ("OPEN SOURCE", CYAN)
     tw = len(tag) * 7.4 + 34
@@ -288,32 +288,32 @@ def card(fname, idx, title, desc, stats, steps, logos, accent, clip, address, li
     b.append(f'<rect x="{n(tx)}" y="26" width="{n(tw)}" height="22" rx="11" fill="{tcol}" fill-opacity=".1" stroke="{tcol}" stroke-opacity=".55"/>'
              f'<circle cx="{n(tx + 13)}" cy="37" r="3.5" fill="{tcol}">{anim("opacity", ["1", "0.25", "1"], 1.4)}</circle>'
              f'<text x="{n(tx + 23)}" y="41.5" font-family="{MONO}" font-size="11" fill="{tcol}" letter-spacing="1.5">{tag}</text>')
-    b.append(f'<text x="{X}" y="80" font-family="{FONT}" font-size="27" font-weight="800" fill="#FFFFFF">{title}</text>')
-    for i, line in enumerate(wrap(desc, 56)):
+    b.append(f'<text x="{X}" y="80" font-family="{FONT}" font-size="{21.5 if len(title) > 16 else 28}" font-weight="800" fill="#FFFFFF">{title}</text>')
+    for i, line in enumerate(wrap(desc, 43)):
         b.append(f'<text x="{X}" y="{104 + i * 19}" font-family="{FONT}" font-size="13.5" fill="#B4BFDA">{line}</text>')
     # stat tiles, two by two
     SW = (R - X - 10) / 2
     for i, (val, lab) in enumerate(stats):
-        sx, sy = X + i % 2 * (SW + 10), 138 + i // 2 * 58
+        sx, sy = X + i % 2 * (SW + 10), 164 + i // 2 * 60
         d = .3 + i * .15
         b.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".4s" begin="{d:.2f}s" fill="freeze"/>'
                  f'<animateTransform attributeName="transform" type="translate" values="0 8;0 0" dur=".4s" begin="{d:.2f}s" fill="freeze"/>'
-                 f'<rect x="{n(sx)}" y="{sy}" width="{n(SW)}" height="50" rx="10" fill="#0C1730" stroke="#1E3566"/>'
+                 f'<rect x="{n(sx)}" y="{sy}" width="{n(SW)}" height="52" rx="10" fill="#0C1730" stroke="#1E3566"/>'
                  f'<rect x="{n(sx)}" y="{sy + 10}" width="3" height="30" rx="1.5" fill="{accent}"/>'
-                 f'<text x="{n(sx + 14)}" y="{sy + 25}" font-family="{FONT}" font-size="18" font-weight="800" fill="#fff">{val}</text>'
+                 f'<text x="{n(sx + 14)}" y="{sy + 25}" font-family="{FONT}" font-size="17" font-weight="800" fill="#fff">{val}</text>'
                  f'<text x="{n(sx + 14)}" y="{sy + 41}" font-family="{MONO}" font-size="9.5" fill="#8E9CBB" letter-spacing=".8">{lab}</text></g>')
     # tech logos, on two rows when they need it
-    x, y = X, 264
+    x, y = X, 294
     for label, key in logos:
-        w = len(label) * 5.6 + 28
+        w = len(label) * 6.2 + 30
         if x + w > R:
             x, y = X, y + 28
-        b.append(f'<rect x="{n(x)}" y="{y}" width="{n(w)}" height="23" rx="11.5" fill="#0F1B36" stroke="#1E3566"/>'
+        b.append(f'<rect x="{n(x)}" y="{y}" width="{n(w)}" height="24" rx="12" fill="#0F1B36" stroke="#1E3566"/>'
                  f'{picon(key, x + 7, y + 5.5, 12)}'
-                 f'<text x="{n(x + 23)}" y="{y + 15.6}" font-family="{FONT}" font-size="10.5" font-weight="600" fill="#DCE7FF">{label}</text>')
+                 f'<text x="{n(x + 23)}" y="{y + 15.6}" font-family="{FONT}" font-size="11.5" font-weight="600" fill="#DCE7FF">{label}</text>')
         x += w + 5
     # animated pipeline
-    GAP, PY, D = 14, 321, 5
+    GAP, PY, D = 14, 376, 5
     PW = (R - 18 - GAP * (len(steps) - 1)) / len(steps)
     cxs = [18 + i * (PW + GAP) + PW / 2 for i in range(len(steps))]
     b.append(f'<path d="M{n(cxs[0])} {PY + 14}H{n(cxs[-1])}" stroke="{accent}" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 5">'
@@ -327,8 +327,8 @@ def card(fname, idx, title, desc, stats, steps, logos, accent, clip, address, li
                  f'<animate attributeName="fill-opacity" values="0;0;.28;0;0" keyTimes="{kt}" dur="{D}s" repeatCount="indefinite"/>'
                  f'<animate attributeName="stroke-opacity" values="0;0;1;0;0" keyTimes="{kt}" dur="{D}s" repeatCount="indefinite"/></rect>'
                  f'<text x="{n(x + PW / 2)}" y="{PY + 18}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#DCE7FF" letter-spacing=".6">{st}</text>')
-    b.append(f'<text x="20" y="372" font-family="{MONO}" font-size="10.5" fill="#7C8AA8" letter-spacing="1">github.com/SAAD-MOMIN-37</text>'
-             f'<text x="{R}" y="372" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" fill="{CYAN}" letter-spacing="2">'
+    b.append(f'<text x="20" y="428" font-family="{MONO}" font-size="10.5" fill="#7C8AA8" letter-spacing="1">github.com/SAAD-MOMIN-37</text>'
+             f'<text x="{R}" y="428" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" fill="{CYAN}" letter-spacing="2">'
              f'VIEW CODE<tspan dx="6">→<animate attributeName="dx" values="6;12;6" dur="1.4s" repeatCount="indefinite"/></tspan></text>')
     save(fname, "".join(b), W, H)
 
@@ -723,13 +723,13 @@ card("project-leadgen.svg", 6, "AI Lead Generation Agent",
      "Finds high-intent buyers on the web, scores them with Gemini and saves leads to Sheets.",
      [("0–100", "INTENT SCORE"), ("≥ 40", "LEAD THRESHOLD"), ("3", "REDDIT · QUORA · HN"), ("FREE", "TIER STACK")],
      ["ICP QUERY", "TAVILY SEARCH", "GEMINI SCORE", "DEDUPE ≥ 40", "SHEETS / CSV"],
-     [("Python", "python"), ("Gemini", "googlegemini"), ("Tavily", "search"), ("Sheets", "googlesheets"), ("Streamlit", "streamlit")],
+     [("Python", "python"), ("Gemini", "googlegemini"), ("Tavily", "search"), ("Google Sheets", "googlesheets"), ("Streamlit", "streamlit")],
      "#34D399", "leadgen", "saad-lead-finder.pages.dev", live=True)
 card("project-movie.svg", 4, "PickShelf",
      "Name a film or series and get five more, each with the reasons and where to watch it in India.",
      [("40,720", "FILMS"), ("7,658", "SERIES"), ("82%", "OF A SERIES FOUND"), ("LIVE", "WHERE TO WATCH")],
      ["TMDB API", "TF-IDF", "RANKING", "JSON API", "REACT UI"],
-     [("Python", "python"), ("sklearn", "scikitlearn"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
+     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
      "#8B5CF6", "pickshelf", "pickshelf.pages.dev", live=True)
 card("project-skillforge.svg", 1, "SAM SkillForge",
      "A curated vault of 9,994 AI-agent skills, linked into every agent with zero-duplicate junctions.",
