@@ -1,11 +1,11 @@
 <div align="center">
 
 <a href="https://github.com/SAAD-MOMIN-37">
-  <img src="./assets/hero.svg" width="100%" alt="Saad Momin — AI/ML Engineer"/>
+  <img src="./assets/hero.svg" width="100%" alt="Saad Momin, AI-powered full-stack developer"/>
 </a>
 
 <a href="https://github.com/SAAD-MOMIN-37">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&pause=1100&color=7DD3FC&center=true&vCenter=true&width=720&lines=Building+Practical+AI+Systems;Machine+Learning+%7C+Deep+Learning;NLP+%7C+LLMs+%7C+Generative+AI;Build+%E2%86%92+Evaluate+%E2%86%92+Deploy" alt="Typing SVG"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&pause=1100&color=7DD3FC&center=true&vCenter=true&width=720&lines=AI-Powered+Full-Stack+Developer;Machine+Learning+%7C+Deep+Learning;NLP+%7C+LLMs+%7C+Generative+AI;Build+%E2%86%92+Evaluate+%E2%86%92+Deploy" alt="Typing SVG"/>
 </a>
 
 <br/>
@@ -17,10 +17,10 @@
 <img src="./assets/h01.svg" width="100%" alt="01 — WHO I AM"/>
 
 <div align="center">
-  <img src="./assets/about.svg" width="100%" alt="class Saad: AI/ML Engineer · BEng CSE (AI &amp; ML), University of Mumbai · AI Automation Intern @ Bizdaftar UK"/>
+  <img src="./assets/about.svg" width="100%" alt="class Saad: AI-Powered Full-Stack Developer · BEng CSE (AI &amp; ML), University of Mumbai · AI Automation Intern @ Bizdaftar UK"/>
 </div>
 
-I enjoy building **end-to-end AI/ML applications**: from data preprocessing and model development to evaluation, interactive interfaces, automation and deployment.
+I enjoy building **AI products end to end**: the data and the model, the API behind it, the React front end people use, and the deployment.
 
 <img src="./assets/h02.svg" width="100%" alt="02 — WHAT I WORK WITH"/>
 
@@ -55,7 +55,7 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <br/><br/>
 
-<a href="https://github.com/SAAD-MOMIN-37/pickshelf"><img src="./assets/project-movie.svg" width="100%" alt="PickShelf: film recommendations with reasons, from 40,720 films"/></a>
+<a href="https://github.com/SAAD-MOMIN-37/pickshelf"><img src="./assets/project-movie.svg" width="100%" alt="PickShelf: film and series recommendations with reasons"/></a>
 <a href="https://pickshelf.pages.dev"><img src="./assets/btn-demo.svg" alt="Try the PickShelf live demo"/></a>
 
 <br/><br/>
@@ -65,7 +65,8 @@ I enjoy building **end-to-end AI/ML applications**: from data preprocessing and 
 
 <br/><br/>
 
-<a href="https://github.com/SAAD-MOMIN-37/AI-Lead-Generation-Agent"><img src="./assets/project-leadgen.svg" width="100%" alt="AI Lead Generation Agent"/></a>
+<a href="https://github.com/SAAD-MOMIN-37/AI-Lead-Generation-Agent"><img src="./assets/project-leadgen.svg" width="100%" alt="AI Lead Generation Agent: finds and scores buyers"/></a>
+<a href="https://saad-lead-finder.pages.dev"><img src="./assets/btn-demo.svg" alt="Try the lead finder demo"/></a>
 
 </div>
 

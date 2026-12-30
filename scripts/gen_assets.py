@@ -225,17 +225,6 @@ def divider():
 
 
 # ---------------------------------------------------------------- PROJECT CARDS
-def card_frame(W, H, accent):
-    return f'''<defs><linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}"/><stop offset=".5" stop-color="#1B2B4F"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
-<linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1022"/><stop offset="1" stop-color="#060A15"/></linearGradient>
-<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<clipPath id="cc"><rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="18"/></clipPath></defs>
-<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="18" fill="url(#cbg)" stroke="url(#bd)" stroke-width="1.5"/>
-<g clip-path="url(#cc)"><rect x="0" y="0" width="220" height="{H}" fill="url(#sh)" transform="skewX(-20)">
-<animateTransform attributeName="transform" type="translate" values="-300 0;1100 0;1100 0" keyTimes="0;.4;1" dur="7s" repeatCount="indefinite" additive="sum"/></rect></g>
-<rect x="16" y="16" width="250" height="{H-32}" rx="12" fill="#081127" stroke="#1B2B4F"/>'''
-
-
 ICON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons")
 PGLYPH = {
     "nlp": '<path d="M4 5h16v10H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
@@ -255,256 +244,108 @@ def picon(key, x, y, size=14, color=CYAN):
             f'stroke-linecap="round" stroke-linejoin="round" fill="none">{PGLYPH[key]}</g>')
 
 
-PKT = ' keyTimes="0;.8;.85;1"'
 
 
-def card(fname, idx, title, desc, stats, steps, logos, accent, visual, caption, overlay="", live=False):
-    W, H = 900, 312
+CLIPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clips")
+
+
+def wrap(text, width):
+    lines = [""]
+    for word in text.split():
+        if len(lines[-1]) + len(word) + 1 > width:
+            lines.append("")
+        lines[-1] = (lines[-1] + " " + word).strip()
+    return lines
+
+
+def card(fname, idx, title, desc, stats, steps, logos, accent, clip, address, live=False):
+    """A project card whose screen plays a short loop of the project itself (scripts/clips/<clip>.webp)."""
+    W, H = 900, 392
+    VW, VH, BAR = 464, 261, 28
+    with open(os.path.join(CLIPS, clip + ".webp"), "rb") as fh:
+        footage = base64.b64encode(fh.read()).decode()
     b = [f'''<defs><linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}"/><stop offset=".5" stop-color="#1B2B4F"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
 <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1022"/><stop offset="1" stop-color="#060A15"/></linearGradient>
 <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<radialGradient id="pglow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="{accent}" stop-opacity=".22"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>
-<pattern id="pgrid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#13213F"/></pattern>
+<radialGradient id="pglow"><stop offset="0" stop-color="{accent}" stop-opacity=".3"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>
 <clipPath id="cc"><rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18"/></clipPath>
-<clipPath id="pc"><rect x="16" y="16" width="270" height="{H - 32}" rx="14"/></clipPath></defs>
+<clipPath id="pc"><rect x="18" y="18" width="{VW}" height="{VH + BAR}" rx="12"/></clipPath></defs>
 <rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" fill="url(#cbg)" stroke="url(#bd)" stroke-width="1.5"/>
-<g clip-path="url(#cc)"><rect x="0" y="0" width="240" height="{H}" fill="url(#sh)" transform="skewX(-20)">
+<g clip-path="url(#cc)"><ellipse cx="250" cy="170" rx="380" ry="230" fill="url(#pglow)"/><rect x="0" y="0" width="240" height="{H}" fill="url(#sh)" transform="skewX(-20)">
 <animateTransform attributeName="transform" type="translate" values="-300 0;1100 0;1100 0" keyTimes="0;.4;1" dur="8s" repeatCount="indefinite" additive="sum"/></rect></g>
 <rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="18" stroke="{accent}" stroke-width="2.2" pathLength="1000" stroke-dasharray="70 930" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="1000;0" dur="7s" begin="{idx * 1.3:.1f}s" repeatCount="indefinite"/></rect>
-<text x="{W - 24}" y="{H - 40}" text-anchor="end" font-family="{FONT}" font-size="170" font-weight="900" fill="{accent}" fill-opacity=".045">{idx:02d}</text>
-<rect x="16" y="16" width="270" height="{H - 32}" rx="14" fill="#081127"/>
-<g clip-path="url(#pc)"><rect x="16" y="16" width="270" height="{H - 32}" fill="url(#pgrid)" opacity=".7"/><rect x="16" y="16" width="270" height="{H - 32}" fill="url(#pglow)"/></g>
-<rect x="16" y="16" width="270" height="{H - 32}" rx="14" stroke="{accent}" stroke-opacity=".35"/>''']
-    for (px, py, sx, sy) in [(24, 24, 1, 1), (278, 24, -1, 1), (24, H - 24, 1, -1), (278, H - 24, -1, -1)]:
-        b.append(f'<path d="M{px} {py + 12 * sy}V{py}H{px + 12 * sx}" stroke="{CYAN}" stroke-width="1.6" opacity=".7"/>')
-    b.append(f'<g transform="translate(26 34)">{visual}{overlay}</g>'
-             f'<text x="151" y="{H - 30}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{CYAN}" letter-spacing="2" opacity=".85">{caption}</text>')
-    X, RW = 312, 566
-    b.append(f'<text x="{X}" y="46" font-family="{MONO}" font-size="12" fill="{accent}" letter-spacing="3">PROJECT {idx:02d}</text>')
+<g clip-path="url(#pc)"><rect x="18" y="18" width="{VW}" height="{VH + BAR}" fill="#0C1730"/>
+<image x="18" y="{18 + BAR}" width="{VW}" height="{VH}" href="data:image/webp;base64,{footage}"/></g>
+<rect x="18" y="18" width="{VW}" height="{VH + BAR}" rx="12" stroke="{accent}" stroke-opacity=".6"/>
+<circle cx="34" cy="32" r="4" fill="#FF5F57"/><circle cx="48" cy="32" r="4" fill="#FEBC2E"/><circle cx="62" cy="32" r="4" fill="#28C840"/>
+<rect x="{18 + VW / 2 - 125}" y="23" width="250" height="18" rx="9" fill="#060B18"/>
+<text x="{18 + VW / 2}" y="35.8" text-anchor="middle" font-family="{MONO}" font-size="10" fill="#9FB3D9">{address}</text>''']
+    X, R = 504, W - 22
+    b.append(f'<text x="{X}" y="42" font-family="{MONO}" font-size="12" fill="{accent}" letter-spacing="3">PROJECT {idx:02d}</text>')
     tag, tcol = ("LIVE DEMO", "#34D399") if live else ("OPEN SOURCE", CYAN)
     tw = len(tag) * 7.4 + 34
-    tx = W - 24 - tw
-    b.append(f'<rect x="{n(tx)}" y="30" width="{n(tw)}" height="22" rx="11" fill="{tcol}" fill-opacity=".1" stroke="{tcol}" stroke-opacity=".55"/>'
-             f'<circle cx="{n(tx + 13)}" cy="41" r="3.5" fill="{tcol}">{anim("opacity", ["1", "0.25", "1"], 1.4)}</circle>'
-             f'<text x="{n(tx + 23)}" y="45.5" font-family="{MONO}" font-size="11" fill="{tcol}" letter-spacing="1.5">{tag}</text>')
-    b.append(f'<text x="{X}" y="82" font-family="{FONT}" font-size="28" font-weight="800" fill="#FFFFFF">{title}</text>')
-    b.append(f'<text x="{X}" y="107" font-family="{FONT}" font-size="14" fill="#A8B3CF">{desc}</text>')
-    # stat tiles
-    SW = (RW - 3 * 10) / 4
+    tx = R - tw
+    b.append(f'<rect x="{n(tx)}" y="26" width="{n(tw)}" height="22" rx="11" fill="{tcol}" fill-opacity=".1" stroke="{tcol}" stroke-opacity=".55"/>'
+             f'<circle cx="{n(tx + 13)}" cy="37" r="3.5" fill="{tcol}">{anim("opacity", ["1", "0.25", "1"], 1.4)}</circle>'
+             f'<text x="{n(tx + 23)}" y="41.5" font-family="{MONO}" font-size="11" fill="{tcol}" letter-spacing="1.5">{tag}</text>')
+    b.append(f'<text x="{X}" y="80" font-family="{FONT}" font-size="27" font-weight="800" fill="#FFFFFF">{title}</text>')
+    for i, line in enumerate(wrap(desc, 56)):
+        b.append(f'<text x="{X}" y="{104 + i * 19}" font-family="{FONT}" font-size="13.5" fill="#B4BFDA">{line}</text>')
+    # stat tiles, two by two
+    SW = (R - X - 10) / 2
     for i, (val, lab) in enumerate(stats):
-        sx = X + i * (SW + 10)
+        sx, sy = X + i % 2 * (SW + 10), 138 + i // 2 * 58
         d = .3 + i * .15
         b.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".4s" begin="{d:.2f}s" fill="freeze"/>'
                  f'<animateTransform attributeName="transform" type="translate" values="0 8;0 0" dur=".4s" begin="{d:.2f}s" fill="freeze"/>'
-                 f'<rect x="{n(sx)}" y="122" width="{n(SW)}" height="52" rx="10" fill="#0C1730" stroke="#1E3566"/>'
-                 f'<rect x="{n(sx)}" y="133" width="3" height="30" rx="1.5" fill="{accent}"/>'
-                 f'<text x="{n(sx + 14)}" y="149" font-family="{FONT}" font-size="18" font-weight="800" fill="#fff">{val}</text>'
-                 f'<text x="{n(sx + 14)}" y="165" font-family="{MONO}" font-size="8.6" fill="#7C8AA8" letter-spacing=".8">{lab}</text></g>')
+                 f'<rect x="{n(sx)}" y="{sy}" width="{n(SW)}" height="50" rx="10" fill="#0C1730" stroke="#1E3566"/>'
+                 f'<rect x="{n(sx)}" y="{sy + 10}" width="3" height="30" rx="1.5" fill="{accent}"/>'
+                 f'<text x="{n(sx + 14)}" y="{sy + 25}" font-family="{FONT}" font-size="18" font-weight="800" fill="#fff">{val}</text>'
+                 f'<text x="{n(sx + 14)}" y="{sy + 41}" font-family="{MONO}" font-size="9.5" fill="#8E9CBB" letter-spacing=".8">{lab}</text></g>')
+    # tech logos, on two rows when they need it
+    x, y = X, 264
+    for label, key in logos:
+        w = len(label) * 5.6 + 28
+        if x + w > R:
+            x, y = X, y + 28
+        b.append(f'<rect x="{n(x)}" y="{y}" width="{n(w)}" height="23" rx="11.5" fill="#0F1B36" stroke="#1E3566"/>'
+                 f'{picon(key, x + 7, y + 5.5, 12)}'
+                 f'<text x="{n(x + 23)}" y="{y + 15.6}" font-family="{FONT}" font-size="10.5" font-weight="600" fill="#DCE7FF">{label}</text>')
+        x += w + 5
     # animated pipeline
-    PW, GAP, PY, D = 104, 11.5, 188, 5
-    cxs = [X + i * (PW + GAP) + PW / 2 for i in range(len(steps))]
-    b.append(f'<path d="M{n(cxs[0])} {PY + 14}H{n(cxs[-1])}" stroke="{accent}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 5">'
+    GAP, PY, D = 14, 321, 5
+    PW = (R - 18 - GAP * (len(steps) - 1)) / len(steps)
+    cxs = [18 + i * (PW + GAP) + PW / 2 for i in range(len(steps))]
+    b.append(f'<path d="M{n(cxs[0])} {PY + 14}H{n(cxs[-1])}" stroke="{accent}" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 5">'
              f'<animate attributeName="stroke-dashoffset" values="18;0" dur="1s" repeatCount="indefinite"/></path>')
-    b.append(f'<circle r="4.5" fill="#fff"><animateMotion path="M{n(cxs[0])} {PY + 14}H{n(cxs[-1])}" keyPoints="0;1;1" keyTimes="0;.8;1" '
-             f'calcMode="linear" dur="{D}s" repeatCount="indefinite"/>{anim("opacity", ["1", "1", "0", "0"], D, PKT)}</circle>')
     for i, st in enumerate(steps):
-        x = X + i * (PW + GAP)
+        x = 18 + i * (PW + GAP)
         t = 0.8 * i / (len(steps) - 1)
         kt = f"0;{max(t - .001, 0):.3f};{t:.3f};{min(t + .14, .999):.3f};1"
-        b.append(f'<rect x="{n(x)}" y="{PY}" width="{PW}" height="28" rx="8" fill="#0C1730" stroke="{accent}" stroke-opacity=".45"/>'
-                 f'<rect x="{n(x)}" y="{PY}" width="{PW}" height="28" rx="8" fill="{accent}" fill-opacity="0" stroke="{CYAN}" stroke-opacity="0">'
+        b.append(f'<rect x="{n(x)}" y="{PY}" width="{n(PW)}" height="28" rx="8" fill="#0C1730" stroke="{accent}" stroke-opacity=".45"/>'
+                 f'<rect x="{n(x)}" y="{PY}" width="{n(PW)}" height="28" rx="8" fill="{accent}" fill-opacity="0" stroke="{CYAN}" stroke-opacity="0">'
                  f'<animate attributeName="fill-opacity" values="0;0;.28;0;0" keyTimes="{kt}" dur="{D}s" repeatCount="indefinite"/>'
                  f'<animate attributeName="stroke-opacity" values="0;0;1;0;0" keyTimes="{kt}" dur="{D}s" repeatCount="indefinite"/></rect>'
-                 f'<text x="{n(x + PW / 2)}" y="{PY + 18}" text-anchor="middle" font-family="{MONO}" font-size="9.3" fill="#DCE7FF" letter-spacing=".6">{st}</text>')
-    # tech logos + CTA
-    x = X
-    for label, key in logos:
-        w = len(label) * 6.6 + 40
-        b.append(f'<rect x="{n(x)}" y="234" width="{n(w)}" height="28" rx="14" fill="#0F1B36" stroke="#1E3566"/>'
-                 f'{picon(key, x + 10, 241, 14)}'
-                 f'<text x="{n(x + 30)}" y="252.5" font-family="{FONT}" font-size="11.5" font-weight="600" fill="#DCE7FF">{label}</text>')
-        x += w + 8
-    b.append(f'<path d="M{X} 278H{W - 24}" stroke="#1B2B4F"/>'
-             f'<text x="{X}" y="297" font-family="{MONO}" font-size="10.5" fill="#5B6B91" letter-spacing="1">github.com/SAAD-MOMIN-37</text>'
-             f'<text x="{W - 24}" y="297" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" fill="{CYAN}" letter-spacing="2">'
+                 f'<text x="{n(x + PW / 2)}" y="{PY + 18}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#DCE7FF" letter-spacing=".6">{st}</text>')
+    b.append(f'<text x="20" y="372" font-family="{MONO}" font-size="10.5" fill="#7C8AA8" letter-spacing="1">github.com/SAAD-MOMIN-37</text>'
+             f'<text x="{R}" y="372" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" fill="{CYAN}" letter-spacing="2">'
              f'VIEW CODE<tspan dx="6">→<animate attributeName="dx" values="6;12;6" dur="1.4s" repeatCount="indefinite"/></tspan></text>')
     save(fname, "".join(b), W, H)
 
 
-def cancer_overlay():
-    return (f'<rect x="0" y="14" width="250" height="2.5" fill="{CYAN}" opacity=".8">'
-            f'<animate attributeName="y" values="14;176;14" dur="4s" repeatCount="indefinite"/></rect>'
-            f'<rect x="0" y="0" width="250" height="16" fill="{CYAN}" opacity=".08">'
-            f'<animate attributeName="y" values="0;162;0" dur="4s" repeatCount="indefinite"/></rect>'
-            f'<rect x="30" y="196" width="190" height="8" rx="4" fill="#FF6B9D"/>'
-            f'<rect x="30" y="196" width="120" height="8" rx="4" fill="{CYAN}">'
-            f'<animate attributeName="width" values="60;150;110;140;60" dur="6s" repeatCount="indefinite"/></rect>'
-            f'<text x="30" y="219" font-family="{MONO}" font-size="8.5" fill="{CYAN}" letter-spacing="1">BENIGN</text>'
-            f'<text x="220" y="219" text-anchor="end" font-family="{MONO}" font-size="8.5" fill="#FF6B9D" letter-spacing="1">MALIGNANT</text>')
-
-
-def stock_overlay():
-    return (f'<rect x="166" y="22" width="74" height="150" fill="#FF6B9D" fill-opacity=".07" stroke="#FF6B9D" stroke-opacity=".35" stroke-dasharray="3 4"/>'
-            f'<text x="203" y="16" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="#FF6B9D" letter-spacing="1">FORECAST</text>'
-            f'<path d="M30 200H220" stroke="#1E3566" stroke-width="4" stroke-linecap="round"/>'
-            f'<path d="M30 200H150" stroke="{BLUE}" stroke-width="4" stroke-linecap="round">'
-            f'<animate attributeName="d" values="M30 200H80;M30 200H200;M30 200H80" dur="6s" repeatCount="indefinite"/></path>'
-            f'<circle cy="200" r="6" fill="#fff" stroke="{BLUE}" stroke-width="2"><animate attributeName="cx" values="80;200;80" dur="6s" repeatCount="indefinite"/></circle>'
-            f'<text x="30" y="219" font-family="{MONO}" font-size="8.5" fill="#7C8AA8" letter-spacing="1">HORIZON</text>'
-            f'<text x="220" y="219" text-anchor="end" font-family="{MONO}" font-size="8.5" fill="#7C8AA8" letter-spacing="1">DAYS →</text>')
-
-
-def leadgen_overlay():
-    return (f'<path d="M30 86H220" stroke="#34D399" stroke-dasharray="5 4" stroke-width="1.4"/>'
-            f'<text x="222" y="82" text-anchor="end" font-family="{MONO}" font-size="8.5" fill="#34D399" letter-spacing="1">SCORE ≥ 40</text>'
-            f'<defs><linearGradient id="sc" x1="0" x2="1"><stop offset="0" stop-color="#5B6B91"/><stop offset=".4" stop-color="#5B6B91"/><stop offset=".4" stop-color="#34D399"/><stop offset="1" stop-color="{CYAN}"/></linearGradient></defs>'
-            f'<rect x="30" y="196" width="190" height="8" rx="4" fill="url(#sc)"/>'
-            f'<path d="M106 191v18" stroke="#fff" stroke-width="2"/>'
-            f'<circle cy="200" r="5" fill="#fff"><animate attributeName="cx" values="40;210;150;60;40" dur="7s" repeatCount="indefinite"/></circle>'
-            f'<text x="30" y="219" font-family="{MONO}" font-size="8.5" fill="#7C8AA8" letter-spacing="1">0</text>'
-            f'<text x="106" y="219" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="#34D399" letter-spacing="1">40</text>'
-            f'<text x="220" y="219" text-anchor="end" font-family="{MONO}" font-size="8.5" fill="#7C8AA8" letter-spacing="1">100</text>')
-
-
-def movie_overlay():
-    out = [f'<text x="125" y="186" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="#8B5CF6" letter-spacing="2">TOP 5 MATCHES</text>']
-    for i in range(5):
-        x = 45 + i * 34
-        out.append(f'<rect x="{x}" y="194" width="26" height="30" rx="4" fill="#8B5CF6" fill-opacity=".12" stroke="#8B5CF6" stroke-opacity=".5">'
-                   f'{anim("fill-opacity", ["0.12", "0.6", "0.12"], 3, beg(i * .4))}</rect>'
-                   f'<text x="{x + 13}" y="214" text-anchor="middle" font-family="{FONT}" font-size="12" font-weight="800" fill="#fff">{i + 1}</text>')
-    return "".join(out)
-
-
-def funnel_visual():
-    out = [f'<defs><radialGradient id="fg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{CYAN}" stop-opacity=".5"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient></defs>']
-    rings = [(28, 92, 12), (58, 70, 10), (86, 48, 8), (110, 26, 6)]
-    out.append(f'<path d="M{125 - 92} 28L{125 - 26} 110M{125 + 92} 28L{125 + 26} 110" stroke="{BLUE}" stroke-opacity=".5"/>')
-    for k, (y, rx, ry) in enumerate(rings):
-        out.append(f'<ellipse cx="125" cy="{y}" rx="{rx}" ry="{ry}" stroke="{CYAN if k == 0 else BLUE}" stroke-opacity="{.9 - k * .15:.2f}" fill="{BLUE}" fill-opacity=".06">'
-                   f'{anim("stroke-opacity", ["0.3", "0.9", "0.3"], 2.4, beg(k * .3))}</ellipse>')
-    rnd = random.Random(11)
-    for i in range(16):
-        x0 = 125 + rnd.uniform(-80, 80)
-        good = i % 3 == 0
-        row = (i // 3) % 4
-        end = f"L125 122L{n(125 + (row - 1.5) * 4)} {138 + row * 9}" if good else "L125 116"
-        d = f"M{n(x0)} 10Q{n(x0 * .4 + 75)} 70 125 112{end}"
-        dur, bg = rnd.uniform(2.6, 3.6), rnd.uniform(0, 3.5)
-        col = CYAN if good else "#5B6B91"
-        out.append(f'<circle r="{3.4 if good else 2.4}" fill="{col}"><animateMotion path="{d}" dur="{n(dur)}s" begin="{n(bg)}s" repeatCount="indefinite"/>'
-                   f'{anim("opacity", ["0", "1", "1", "0"] if not good else ["0", "1", "1", "1"], n(dur), beg(bg))}</circle>')
-    # google-sheets-like output grid
-    out.append(f'<rect x="70" y="132" width="110" height="40" rx="5" fill="#0C1730" stroke="#34D399" stroke-opacity=".6"/>')
-    for r in range(4):
-        y = 136 + r * 9
-        out.append(f'<rect x="74" y="{y}" width="102" height="7" rx="2" fill="#34D399" fill-opacity=".08">'
-                   f'{anim("fill-opacity", ["0.08", "0.6", "0.08"], 3.2, beg(r * .8))}</rect>'
-                   f'<path d="M100 {y}v7M140 {y}v7" stroke="#0C1730"/>')
-    out.append(f'<circle cx="125" cy="116" r="16" fill="url(#fg)">{anim("r", ["12", "20", "12"], 1.6)}</circle>')
-    return "".join(out)
-
-
-def dna_visual():
-    F, DUR, out = 40, 7, []
-    pairs = 12
-    frames = []
-    for f in range(F + 1):
-        rot = 2 * math.pi * f / F
-        row = []
-        for i in range(pairs):
-            y = 24 + i * 12.5
-            for s in range(2):
-                a = i * 0.55 + rot + s * math.pi
-                row.append((125 + 52 * math.cos(a), y, math.sin(a)))
-        frames.append(row)
-    for i in range(pairs):
-        x1 = [n(fr[2 * i][0]) for fr in frames]
-        x2 = [n(fr[2 * i + 1][0]) for fr in frames]
-        y = n(frames[0][2 * i][1])
-        out.append(f'<line x1="{x1[0]}" x2="{x2[0]}" y1="{y}" y2="{y}" stroke="#5B6B91" stroke-opacity=".6">'
-                   f'{anim("x1", x1, DUR)}{anim("x2", x2, DUR)}</line>')
-    for k in range(pairs * 2):
-        col = "#FF6B9D" if k % 2 == 0 else CYAN
-        xs = [n(fr[k][0]) for fr in frames]
-        rs = [n(2.4 + 2.8 * (fr[k][2] + 1) / 2) for fr in frames]
-        op = [n(0.3 + 0.7 * (fr[k][2] + 1) / 2) for fr in frames]
-        out.append(f'<circle cx="{xs[0]}" cy="{n(frames[0][k][1])}" r="{rs[0]}" fill="{col}">'
-                   f'{anim("cx", xs, DUR)}{anim("r", rs, DUR)}{anim("opacity", op, DUR)}</circle>')
-    return "".join(out)
-
-
-def stock_visual():
-    out = []
-    for gy in range(30, 171, 28):
-        out.append(f'<line x1="14" x2="236" y1="{gy}" y2="{gy}" stroke="#1B2B4F" stroke-dasharray="2 4"/>')
-    hs = [40, 58, 46, 70, 62, 84, 76, 98, 90, 112]
-    base = 166
-    for i, h in enumerate(hs):
-        x, w, d = 22 + i * 21, 12, 6
-        top = base - h
-        out.append(f'<g opacity=".85">{anim("opacity", ["0.45", "0.95", "0.45"], 3, beg(i * 0.25))}'
-                   f'<rect x="{x}" y="{top}" width="{w}" height="{h}" fill="{BLUE}" fill-opacity=".55"/>'
-                   f'<path d="M{x + w} {top}l{d} -{d / 1.5:.1f}v{h}l-{d} {d / 1.5:.1f}z" fill="#123A8C"/>'
-                   f'<path d="M{x} {top}l{d} -{d / 1.5:.1f}h{w}l-{d} {d / 1.5:.1f}z" fill="{CYAN}" fill-opacity=".7"/></g>')
-    ys = [140, 128, 134, 112, 118, 96, 102, 80, 86, 62, 70, 50, 56, 34]
-    pts = [(18 + i * 16.5, y) for i, y in enumerate(ys)]
-    split = 9
-    hist = "M" + "L".join(f"{n(x)} {n(y)}" for x, y in pts[:split + 1])
-    pred = "M" + "L".join(f"{n(x)} {n(y)}" for x, y in pts[split:])
-    full = "M" + "L".join(f"{n(x)} {n(y)}" for x, y in pts)
-    L = sum(math.dist(pts[i], pts[i + 1]) for i in range(split))
-    out.append(f'<path d="{hist}" stroke="{CYAN}" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="{n(L)}" stroke-dashoffset="{n(L)}">'
-               f'<animate attributeName="stroke-dashoffset" values="{n(L)};0;0" keyTimes="0;.5;1" dur="5s" repeatCount="indefinite"/></path>')
-    out.append(f'<path d="{pred}" stroke="#FF6B9D" stroke-width="2.5" stroke-dasharray="5 4">'
-               f'{anim("opacity", ["0", "0", "1", "1"], 5, KT)}</path>')
-    out.append(f'<circle r="5" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="{full}"/></circle>'
-               f'<circle r="12" fill="{CYAN}" opacity=".25"><animateMotion dur="5s" repeatCount="indefinite" path="{full}"/></circle>')
-    return "".join(out)
-
-
-def movie_visual():
-    out = []
-    F, DUR, cx, cy, R, d = 48, 12, 125, 88, 72, 330
-    cols = ["#247BFF", "#8B5CF6", "#FF6B9D", "#7DD3FC", "#22C55E", "#F59E0B"]
-    M = 6
-    out.append(f'<defs>' + "".join(
-        f'<linearGradient id="p{j}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c}"/><stop offset="1" stop-color="#0A1022"/></linearGradient>'
-        for j, c in enumerate(cols)) + '</defs>')
-    out.append(f'<ellipse cx="{cx}" cy="{cy + 52}" rx="88" ry="14" stroke="{CYAN}" stroke-opacity=".25"/>')
-    for j in range(M):
-        pts_v, op_v = [], []
-        for f in range(F + 1):
-            phi = 2 * math.pi * (j / M + f / F)
-            px, pz = R * math.sin(phi), R * math.cos(phi)
-            tx, tz = math.cos(phi), -math.sin(phi)
-            corners = []
-            for sx, sy in [(-1, 1), (1, 1), (1, -1), (-1, -1)]:
-                x = px + tx * 22 * sx
-                z = pz + tz * 22 * sx
-                y = 32 * sy
-                s = d / (d - z)
-                corners.append(f"{n(cx + x * s)},{n(cy - y * s)}")
-            pts_v.append(" ".join(corners))
-            op_v.append(n(0.15 + 0.85 * (pz / R + 1) / 2))
-        out.append(f'<polygon points="{pts_v[0]}" fill="url(#p{j})" stroke="{cols[j]}" stroke-width="1">'
-                   f'{anim("points", pts_v, DUR)}{anim("opacity", op_v, DUR)}</polygon>')
-    return "".join(out)
-
-
-# ---------------------------------------------------------------- ABOUT: ANIMATED CODE EDITOR
 def about():
     K, C, A, O, S, M, F = "#C792EA", CYAN, "#DCE7FF", "#89DDFF", "#9ECBFF", "#5B6B91", "#82AAFF"
     L = [
         [("class ", K), ("Saad", C), (":", O)],
-        [("    role          ", A), ("= ", O), ('"AI/ML Engineer"', S)],
+        [("    role          ", A), ("= ", O), ('"AI-Powered Full-Stack Developer"', S)],
         [("    education     ", A), ("= ", O), ('"BEng CSE (AI &amp; ML) · University of Mumbai · 2023 – 2027"', S)],
         [("    location      ", A), ("= ", O), ('"India"', S)],
         [("    now           ", A), ("= ", O), ('"AI Automation Intern @ Bizdaftar UK"', S)],
         [],
         [("    interests     ", A), ("= [", O), ('"Time-series forecasting"', S), (", ", O), ('"NLP &amp; recommenders"', S), (",", O)],
         [("                     ", A), ('"Ensemble learning"', S), (", ", O), ('"AI for logistics"', S), (", ", O), ('"AI automation"', S), ("]", O)],
-        [("    languages     ", A), ("= [", O), ('"Python"', S), (", ", O), ('"SQL"', S), ("]", O)],
+        [("    languages     ", A), ("= [", O), ('"Python"', S), (", ", O), ('"TypeScript"', S), (", ", O), ('"SQL"', S), ("]", O)],
+        [("    full_stack    ", A), ("= [", O), ('"React"', S), (", ", O), ('"Vite"', S), (", ", O), ('"FastAPI"', S), (", ", O), ('"Cloudflare"', S), ("]", O)],
         [("    ml            ", A), ("= [", O), ('"Scikit-learn"', S), (", ", O), ('"XGBoost"', S), (", ", O), ('"LightGBM"', S), (", ", O), ('"SMOTE"', S), ("]", O)],
         [("    deep_learning ", A), ("= [", O), ('"TensorFlow"', S), (", ", O), ('"Keras"', S), (", ", O), ('"PyTorch"', S), (", ", O), ('"LSTM"', S), (", ", O), ('"GRU"', S), ("]", O)],
         [("    automation    ", A), ("= [", O), ('"n8n"', S), (", ", O), ('"AI agents"', S), (", ", O), ('"Email automation"', S), ("]", O)],
@@ -871,37 +712,37 @@ card("project-cancer.svg", 3, "HistoLens",
      [("94.9%", "NEW-PATIENT ACC."), ("8", "TUMOUR TYPES"), ("IN-BROWSER", "ONNX / WASM"), ("HEAT MAP", "MODEL EVIDENCE")],
      ["ASK FIRST", "GUARD CHECK", "5 CROPS", "CNN READ", "HEAT MAP"],
      [("PyTorch", "pytorch"), ("Python", "python"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
-     "#FF6B9D", dna_visual(), "BIOPSY SLIDE READER", cancer_overlay(), live=True)
+     "#FF6B9D", "histolens", "histolens.pages.dev", live=True)
 card("project-stock.svg", 5, "CandleCast",
      "Candlestick charts, a screener and a calibrated 60-day price range for 3,670 US stocks.",
      [("3,670", "US COMPANIES"), ("60-DAY", "PRICE RANGE"), ("88 / 100", "RANGE HELD"), ("LSTM+TF", "ENSEMBLE")],
      ["PRICES 2010+", "INDICATORS", "LSTM + TRANSFORMER", "SCREENER", "REACT UI"],
      [("TensorFlow", "tensorflow"), ("Keras", "keras"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
-     BLUE, stock_visual(), "60-DAY PRICE RANGE", stock_overlay(), live=True)
+     BLUE, "candlecast", "candlecast.pages.dev", live=True)
 card("project-leadgen.svg", 6, "AI Lead Generation Agent",
      "Finds high-intent buyers on the web, scores them with Gemini and saves leads to Sheets.",
      [("0–100", "INTENT SCORE"), ("≥ 40", "LEAD THRESHOLD"), ("3", "REDDIT · QUORA · HN"), ("FREE", "TIER STACK")],
      ["ICP QUERY", "TAVILY SEARCH", "GEMINI SCORE", "DEDUPE ≥ 40", "SHEETS / CSV"],
-     [("Python", "python"), ("Gemini", "googlegemini"), ("Tavily", "search"), ("Google Sheets", "googlesheets"), ("Streamlit", "streamlit")],
-     "#34D399", funnel_visual(), "AI SALES AGENT", leadgen_overlay())
+     [("Python", "python"), ("Gemini", "googlegemini"), ("Tavily", "search"), ("Sheets", "googlesheets"), ("Streamlit", "streamlit")],
+     "#34D399", "leadgen", "saad-lead-finder.pages.dev", live=True)
 card("project-movie.svg", 4, "PickShelf",
-     "Name a film and get five more, each with the reasons and where to watch it in India.",
-     [("40,720", "FILMS, 1874 TO 2026"), ("5", "KINDS OF CLUE"), ("82%", "OF A SERIES FOUND"), ("LIVE", "WHERE TO WATCH")],
+     "Name a film or series and get five more, each with the reasons and where to watch it in India.",
+     [("40,720", "FILMS"), ("7,658", "SERIES"), ("82%", "OF A SERIES FOUND"), ("LIVE", "WHERE TO WATCH")],
      ["TMDB API", "TF-IDF", "RANKING", "JSON API", "REACT UI"],
-     [("Python", "python"), ("Scikit-learn", "scikitlearn"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
-     "#8B5CF6", movie_visual(), "CONTENT-BASED RECS", movie_overlay(), live=True)
+     [("Python", "python"), ("sklearn", "scikitlearn"), ("FastAPI", "fastapi"), ("React", "react"), ("TypeScript", "typescript")],
+     "#8B5CF6", "pickshelf", "pickshelf.pages.dev", live=True)
 card("project-skillforge.svg", 1, "SAM SkillForge",
      "A curated vault of 9,994 AI-agent skills, linked into every agent with zero-duplicate junctions.",
      [("9,994", "UNIQUE SKILLS"), ("12", "DOMAINS"), ("0 BYTES", "PER AGENT"), ("40+", "AGENTS LINKED")],
      ["12 DOMAINS", "32 SUBCATS", "mklink /J", "0 DUPLICATES", "CATALOG.JSON"],
      [("Python", "python"), ("GitHub", "github"), ("TypeScript", "typescript"), ("React", "react"), ("Vite", "vite")],
-     BLUE, dna_visual(), "AGENT SKILL VAULT", "", live=False)
+     BLUE, "skillforge", "SAAD-MOMIN-37/sam-skillforge")
 card("project-toolforge.svg", 2, "sam-toolforge",
      "74 hand-picked open-source engines behind the skills: 3D, video, game, MCP and self-hosted apps.",
      [("74", "CURATED TOOLS"), ("11", "DOMAINS"), ("3D · VIDEO", "GAME · MCP"), ("OPEN", "SOURCE")],
      ["3D ENGINES", "VIDEO / AUDIO", "GAME BACKENDS", "MCP SERVERS", "SELF-HOSTED"],
      [("Three.js", "threedotjs"), ("React", "react"), ("TypeScript", "typescript"), ("Vite", "vite"), ("Python", "python")],
-     "#34D399", funnel_visual(), "OPEN-SOURCE ENGINES", "", live=False)
+     "#34D399", "toolforge", "SAAD-MOMIN-37/sam-toolforge")
 about()
 skills()
 section_headers()
